@@ -1,0 +1,73 @@
+# Progresiones de Gimnásticos — ciclo 2026-10
+#
+# Marcas de partida (setiembre/octubre 2026):
+#   C2B  3 reps unbroken  ← el número más flojo de toda la planilla
+#   HSW  ~3 metros
+#   T2B  20 reps unbroken ← ya es sólido
+#
+# POR ESO:
+#   · c2b       → Día B. PRIORIDAD. S1-S3 trabajan el kipping (saltar en L,
+#                 elevar la cadera) antes que el número de repeticiones.
+#                 Objetivo del test: 6-8 unbroken.
+#   · hsw       → Día E, sesión principal. Objetivo del test: 6-8 metros.
+#   · hsw_corto → Día A, segundo toque de la semana. En un skill de
+#                 equilibrio la frecuencia rinde más que el volumen por
+#                 sesión, y con 3 metros lo que falta es exposición.
+#   · t2b       → sale de progresión dedicada. Mantenimiento en el core y
+#                 volumen dentro de los WODs. Se testea igual en S7 porque
+#                 cuesta un minuto y mantiene la serie histórica.
+#
+# Descanso: 1:30 en fase técnica (S1-S4), 2:00 en fase de unbroken (S5-S6).
+#
+# REGLA DE ESCALADO (la que ella misma aplicó en setiembre): si una ronda no
+# sale unbroken, hacer dos o tres bien hechas, anotarlo, y repetir el mismo
+# número la semana siguiente en lugar de subir.
+
+semanas:
+  S1:
+    c2b: "5 Rondas: 6 Kipping Swings en L + 2 Chest-to-Bar (Descanso 1:30) · foco: saltar en L"
+    hsw: "4 x 30\" Wall-facing Hold + 5 Kick-ups controlados (Descanso 1:30)"
+    hsw_corto: "3 x 20\" Wall Hold + movilidad de muñeca"
+    t2b: "Mantenimiento: volumen dentro del WOD · en core (Hollow, L-Sit, Half T2B)"
+
+  S2:
+    c2b: "5 Rondas: 4 Kipping Swings + 3 Chest-to-Bar (Descanso 1:30) · foco: elevación de cadera"
+    hsw: "4 x 12 Hip Taps + 4 Kick-ups con 2 pasos (Descanso 1:30)"
+    hsw_corto: "3 x 10 Hip Taps"
+    t2b: "Mantenimiento: volumen dentro del WOD · en core (Hollow, L-Sit, Half T2B)"
+
+  S3:
+    c2b: "4 Rondas: 3 Chest-to-Bar + 3 Kipping Pull-ups (Descanso 1:30)"
+    hsw: "4 Rondas: Kick-up libre + 3-4 pasos hacia adelante (Descanso 1:30)"
+    hsw_corto: "3 x 5 Kick-ups libres"
+    t2b: "Mantenimiento: volumen dentro del WOD · en core (Hollow, L-Sit, Half T2B)"
+
+  S4:
+    c2b: "Descarga: 3 Rondas de 8 Kipping Pull-ups fluidos (Descanso 1:30)"
+    hsw: "Descarga: 3 x 30\" Wall Hold + movilidad de hombro"
+    hsw_corto: "Solo movilidad de muñeca y hombro"
+    t2b: "Mantenimiento: volumen dentro del WOD"
+
+  S5:
+    c2b: "4 Rondas: 4 Chest-to-Bar unbroken (Descanso 2:00)"
+    hsw: "4 Rondas: Kick-up libre + 5 metros (Descanso 2:00)"
+    hsw_corto: "3 Rondas de 3 metros"
+    t2b: "Mantenimiento: volumen dentro del WOD · en core (Hollow, L-Sit, Half T2B)"
+
+  S6:
+    c2b: "4 Rondas: 5 Chest-to-Bar unbroken (Descanso 2:00)"
+    hsw: "4 Rondas: Kick-up libre + 6-8 metros (Descanso 2:00)"
+    hsw_corto: "3 Rondas de 4 metros"
+    t2b: "Mantenimiento: volumen dentro del WOD · en core (Hollow, L-Sit, Half T2B)"
+
+  S7:
+    c2b: "TEST: Max Unbroken Chest-to-Bar + TEST: Max Unbroken Pull-ups"
+    hsw: "TEST: Max Distancia HSW Unbroken"
+    hsw_corto: "Liviano: 2 x 20\" Wall Hold (el test es en el Día E)"
+    t2b: "TEST: Max Unbroken T2B"
+
+  S8:
+    c2b: "3 Rondas: 3 Chest-to-Bar técnicos (Descanso 1:30)"
+    hsw: "3 Rondas técnicas de 4 metros (Descanso 1:30)"
+    hsw_corto: "Solo movilidad"
+    t2b: "Mantenimiento: volumen dentro del WOD"

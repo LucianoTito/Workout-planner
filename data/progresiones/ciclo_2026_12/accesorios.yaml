@@ -1,0 +1,31 @@
+# Batería de Accesorios — ciclo 2026-12 (Día B)
+#
+# Batería FIJA: siempre los mismos ejercicios; cambia el esquema y el RPE.
+# Doble progresión: subir reps dentro del rango, después subir peso.
+# Sale el Landmine Press respecto del ciclo 2026-10: el empuje ahora lo cubren
+# los ring dips del bloque TREN SUPERIOR, y el día B no se estira de más.
+#
+# En S5-S6 el esquema se ejecuta en formato densidad (descanso recortado).
+
+ejercicios:
+  - id: bstance_rdl
+    nombre: "B-Stance RDL c/ Mancuernas"
+    unidad: "por pierna"
+  - id: hamstring_bridge
+    nombre: "Single-Leg Hamstring Bridge"
+    unidad: "por pierna"
+  - id: superserie_gluteo
+    # Progresa subiendo el peso de la Kb o la tensión de la banda, no las reps.
+    nombre: "Superserie Glúteo"
+    unidad: ""
+    texto_fijo: "15 Monster Walks/lado (banda + Kb) + 20 Frog Pumps"
+
+semanas:
+  S1: {fase: "Adaptación a Carga", series: 3, reps: 12, rpe: 6, descripcion: "3x12 — RPE 6 (adaptación, técnica)"}
+  S2: {fase: "Intensificación 1 · Fiestas (3 días)", series: 3, reps: 10, rpe: 7, descripcion: "3x10 — RPE 7 · con 3 días no va (no hay Día B)"}
+  S3: {fase: "Intensificación 2 · Fiestas (3 días)", series: 3, reps: 8, rpe: 8, descripcion: "3x8 — RPE 8 · con 3 días no va (no hay Día B)"}
+  S4: {fase: "Intensificación 3", series: 3, reps: 8, rpe: 8, descripcion: "3x8 — RPE 8 (vuelve el Día B después de las fiestas)"}
+  S5: {fase: "Definición 1", series: 3, reps: 8, rpe: 8, descripcion: "3x8 — RPE 8, en formato densidad (descanso recortado)"}
+  S6: {fase: "Pico de Fuerza", series: 3, reps: 6, rpe: 9, descripcion: "3x6 — RPE 8-9, en formato densidad"}
+  S7: {fase: "TOMA DE MARCAS", series: 0, reps: 0, rpe: 0, descripcion: "Sin accesorios (semana de tests)"}
+  S8: {fase: "Liviana · Test de Back Squat", series: 2, reps: 12, rpe: 6, descripcion: "2x12 — RPE 6 (mantenimiento)"}

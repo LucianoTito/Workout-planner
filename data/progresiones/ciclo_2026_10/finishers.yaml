@@ -1,0 +1,47 @@
+# Finishers metabólicos — ciclo 2026-10
+#
+# SOLO S5 y S6, en los días A y C. Acá entra la fase de definición del
+# ciclo: el % RM de la fuerza base NO baja, bajan las series, y el espacio
+# liberado se llena con densidad metabólica.
+#
+# DISEÑO DELIBERADO
+#   · Bajo nivel técnico: nada que requiera concentración con fatiga.
+#   · Nada overhead ni de tracción, para no apilarse con los WODs que el
+#     coach escribe aparte ni con el trabajo de C2B y HSW de la semana.
+#   · Tren inferior y bici: es el estímulo que sirve al objetivo estético.
+#   · En S6 bajan de 8 y 10 a 6 y 8 minutos porque es la semana pico y la
+#     prioridad es el 90% de la fuerza base, no el finisher.
+#
+# Una semana sin entrada acá = sin finisher. Las claves de día son las del
+# enum TipoDia.
+
+semanas:
+  S5:
+    A_TREN_INFERIOR_T2B:
+      formato: "AMRAP 8'"
+      movimientos:
+        - "10 American Swing (16 kg)"
+        - "10 Step-ups por pierna (cajón 50 cm)"
+        - "10 Cal Assault Bike"
+      nota: "Ritmo sostenible: tiene que poder mantener el mismo paso los 8 minutos"
+    C_FUERZA_ABSOLUTA:
+      formato: "EMOM 10'"
+      movimientos:
+        - "Min impar: 12 Goblet Squat (16 kg)"
+        - "Min par: 12 Cal Assault Bike a 50 RPM"
+      nota: "Si no llega a cerrar el minuto, bajar a 10 reps antes que apurar la técnica"
+
+  S6:
+    A_TREN_INFERIOR_T2B:
+      formato: "AMRAP 6'"
+      movimientos:
+        - "10 American Swing (16 kg)"
+        - "10 Step-ups por pierna (cajón 50 cm)"
+        - "10 Cal Assault Bike"
+      nota: "Semana pico: el finisher no compite con la fuerza, se recorta"
+    C_FUERZA_ABSOLUTA:
+      formato: "EMOM 8'"
+      movimientos:
+        - "Min impar: 12 Goblet Squat (16 kg)"
+        - "Min par: 12 Cal Assault Bike a 50 RPM"
+      nota: "Semana pico: volumen recortado"

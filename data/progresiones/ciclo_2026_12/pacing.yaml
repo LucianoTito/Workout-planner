@@ -1,0 +1,59 @@
+# Progresiones de Pacing — ciclo 2026-12
+# Crucero base: 52 RPM (test de 3' del 26/11/2026; era 48).
+#
+# Zona 2 al cerrar la sesión del día D (después del WOD): 10-12' con
+# respiración nasal. En la S8 le costó respirar solo por la nariz y en déficit
+# suma gasto sin sumar fatiga. Exhalaciones largas en los minutos suaves.
+#
+# Sin descarga en el medio: las fiestas (S2-S3, 3 días) ya bajan el volumen
+# y el día de pacing se mantiene esas semanas. El trabajo continuo crece de
+# 30" a 3' (S1 → S6) antes del re-test.
+
+semanas:
+  S1:
+    formato: "EMOM 16 min · + 10' Zona 2 al cerrar la sesión"
+    bloque1: "30\" Trabajo / 30\" Rest"
+    bloque2: "30\" Pedaleo suave / 30\" Rest"
+    metrica: "Trabajo: 54 RPM / Suave: debajo de 38 RPM · Zona 2: 42-44 RPM, solo nariz"
+
+  S2:
+    formato: "EMOM 16 min · + 10' Zona 2 al cerrar la sesión"
+    bloque1: "40\" Trabajo / 20\" Rest"
+    bloque2: "40\" Pedaleo suave / 20\" Rest"
+    metrica: "Trabajo: 53 RPM / Suave: debajo de 38 RPM · Zona 2: 42-44 RPM, solo nariz"
+
+  S3:
+    formato: "EMOM 20 min · + 10' Zona 2 al cerrar la sesión"
+    bloque1: "45\" Trabajo / 15\" Rest"
+    bloque2: "45\" Pedaleo suave / 15\" Rest"
+    metrica: "Clavar las 52 RPM (crucero) en min impares · Zona 2: 42-44 RPM, solo nariz"
+
+  S4:
+    formato: "EMOM 20 min · + 12' Zona 2 al cerrar la sesión"
+    bloque1: "50\" Trabajo / 10\" Rest"
+    bloque2: "50\" Pedaleo suave / 10\" Rest"
+    metrica: "53 RPM en los impares · Zona 2: 43-45 RPM, solo nariz"
+
+  S5:
+    formato: "Intervalos 5x2' · + 12' Zona 2 al cerrar la sesión"
+    bloque1: "2 Minutos de Trabajo Continuo"
+    bloque2: "1 Minuto de Pedaleo suave"
+    metrica: "54 RPM los 2 minutos · Zona 2: 43-45 RPM, solo nariz"
+
+  S6:
+    formato: "Intervalos 4x3' · + 12' Zona 2 al cerrar la sesión"
+    bloque1: "3 Minutos de Trabajo Continuo"
+    bloque2: "90 Segundos Descanso Pasivo Total"
+    metrica: "54 RPM los 3 minutos · Zona 2: 43-45 RPM, solo nariz"
+
+  S7:
+    formato: "RE-TEST"
+    bloque1: "Test de 3 Minutos Máximos"
+    bloque2: "—"
+    metrica: "¡Buscar el nuevo RPM de Crucero! (hoy: 52)"
+
+  S8:
+    formato: "Zona 2 continua"
+    bloque1: "25-30 Minutos continuos"
+    bloque2: "—"
+    metrica: "42-45 RPM · respiración nasal, boca cerrada"

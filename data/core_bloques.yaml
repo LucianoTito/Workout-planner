@@ -1,0 +1,834 @@
+# ═══════════════════════════════════════════════════════════════
+# BIBLIOTECA DE BLOQUES DE CORE — motor CrossFit
+# ═══════════════════════════════════════════════════════════════
+# Reemplaza al viejo core_catalog.yaml, que sorteaba ejercicios sueltos.
+# Acá la unidad es el BLOQUE ENTERO (formato + líneas), tal como sale en el
+# Excel. Lo lee src/core_selector.py.
+#
+# DE DÓNDE SALE
+#   · 62 bloques de las planillas de Brisa (Agosto S4 → Diciembre S3 de
+#     2026), verificados por Luciano. Se unificó la escritura (whit/with,
+#     Paloff/Pallof, mayúsculas) y se acortaron las 10 líneas que pasaban
+#     los 34 caracteres. El campo `origen` dice en qué semana y día salió.
+#     Los bloques de días de sumo sin activación lumbar pasaron al contexto
+#     que mejor les calza (front squat, gimnasia o potencia). Cinco bloques
+#     con Hollow o Half T2B también sirven para el Día A, para rotar el
+#     mantenimiento de T2B (sin ellos, en semanas normales solo había L-sit).
+#   · 6 bloques nuevos (dic 2026) para los días de sumo + back squat, con
+#     activación de glúteo y zona lumbar. Fuentes al pie de esta cabecera.
+#
+# CÓMO ELIGE EL MOTOR
+#   1. Contexto: lo arma con lo que ya tiene el día, en este orden:
+#        aerobico           → el día tiene pacing
+#        bisagra            → sumo / peso muerto en la musculación
+#        sentadilla         → back squat (sin sumo)
+#        sentadilla_frontal → front squat
+#        gimnasia           → skill de C2B, T2B o pull-ups, sin básico
+#        potencia           → HSW y/o C&J, sin básico
+#      Si no encuentra nada, usa el tipo de día (A, B, C, D, E).
+#   2. Fase: test (el día tiene un testeo de RM, o la semana es TOMA DE
+#      MARCAS), descarga (Descarga o Liviana), pico (Pico de Fuerza) o normal.
+#   3. Requisito: si el día tiene T2B (skill, test o mantenimiento), el bloque
+#      lleva al menos uno de reglas.t2b_en_core (Hollow, L-sit, Half T2B).
+#   4. Variedad: el motor rearma las semanas anteriores del ciclo (con
+#      dias_por_semana de ciclo.yaml) y mira qué salió ese mismo día. Ningún
+#      ejercicio pasa de reglas.max_semanas_seguidas semanas seguidas en ese
+#      día; la dosis no cuenta (15" o 30" de L-sit es L-sit).
+#   5. Entre los que cumplen: el que menos veces salió en ese día del ciclo,
+#      después el que menos ejercicios comparte con la semana anterior, el que
+#      menos repite ejercicios de los otros días de la semana y el que hace
+#      más tiempo que no sale. Misma semana → mismo bloque, y un bloque no se
+#      repite dentro de la misma semana.
+#   Si con todo junto no queda ninguno, primero se abre la fase (se usan los
+#   de fase normal), después el contexto, y recién al final se relaja una regla.
+#
+# REGLAS DURAS (las valida el selector al cargar y tests/test_core_selector.py)
+#   · Rounds: cada línea arranca con su dosis (reps, segundos o metros).
+#   · Tabata: exactamente 2 líneas, sin dosis (el tiempo lo pone el Tabata).
+#   · Unilaterales siempre con los dos lados: "12/12 X", o una línea "left"
+#     y otra "right" en el mismo bloque.
+#   · Cada línea, 34 caracteres como máximo (CHARS_POR_LINEA del exporter):
+#     así ninguna celda de CORE/ESTABILIDAD se combina.
+#   · Bloques de bisagra o sentadilla: al menos un ejercicio de glúteo o
+#     lumbar (campo `activa`).
+#
+# CAMPOS
+#   id        único, sin espacios
+#   contexto  uno o más de: sentadilla_frontal, bisagra, sentadilla,
+#             gimnasia, aerobico, potencia
+#   fases     una o más de: normal, pico, test, descarga
+#   formato   {rondas: N}  o  {tabata: "25\" ON - 10\" OFF"}
+#   activa    qué trabaja: gluteo, lumbar, lateral, anti_rotacion, rotacion,
+#             anti_extension, compresion, carry
+#   origen    de dónde salió el bloque
+#   lineas    lo que se imprime debajo del formato, en orden
+#
+# PARA SUMAR UN BLOQUE: copiá uno, cambiale el id, ajustá contexto y fases,
+# y corré  python tests/test_core_selector.py
+#
+# FUENTES DE LOS BLOQUES NUEVOS
+#   · Boren et al. 2011, Int J Sports Phys Ther 6(3):206-23 — EMG de glúteo
+#     medio y mayor: plancha lateral con abducción, plancha con extensión de
+#     cadera, clamshell.
+#   · Selkowitz et al. 2013, J Orthop Sports Phys Ther 43(2) — clam, paso
+#     lateral, puente a una pierna y cuadrupedia: glúteo sin cargar el TFL.
+#   · Ekstrom et al. 2007, J Orthop Sports Phys Ther 37:754-62 — bird dog
+#     (glúteo mayor) y plancha lateral (glúteo medio).
+#   · McGill 2010, Strength Cond J — big 3; el superman comprime la columna
+#     el doble que el bird dog; pausas de menos de 10".
+#   · Callaghan, Gunning y McGill 1998, Phys Ther 78(1):8-18 — extender una
+#     pierna con el tronco quieto carga poco la columna.
+#   · Crow et al. 2012, J Strength Cond Res 26(2):438-42 y Comyns et al.
+#     2015, J Hum Kinet — activación de glúteo sin carga antes del esfuerzo;
+#     dejar unos 8' antes de lo explosivo.
+#   · Escamilla et al. 2000, Med Sci Sports Exerc 32(7) y Hanen et al. 2025,
+#     Front Bioeng Biotechnol 13 — el sumo pide abducción y rotación externa.
+#   · Seyedi et al. 2022, Physical Treatments 12(4) — core cansado antes de
+#     sentadillas: peor cinemática de rodilla. Activar sí, fatigar no.
+# ═══════════════════════════════════════════════════════════════
+
+headers:
+  aerobico: "ESTABILIDAD"     # el resto de los contextos sale como "CORE"
+
+reglas:
+  # Un mismo ejercicio, en el mismo día, como máximo estas semanas seguidas
+  # (la dosis no cuenta: 15" o 30" de L-sit es L-sit).
+  max_semanas_seguidas: 3
+  # Días con T2B (skill, test o mantenimiento): el core lleva al menos uno de
+  # estos ejercicios. El ciclo pide el mantenimiento de T2B "en core (Hollow,
+  # L-Sit, Half T2B)". Se buscan dentro del texto de cada línea.
+  t2b_en_core: ["hollow", "l-sit", "half t2b"]
+
+bloques:
+
+  # ══════════════════════════════════════════════════════════════════════
+  # DÍA DE FRONT SQUAT + HIP THRUST  (contexto: sentadilla_frontal)
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: frontal_01
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_rotacion]
+    origen: "Brisa · Ago S4 · Día 1"
+    lineas:
+      - "12/12 Wood chop"
+      - "20 Superman con dos discos 2,5 kg"
+
+  - id: frontal_02
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lateral, anti_rotacion]
+    origen: "Brisa · Ago S4 · Día 2"
+    lineas:
+      - "20\"/20\" Side plank"
+      - "12 Plank shoulder taps"
+
+  - id: frontal_03
+    contexto: [sentadilla_frontal]
+    fases: [descarga]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension]
+    origen: "Brisa · Ago S5 · Día 1"
+    lineas:
+      - "12 Wood chop right"
+      - "12 Wood chop left"
+      - "40\" Plancha con disco"
+
+  - id: frontal_04
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_rotacion]
+    origen: "Brisa · Set S1 · Día 1"
+    lineas:
+      - "10/10 Plank pull through"
+      - "15 Superman c/ discos fraccionados"
+
+  - id: frontal_05
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, compresion]
+    origen: "Brisa · Set S2 · Día 1"
+    lineas:
+      - "12 Dragon flags con pelota"
+      - "20 Superman con dos discos 2,5 kg"
+
+  - id: frontal_06
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lateral, compresion]
+    origen: "Brisa · Set S2 · Día 2"
+    lineas:
+      - "20\"/20\" Side plank"
+      - "20\" Hang L-sit"
+
+  - id: frontal_07
+    contexto: [sentadilla_frontal]
+    fases: [pico, test]
+    formato: {rondas: 3}
+    activa: [compresion]
+    origen: "Brisa · Set S3 · Día 1, Set S4 · Día 1"
+    lineas:
+      - "15\" Hang L-sit"
+      - "10 Half T2B con abmat"
+
+  - id: frontal_08
+    contexto: [sentadilla_frontal]
+    fases: [pico, test]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension]
+    origen: "Brisa · Set S3 · Día 3, Set S4 · Día 3"
+    lineas:
+      - "16 Limb plank"
+      - "12 Wood chop left"
+      - "12 Wood chop right"
+
+  - id: frontal_09
+    contexto: [sentadilla_frontal]
+    fases: [descarga]
+    formato: {rondas: 2}
+    activa: [lateral, anti_extension]
+    origen: "Brisa · Oct S1 · Día 2"
+    lineas:
+      - "10 Dead bug con disco"
+      - "20\"/20\" Side plank"
+
+  - id: frontal_10
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 4}
+    activa: [anti_rotacion, anti_extension]
+    origen: "Brisa · Oct S2 · Día 1"
+    lineas:
+      - "12 Plank shoulder taps"
+      - "12 Plancha alta con Pallof press"
+
+  - id: frontal_11
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion]
+    origen: "Brisa · Oct S3 · Día 1"
+    lineas:
+      - "10 Wood chop left"
+      - "10 Wood chop right"
+
+  - id: frontal_12
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, compresion]
+    origen: "Brisa · Oct S4 · Día 1"
+    lineas:
+      - "12/12 Wood chop"
+      - "15 Sit ups OH con disco"
+
+  - id: frontal_13
+    contexto: [sentadilla_frontal]
+    fases: [descarga]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension, compresion]
+    origen: "Brisa · Nov S1 · Día 1"
+    lineas:
+      - "12/12 Wood chop"
+      - "25\" Hollow hold (rodillas flex.)"
+      - "10 Half T2B con abmat"
+
+  - id: frontal_14
+    contexto: [sentadilla_frontal, gimnasia]
+    fases: [normal, descarga]
+    formato: {rondas: 3}
+    activa: [lateral, rotacion, anti_extension]
+    origen: "Brisa · Nov S1 · Día 2, Dic S1 · Día 1, Dic S2 · Día 1 (+1)"
+    lineas:
+      - "16 Limb plank"
+      - "30\" Lateral plank left"
+      - "30\" Lateral plank right"
+      - "20 Russian twist con disco"
+
+  - id: frontal_15
+    contexto: [sentadilla_frontal, gimnasia]
+    fases: [normal, descarga]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, compresion]
+    origen: "Brisa · Nov S2 · Día 1, Dic S1 · Día 2"
+    lineas:
+      - "12 Plank pull through"
+      - "30\" Hang L-sit"
+
+  - id: frontal_16
+    contexto: [sentadilla_frontal]
+    fases: [pico]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_rotacion]
+    origen: "Brisa · Nov S3 · Día 1"
+    lineas:
+      - "12/12 Pallof press con banda"
+      - "15 Buenos días con barra"
+
+  - id: frontal_17
+    contexto: [sentadilla_frontal]
+    fases: [test]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_extension, compresion]
+    origen: "Brisa · Nov S4 · Día 1"
+    lineas:
+      - "12 Hollow rock"
+      - "12 Superman c/ discos fraccionados"
+      - "12 Kipping bar"
+      - "10 Half T2B con abmat"
+
+  - id: frontal_18
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension]
+    origen: "Brisa · Dic Adaptación · Día 1"
+    lineas:
+      - "12/12 Plank shoulder taps"
+      - "12 Plancha alta con Pallof press"
+
+  - id: frontal_19
+    contexto: [sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, compresion]
+    origen: "Brisa · Dic Adaptación · Día 2, Dic S2 · Día 2"
+    lineas:
+      - "12/12 Plank pull through"
+      - "30\" Hang L-sit"
+
+  # ══════════════════════════════════════════════════════════════════════
+  # DÍA DE SUMO + BACK SQUAT · tus bloques con activación lumbar  (bisagra, sentadilla)
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: bisagra_01
+    contexto: [bisagra, sentadilla]
+    fases: [descarga]
+    formato: {rondas: 4}
+    activa: [lumbar, compresion]
+    origen: "Brisa · Ago S5 · Día 2"
+    lineas:
+      - "12 Dragon flags con pelota"
+      - "12 Superman con discos"
+
+  - id: bisagra_02
+    contexto: [bisagra, sentadilla]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_rotacion, anti_extension]
+    origen: "Brisa · Set S1 · Día 3"
+    lineas:
+      - "10 Buenos días con barra"
+      - "12/12 Pallof press con banda"
+      - "20 Dead bug con disco"
+
+  - id: bisagra_03
+    contexto: [bisagra, sentadilla]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, rotacion, anti_extension]
+    origen: "Brisa · Oct S4 · Día 3"
+    lineas:
+      - "10 Buenos días con barra"
+      - "20 Russian twist con disco"
+      - "40\" Plancha con disco"
+
+  - id: bisagra_04
+    contexto: [bisagra, sentadilla]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, lateral]
+    origen: "Brisa · Nov S2 · Día 2"
+    lineas:
+      - "30\"/30\" Side plank"
+      - "12 Buenos días con barra"
+
+  # También para el Día A: mantenimiento de T2B (Hollow, L-sit, Half T2B).
+  - id: bisagra_05
+    contexto: [bisagra, sentadilla, sentadilla_frontal]
+    fases: [pico]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_extension, compresion]
+    origen: "Brisa · Nov S3 · Día 3"
+    lineas:
+      - "30\" Hollow hold"
+      - "10 Half T2B con abmat"
+      - "20 Superman con disco"
+
+  - id: bisagra_06
+    contexto: [bisagra, sentadilla]
+    fases: [test]
+    formato: {rondas: 3}
+    activa: [gluteo, lumbar, lateral, anti_rotacion, anti_extension]
+    origen: "Brisa · Nov S4 · Día 3"
+    lineas:
+      - "20\"/20\" Side plank con abducción"
+      - "12/12 Wood chop"
+      - "12 Buenos días con barra"
+
+  - id: bisagra_07
+    contexto: [bisagra, sentadilla, gimnasia]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_extension, compresion]
+    origen: "Brisa · Dic S2 · Día 4, Dic S3 · Día 2"
+    lineas:
+      - "8 Half T2B con abmat"
+      - "30\" Hollow rock"
+      - "35\" Plancha baja"
+      - "10 Buenos días con barra"
+
+  # ─── Bloques nuevos · dic 2026 ───────────────────────────────────────
+  # Regla: 1 de glúteo (abducción o rotación externa para el sumo, extensión
+  # de cadera para el back squat) + 1 lumbar de poca carga o bisagra liviana
+  # + 1 de estabilización o lateral si entra en el tiempo. Pausas cortas,
+  # nada al fallo. En los nuevos va bird dog en vez de superman.
+
+  # Puente con banda (glúteo mayor y medio) + bird dog (glúteo mayor y
+  # extensores con poca carga) + plancha lateral (glúteo medio).
+  # Cue del puente (McGill): apretar glúteos, empujar con los pies y rotar
+  # la cadera hacia afuera si toman el trabajo los isquios.
+  - id: gluteo_big3
+    contexto: [bisagra, sentadilla]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [gluteo, lumbar, lateral]
+    origen: "Nuevo · dic 2026 · Boren 2011, Ekstrom 2007, McGill 2010"
+    lineas:
+      - "10 Glute bridge c/ banda pausa 2\""
+      - "6/6 Bird dog con pausa 3\""
+      - "20\"/20\" Side plank"
+
+  # Más para el sumo: clamshell (el que mejor trabaja glúteo sin cargar el
+  # TFL; el sumo pide rotación externa) + buenos días (ensayo de la
+  # bisagra) + dead bug (estabilización).
+  - id: sumo_clamshell
+    contexto: [bisagra, sentadilla]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [gluteo, lumbar, anti_extension]
+    origen: "Nuevo · dic 2026 · Selkowitz 2013, Hanen 2025"
+    lineas:
+      - "12/12 Clamshell con banda"
+      - "10 Buenos días con barra"
+      - "10 Dead bug con disco"
+
+  # Más para el sumo y corto, para semanas pesadas: la plancha lateral con
+  # abducción es lo que más activó el glúteo medio en Boren 2011.
+  - id: sumo_side_plank
+    contexto: [bisagra, sentadilla]
+    fases: [normal, pico]
+    formato: {rondas: 3}
+    activa: [gluteo, lumbar, lateral]
+    origen: "Nuevo · dic 2026 · Boren 2011, Ekstrom 2007"
+    lineas:
+      - "6/6 Side plank con abducción"
+      - "6/6 Bird dog con pausa 3\""
+
+  # Más para el back squat: plancha con extensión de cadera (la que más
+  # activó el glúteo mayor), paso lateral (glúteo medio, controla el valgo)
+  # y hollow (anti-extensión). El paso lateral va liviano y sin Kb: no es
+  # el monster walk del burnout del Día B.
+  - id: squat_extension
+    contexto: [bisagra, sentadilla]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [gluteo, anti_extension]
+    origen: "Nuevo · dic 2026 · Boren 2011, Selkowitz 2013"
+    lineas:
+      - "8/8 Plank + extensión de cadera"
+      - "10/10 Pasos laterales con banda"
+      - "30\" Hollow hold"
+
+  # Puente a una pierna + Pallof (anti-rotación) + bisagra liviana.
+  - id: unilateral_pallof
+    contexto: [bisagra, sentadilla]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [gluteo, anti_rotacion, lumbar]
+    origen: "Nuevo · dic 2026 · Selkowitz 2013, Ekstrom 2007"
+    lineas:
+      - "8/8 Glute bridge a una pierna"
+      - "12/12 Pallof press con banda"
+      - "10 Buenos días con barra"
+
+  # Versión liviana para pico, test y descarga: activar sin cansar
+  # (Seyedi 2022, Comyns 2015).
+  - id: gluteo_liviano
+    contexto: [bisagra, sentadilla]
+    fases: [pico, test, descarga]
+    formato: {rondas: 2}
+    activa: [gluteo, lumbar, lateral]
+    origen: "Nuevo · dic 2026 · McGill 2010, Comyns 2015"
+    lineas:
+      - "10 Glute bridge pausa 2\""
+      - "6/6 Bird dog con pausa 3\""
+      - "15\"/15\" Side plank"
+
+  # ══════════════════════════════════════════════════════════════════════
+  # DÍA DE GIMNASIA · C2B, T2B, pull-ups  (contexto: gimnasia)
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: gimnasia_01
+    contexto: [gimnasia]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_extension, compresion]
+    origen: "Brisa · Set S1 · Día 2"
+    lineas:
+      - "8/8 One Arm OH Kb Sit up"
+      - "30\" Plancha alta + 30\" baja"
+      - "5 Dragon flags bajando lento en 5\""
+
+  - id: gimnasia_02
+    contexto: [gimnasia]
+    fases: [pico, test]
+    formato: {rondas: 4}
+    activa: [anti_extension, compresion]
+    origen: "Brisa · Set S3 · Día 2, Set S4 · Día 2"
+    lineas:
+      - "8 Dragon flags con pelota de 6 kg"
+      - "10 Dead bug con disco de 10 kg"
+      - "12 Kipping swing prolijos"
+      - "5 Pull ups butterfly o kipping"
+
+  - id: gimnasia_03
+    contexto: [gimnasia]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_extension]
+    origen: "Brisa · Oct S2 · Día 2"
+    lineas:
+      - "10 Dead bug con disco"
+      - "12 Superman c/ discos fraccionados"
+      - "12 Limb plank"
+
+  # También para el Día A: mantenimiento de T2B (Hollow, L-sit, Half T2B).
+  - id: gimnasia_04
+    contexto: [gimnasia, sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, rotacion, compresion]
+    origen: "Brisa · Oct S2 · Día 4"
+    lineas:
+      - "10 Half T2B con abmat"
+      - "16 Plank pull through"
+      - "20 Russian twist con disco"
+
+  - id: gimnasia_05
+    contexto: [gimnasia]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [lumbar, compresion]
+    origen: "Brisa · Oct S3 · Día 2"
+    lineas:
+      - "12 Buenos días con barra"
+      - "12 Hollow crunch"
+      - "9 Strict T2B"
+
+  # También para el Día A: mantenimiento de T2B (Hollow, L-sit, Half T2B).
+  - id: gimnasia_06
+    contexto: [gimnasia, sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension, compresion]
+    origen: "Brisa · Oct S3 · Día 3"
+    lineas:
+      - "12 Half T2B con abmat"
+      - "12/12 Pallof press con banda"
+      - "16 Limb plank"
+
+  - id: gimnasia_07
+    contexto: [gimnasia]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension]
+    origen: "Brisa · Oct S4 · Día 2"
+    lineas:
+      - "20 Dead bug con disco"
+      - "12 Roll out"
+      - "12 Pallof press con banda"
+
+  # También para el Día A: mantenimiento de T2B (Hollow, L-sit, Half T2B).
+  - id: gimnasia_08
+    contexto: [gimnasia, sentadilla_frontal]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension, compresion]
+    origen: "Brisa · Nov S2 · Día 4"
+    lineas:
+      - "10 Half T2B con abmat"
+      - "30\" Hollow rock"
+      - "12/12 Wood chop"
+
+  - id: gimnasia_09
+    contexto: [gimnasia]
+    fases: [pico]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension, compresion]
+    origen: "Brisa · Nov S3 · Día 2"
+    lineas:
+      - "8 Hanging leg raises"
+      - "35\" Plancha baja"
+      - "12/12 Wood chop"
+
+  - id: gimnasia_10
+    contexto: [gimnasia]
+    fases: [test]
+    formato: {rondas: 3}
+    activa: [lumbar, anti_extension, compresion]
+    origen: "Brisa · Nov S4 · Día 2"
+    lineas:
+      - "12 Hollow rock"
+      - "12 Superman c/ discos fraccionados"
+      - "12 Kipping bar"
+      - "3 Strict pull ups"
+
+  - id: gimnasia_11
+    contexto: [gimnasia]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension, compresion]
+    origen: "Brisa · Dic Adaptación · Día 4"
+    lineas:
+      - "10 Dragon flags"
+      - "12 Hollow rock con disco"
+      - "12 Pallof press con pierna"
+
+  # También para el Día A: mantenimiento de T2B (Hollow, L-sit, Half T2B).
+  - id: gimnasia_12
+    contexto: [gimnasia, sentadilla_frontal]
+    fases: [normal, descarga]
+    formato: {rondas: 3}
+    activa: [anti_extension, compresion]
+    origen: "Brisa · Dic S1 · Día 4"
+    lineas:
+      - "8 Half T2B con abmat"
+      - "30\" Hollow rock"
+      - "35\" Plancha baja"
+
+  # ══════════════════════════════════════════════════════════════════════
+  # DÍA AERÓBICO · sale con el header ESTABILIDAD  (contexto: aerobico)
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: aerobico_01
+    contexto: [aerobico]
+    fases: [normal, pico, descarga]
+    formato: {rondas: 3}
+    activa: [carry]
+    origen: "Brisa · Ago S4 · Día 3, Nov S3 · Día 4, Dic S1 · Día 3 (+1)"
+    lineas:
+      - "30 Mts Farmer's Carry"
+      - "30 Mts Over Head Kb Carry - RPE 8"
+
+  - id: aerobico_02
+    contexto: [aerobico]
+    fases: [descarga]
+    formato: {rondas: 3}
+    activa: [carry]
+    origen: "Brisa · Ago S5 · Día 3"
+    lineas:
+      - "30 Mts Front Rack Carry"
+      - "30 Mts Regional Carry pesado Kb"
+
+  - id: aerobico_03
+    contexto: [aerobico]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [compresion, carry]
+    origen: "Brisa · Set S1 · Día 4"
+    lineas:
+      - "30 Mts Regional Carry pesado Kb"
+      - "30 Mts Over Head Kb Carry - RPE 8"
+      - "20\" Hang L-sit"
+
+  - id: aerobico_04
+    contexto: [aerobico]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [carry]
+    origen: "Brisa · Set S2 · Día 3, Oct S2 · Día 3, Dic Adaptación · Día 3"
+    lineas:
+      - "30 Mts Regional Carry pesado Kb"
+      - "30 Mts Front Rack Carry - RPE 8"
+
+  - id: aerobico_05
+    contexto: [aerobico]
+    fases: [pico, test]
+    formato: {rondas: 3}
+    activa: [carry]
+    origen: "Brisa · Set S3 · Día 4, Set S4 · Día 4"
+    lineas:
+      - "30 Mts Front Rack Carry"
+      - "30 Mts Over Head Kb Carry - RPE 8"
+
+  - id: aerobico_06
+    contexto: [aerobico]
+    fases: [descarga]
+    formato: {rondas: 2}
+    activa: [anti_rotacion, carry]
+    origen: "Brisa · Oct S1 · Día 3"
+    lineas:
+      - "30/30 Mts Suitcase Carry con Kb"
+      - "10/10 Pallof press con banda"
+
+  - id: aerobico_07
+    contexto: [aerobico]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [gluteo, carry]
+    origen: "Brisa · Oct S3 · Día 4"
+    lineas:
+      - "30 Mts Regional Carry pesado Kb"
+      - "30 Mts Farmer's Carry"
+      - "15 American swing"
+
+  - id: aerobico_08
+    contexto: [aerobico]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [carry]
+    origen: "Brisa · Oct S4 · Día 4, Nov S2 · Día 3"
+    lineas:
+      - "30 Mts Front Rack Carry - RPE 8"
+      - "30 Mts Over Head Kb Carry - RPE 8"
+
+  - id: aerobico_09
+    contexto: [aerobico]
+    fases: [descarga]
+    formato: {rondas: 3}
+    activa: [carry]
+    origen: "Brisa · Nov S1 · Día 4"
+    lineas:
+      - "30 Mts Farmer's Carry"
+      - "30 Mts Over Head Walk con Kb"
+
+  - id: aerobico_10
+    contexto: [aerobico]
+    fases: [test]
+    formato: {rondas: 3}
+    activa: [carry]
+    origen: "Brisa · Nov S4 · Día 4"
+    lineas:
+      - "30 Mts Over Head Walk con Kb"
+      - "30 Mts Over Head Kb Carry - RPE 8"
+
+  - id: aerobico_11
+    contexto: [aerobico]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [carry]
+    origen: "Brisa · Dic S2 · Día 3"
+    lineas:
+      - "30 Mts Farmer's Carry"
+      - "30 Mts Front Rack Carry - RPE 8"
+
+  # ══════════════════════════════════════════════════════════════════════
+  # DÍA DE SKILLS + POTENCIA · HSW y C&J sin básico  (contexto: potencia)
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: potencia_01
+    contexto: [potencia]
+    fases: [normal]
+    formato: {rondas: 3}
+    activa: [anti_rotacion, anti_extension]
+    origen: "Brisa · Ago S4 · Día 4"
+    lineas:
+      - "12 Dead bug con banda y disco 2,5"
+      - "12 Plancha alta con Pallof press"
+      - "12 Plank pull through"
+
+  - id: potencia_02
+    contexto: [potencia]
+    fases: [descarga]
+    formato: {rondas: 3}
+    activa: [anti_extension, compresion]
+    origen: "Brisa · Ago S5 · Día 4"
+    lineas:
+      - "10 Half T2B strict"
+      - "15 Roll out"
+
+  - id: potencia_03
+    contexto: [potencia]
+    fases: [normal]
+    formato: {tabata: "30\" ON - 15\" OFF"}
+    activa: [compresion]
+    origen: "Brisa · Set S1 · Día 5"
+    lineas:
+      - "Hollow crunch"
+      - "V-ups"
+
+  - id: potencia_04
+    contexto: [potencia]
+    fases: [pico, test]
+    formato: {tabata: "25\" ON - 10\" OFF"}
+    activa: [lumbar, compresion]
+    origen: "Brisa · Set S3 · Día 5, Set S4 · Día 5"
+    lineas:
+      - "Hollow crunch"
+      - "Buenos días con barra"
+
+  - id: potencia_05
+    contexto: [potencia]
+    fases: [descarga]
+    formato: {rondas: 2}
+    activa: [lumbar, anti_extension]
+    origen: "Brisa · Oct S1 · Día 4"
+    lineas:
+      - "20\" Hollow hold"
+      - "10 Buenos días con barra (liviana)"
+
+  - id: potencia_06
+    contexto: [potencia]
+    fases: [normal]
+    formato: {tabata: "25\" ON - 10\" OFF"}
+    activa: [lateral]
+    origen: "Brisa · Oct S3 · Día 5"
+    lineas:
+      - "Lateral plank left"
+      - "Lateral plank right"
+
+  - id: potencia_07
+    contexto: [potencia]
+    fases: [normal]
+    formato: {tabata: "25\" ON - 10\" OFF"}
+    activa: [compresion]
+    origen: "Brisa · Oct S4 · Día 5"
+    lineas:
+      - "Strict T2B"
+      - "Hollow crunch"
+
+  - id: potencia_08
+    contexto: [potencia]
+    fases: [descarga]
+    formato: {tabata: "20\" ON - 10\" OFF"}
+    activa: [compresion]
+    origen: "Brisa · Nov S1 · Día 3"
+    lineas:
+      - "Hollow crunch"
+      - "Strict T2B"
+
+  - id: potencia_09
+    contexto: [potencia]
+    fases: [descarga]
+    formato: {tabata: "25\" ON - 10\" OFF"}
+    activa: [lumbar, anti_extension]
+    origen: "Brisa · Nov S1 · Día 5"
+    lineas:
+      - "Buenos días con barra"
+      - "Plancha baja con disco"
+
+  - id: potencia_10
+    contexto: [potencia]
+    fases: [pico]
+    formato: {tabata: "30\" ON - 15\" OFF"}
+    activa: [lateral]
+    origen: "Brisa · Nov S3 · Día 5"
+    lineas:
+      - "Lateral plank right"
+      - "Lateral plank left"

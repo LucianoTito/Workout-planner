@@ -1,0 +1,158 @@
+# Progresiones de Musculación y Levantamiento — ciclo 2026-12
+#
+# RM base (cierre del ciclo 2026-10): FS 91 · Sumo 105 · BS 100 · C&J 65
+#
+# Fuerza en mantenimiento mientras baja la grasa: el % RM no baja, bajan las
+# series. Es la señal que le dice al cuerpo que conserve el músculo.
+#
+# FIESTAS: S2 (21/12) y S3 (28/12) se entrenan con 3 días. El motor deja
+# completos el día de FS + Hip Thrust y el de Sumo + Back Squat; lo que se cae
+# es el volumen del día B (accesorios y tren superior) y el toque corto de HSW.
+# Esas dos semanas hacen de descarga (menos volumen, misma intensidad), así que
+# la S4 deja de ser descarga y pasa a Intensificación 3.
+#
+# La S6 trabaja singles al 92 %: Sumo y Back Squat cortaron el test por técnica,
+# no por fuerza, así que la semana pico busca confianza cerca del máximo.
+#
+# TESTS EN DÉFICIT: los básicos se testean con un single pesado a RPE 9, sin
+# intentos fallados (texto_test). Igualar la marca o quedar dentro del 3 %
+# = músculo conservado. En el historial, anotarlos como single a RPE 9.
+# S7: Front Squat (Día A) y Sumo (Día C). S8: Back Squat (Día C), así no van
+# dos máximos el mismo día (fuerza_base.por_ejercicio; porcentaje_rm 0 = no va).
+#
+# Olímpico 2×/semana:
+#   - skill_cj        → sesión pesada (Día E; 4 días → B; 3 días → A). PUSH JERK.
+#   - skill_cj_ligero → 2º toque técnico (Día D). SPLIT JERK, siempre < 65 %.
+
+semanas:
+  S1:
+    fase: "Adaptación a Carga"
+    fuerza_base:
+      series: 4
+      reps: 5
+      porcentaje_rm: 75
+      descripcion: "4 series x 5 reps al 75% RM"
+    skill_cj: "5 rondas: 1 Power Clean + 2 Push Jerk · 45 kg (~70%) · RPE 6 · foco: dip vertical y bloqueo arriba"
+    skill_cj_ligero: "Footwork de split jerk con barra sola 3x5 · pies rápidos, mismo largo de paso"
+    accesorios:
+      series: 3
+      reps: 12
+      intensidad: "RPE 6"
+      descripcion: "3 series x 12 reps (RPE 6)"
+
+  S2:
+    fase: "Intensificación 1 · Fiestas (3 días)"
+    fuerza_base:
+      series: 4
+      reps: 4
+      porcentaje_rm: 78
+      descripcion: "4 series x 4 reps al 78% RM"
+    skill_cj: "5 rondas: 1 Clean + 1 Push Jerk · 47,5-50 kg (~73-77%) · RPE 7 · foco: salir más bajo del piso"
+    skill_cj_ligero: "Jerk Balance 3x3 · 30 kg · RPE 4 · foco: pie de adelante plano"
+    accesorios:
+      series: 3
+      reps: 10
+      intensidad: "RPE 7"
+      descripcion: "3 series x 10 reps (RPE 7) · con 3 días no va"
+
+  S3:
+    fase: "Intensificación 2 · Fiestas (3 días)"
+    fuerza_base:
+      series: 4
+      reps: 4
+      porcentaje_rm: 82
+      descripcion: "4 series x 4 reps al 82% RM"
+    skill_cj: "EMOM 10': 1 Clean + 1 Push Jerk · 50-52,5 kg (~77-81%) · RPE 7,5"
+    skill_cj_ligero: "Split Jerk detrás de nuca 3x3 · 30-32,5 kg · RPE 5"
+    accesorios:
+      series: 3
+      reps: 8
+      intensidad: "RPE 8"
+      descripcion: "3 series x 8 reps (carga alta - RPE 8) · con 3 días no va"
+
+  S4:
+    fase: "Intensificación 3"
+    fuerza_base:
+      series: 4
+      reps: 3
+      porcentaje_rm: 84
+      descripcion: "4 series x 3 reps al 84% RM"
+    skill_cj: "5 rondas: 1 Clean + 1 Push Jerk · 52,5-55 kg (~81-85%) · RPE 8"
+    skill_cj_ligero: "Split Jerk detrás de nuca 3x3 · 32,5-35 kg (~50-54%) · RPE 5"
+    accesorios:
+      series: 3
+      reps: 8
+      intensidad: "RPE 8"
+      descripcion: "3 series x 8 reps (carga alta - RPE 8)"
+
+  S5:
+    fase: "Definición 1"
+    fuerza_base:
+      series: 3
+      reps: 3
+      porcentaje_rm: 87
+      descripcion: "3 series x 3 reps al 87% RM (menos series, más intensidad)"
+    skill_cj: "5 rondas: 1 C&J con push jerk · 55-57,5 kg (~85-88%) · RPE 8 · descanso 2'"
+    skill_cj_ligero: "Pause Dip Split Jerk 3x2 · 35-37,5 kg (~55-58%) · RPE 5"
+    accesorios:
+      series: 3
+      reps: 8
+      intensidad: "RPE 8"
+      descripcion: "3 series x 8 reps — RPE 8, en formato densidad (descanso recortado)"
+
+  S6:
+    fase: "Pico de Fuerza"
+    fuerza_base:
+      series: 4
+      reps: 1
+      porcentaje_rm: 92
+      descripcion: "4 singles al 92% RM · descanso 3' · misma técnica que en el test"
+    skill_cj: "EMOM 8': minuto impar 1 C&J con push jerk · 57,5-60 kg (~88-92%) · RPE 8,5-9"
+    skill_cj_ligero: "Split Jerk desde rack 4x2 · 40 kg (~62%) · RPE 6 · grabar una serie"
+    accesorios:
+      series: 3
+      reps: 6
+      intensidad: "RPE 8-9"
+      descripcion: "3 series x 6 reps — RPE 8-9, en formato densidad"
+
+  S7:
+    fase: "TOMA DE MARCAS"
+    fuerza_base:
+      series: 0
+      reps: 0
+      porcentaje_rm: 100
+      texto_test: "TEST: single pesado a RPE 9, sin intentos fallados"
+      descripcion: "Test de FS y Sumo con single a RPE 9 (el Back Squat va en S8)"
+      por_ejercicio:
+        back_squat:
+          porcentaje_rm: 0      # no se testea el mismo día que el sumo
+    skill_cj: "Testeo 1RM C&J (push jerk) — piramidal: 50%(3) 60%(2) 70%(1) 80%(1) 85%(1) 90%(1) 95%(1) 100%+ · RPE 10"
+    skill_cj_ligero: "Barra sola + movilidad (día previo al test de C&J)"
+    accesorios:
+      series: 0
+      reps: 0
+      intensidad: "ninguna"
+      descripcion: "Sin accesorios (semana de tests)"
+
+  S8:
+    fase: "Liviana · Test de Back Squat"
+    fuerza_base:
+      series: 3
+      reps: 3
+      porcentaje_rm: 62
+      descripcion: "3 series x 3 reps al 62% RM (mantenimiento) · Back Squat: test"
+      por_ejercicio:
+        back_squat:
+          series: 0
+          reps: 0
+          porcentaje_rm: 100    # test (Día C)
+          texto_test: "TEST: single pesado a RPE 9, sin intentos fallados"
+        sumo_deadlift:
+          porcentaje_rm: 0      # se testeó en S7: esta semana no va
+    skill_cj: "4 rondas técnicas: 1 Clean + 1 Push Jerk · 40 kg (~62%) · RPE 5"
+    skill_cj_ligero: "Split Jerk desde rack 3x2 · 40 kg · RPE 5 · video para comparar con la S6"
+    accesorios:
+      series: 2
+      reps: 12
+      intensidad: "RPE 6"
+      descripcion: "2 series x 12 reps (RPE 6)"

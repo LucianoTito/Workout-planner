@@ -1,0 +1,136 @@
+# Progresiones de Musculación y Levantamiento — ciclo 2026-10
+#
+# Ejercicios que usan % RM para Fuerza Base:
+#   - Front Squat (Día A)
+#   - Sumo Deadlift (Día C)
+#   - Back Squat (Día C)  ← variante NORMAL, RM de trabajo 95 kg
+#
+# El % RM no baja por la fase de definición: lo que baja son las series.
+# S6 es la semana pico (90%) y S7 testea.
+#
+# Estímulo olímpico 2×/semana:
+#   - skill_cj         → sesión principal (día E; 4 días → B, 3 días → A)
+#                        S1-S4 bloque de CLEAN · S5-S7 C&J completo
+#   - skill_cj_ligero  → 2º toque técnico (día D · Aeróbico/Pacing)
+#                        vacío = sin 2º toque esa semana (S4 descarga)
+
+semanas:
+  S1:
+    fase: "Adaptación a Carga"
+    fuerza_base:
+      series: 4
+      reps: 5
+      porcentaje_rm: 75
+      descripcion: "4 series x 5 reps al 75% RM"
+    skill_cj: "5 rondas: 3 Tall Clean + 2 Hang Clean desde rodilla · 32,5 kg (~50%) · RPE 5 · foco: turnover y recepción"
+    skill_cj_ligero: "Footwork de split jerk con barra sola 3x3 · pies rápidos"
+    accesorios:
+      series: 3
+      reps: 12
+      intensidad: "RPE 6"
+      descripcion: "3 series x 12 reps (RPE 6)"
+
+  S2:
+    fase: "Intensificación 1"
+    fuerza_base:
+      series: 4
+      reps: 4
+      porcentaje_rm: 78
+      descripcion: "4 series x 4 reps al 78% RM"
+    skill_cj: "5 rondas: 2 Clean Pull pausa rodilla + 2 Power Clean · 40-42,5 kg (~62-65%) · RPE 6-7"
+    skill_cj_ligero: "Jerk Balance 3x3 · 30 kg · RPE 4"
+    accesorios:
+      series: 3
+      reps: 10
+      intensidad: "RPE 7"
+      descripcion: "3 series x 10 reps (RPE 7)"
+
+  S3:
+    fase: "Intensificación 2"
+    fuerza_base:
+      series: 4
+      reps: 4
+      porcentaje_rm: 82
+      descripcion: "4 series x 4 reps al 82% RM"
+    skill_cj: "5 rondas: 1 Clean desde piso + 1 Clean pausa 2\" en recepción · 47,5-50 kg (~73-77%) · RPE 7,5 · foco: apertura de cadera"
+    skill_cj_ligero: "Pause Dip Split Jerk 3x2 · 35 kg · RPE 5"
+    accesorios:
+      series: 3
+      reps: 8
+      intensidad: "RPE 8"
+      descripcion: "3 series x 8 reps (carga alta - RPE 8)"
+
+  S4:
+    fase: "Descarga Técnica"
+    fuerza_base:
+      series: 3
+      reps: 3
+      porcentaje_rm: 60
+      descripcion: "3 series x 3 reps al 60% RM"
+    skill_cj: "Descarga técnica: 3 rondas de 3 Tall Clean + 3 Clean Pull · 30 kg · RPE 4"
+    skill_cj_ligero: ""   # descarga — sin 2º toque
+    accesorios:
+      series: 2
+      reps: 10
+      intensidad: "RPE 5"
+      descripcion: "2 series x 10 reps livianas (RPE 5)"
+
+  S5:
+    fase: "Definición 1"
+    fuerza_base:
+      series: 3
+      reps: 3
+      porcentaje_rm: 85
+      descripcion: "3 series x 3 reps al 85% RM (menos series, misma intensidad)"
+    skill_cj: "5 rondas: 1 Clean + 1 Split Jerk · 50-52,5 kg (~80-84%) · RPE 8"
+    skill_cj_ligero: "Split Jerk desde rack 3x2 · 40 kg · RPE 5-6"
+    accesorios:
+      series: 3
+      reps: 8
+      intensidad: "RPE 8"
+      descripcion: "3 series x 8 reps — RPE 8, en formato densidad (descanso recortado)"
+
+  S6:
+    fase: "Pico de Fuerza"
+    fuerza_base:
+      series: 3
+      reps: 2
+      porcentaje_rm: 90
+      descripcion: "3 series x 2 reps al 90% RM"
+    skill_cj: "EMOM 8': minuto impar 1 C&J completo · 55-57,5 kg (~88-92%) · RPE 8,5-9"
+    skill_cj_ligero: "Técnica pura 2 rondas · 35 kg · RPE 4"
+    accesorios:
+      series: 3
+      reps: 6
+      intensidad: "RPE 8-9"
+      descripcion: "3 series x 6 reps — RPE 8-9, en formato densidad"
+
+  S7:
+    fase: "TOMA DE MARCAS"
+    fuerza_base:
+      series: 0
+      reps: 0
+      porcentaje_rm: 100
+      descripcion: "¡Testeo de 1 RM Absoluto!"
+    skill_cj: "Testeo 1RM C&J — piramidal: 50%(3) 60%(2) 70%(1) 80%(1) 85%(1) 90%(1) 95%(1) 100%+ · RPE 10"
+    skill_cj_ligero: "Barra sola + movilidad (día previo al test)"
+    accesorios:
+      series: 0
+      reps: 0
+      intensidad: "ninguna"
+      descripcion: "Sin accesorios (semana de tests)"
+
+  S8:
+    fase: "Liviana · Estética"
+    fuerza_base:
+      series: 3
+      reps: 3
+      porcentaje_rm: 62
+      descripcion: "3 series x 3 reps al 62% RM (mantenimiento)"
+    skill_cj: "4 rondas técnicas: 1 Tall Clean + 1 Clean desde piso + 1 Split Jerk · 35 kg · RPE 5"
+    skill_cj_ligero: "Footwork de split jerk con barra sola 3x3"
+    accesorios:
+      series: 2
+      reps: 12
+      intensidad: "RPE 6"
+      descripcion: "2 series x 12 reps (RPE 6)"

@@ -1,0 +1,106 @@
+# Tren superior — ciclo 2026-12 (Día B, al cierre)
+#
+# CAMBIO DE CRITERIO RESPECTO AL CICLO 2026-10
+#   Hasta acá la regla era no ensanchar hombro, espalda ni brazo. En el
+#   cuestionario de cierre ella eligió priorizar el rendimiento aunque sume
+#   algo de músculo arriba. Su punto flojo en los WODs eran los ring dips (casi
+#   siempre con banda) y las dominadas cortadas, así que la sección pasa de
+#   "retención de tono" a fuerza-resistencia de esos dos movimientos.
+#   Hoy está 5/5 con cómo se ve arriba: seguir midiendo bíceps y pecho cada
+#   4 semanas para que no haya sorpresas.
+#
+# Ring dips y dominadas progresan por VARIANTE (negativos → estrictos →
+# volumen), no por kilos: cada semana define su texto en `por_ejercicio`.
+# El face pull sigue el esquema general de la semana.
+# Sale el curl de martillo: las dominadas estrictas ya trabajan el bíceps.
+#
+# FIESTAS: con 3 días (S2-S3) no hay Día B, así que esta sección no se
+# entrena esas semanas. La S4 retoma desde el nivel que tenía la S2.
+
+titulo: "TREN SUPERIOR"
+
+ejercicios:
+  - id: ring_dips
+    nombre: "Ring Dips"
+    unidad: ""   # estricto = hombro por debajo del codo y bloqueo arriba
+  - id: dominadas_estrictas
+    nombre: "Pull-ups estrictos"
+    unidad: ""
+  - id: hombro_posterior
+    nombre: "Band Pull-apart o Face Pull con banda"
+    unidad: ""
+    nota: "Tensión baja"
+
+semanas:
+  S1:
+    series: 3
+    reps: "15-20"
+    rpe: 7
+    descripcion: "Base: estrictos + negativos"
+    por_ejercicio:
+      ring_dips: "4 x (3 estrictos + 3 negativos de 4\") · si no salen los 3 estrictos, banda amarilla"
+      dominadas_estrictas: "4 x 3 · pausa de 1\" arriba · si no salen, negativos de 4\""
+
+  S2:
+    series: 3
+    reps: "15-20"
+    rpe: 7
+    descripcion: "Más estrictos, menos negativos (solo si la semana va con 4-5 días)"
+    por_ejercicio:
+      ring_dips: "4 x (4 estrictos + 2 negativos de 4\")"
+      dominadas_estrictas: "4 x 4"
+
+  S3:
+    series: 3
+    reps: "15-20"
+    rpe: 7
+    descripcion: "Solo estrictos (solo si la semana va con 4-5 días)"
+    por_ejercicio:
+      ring_dips: "4 x 5 estrictos · si se corta, completar con banda"
+      dominadas_estrictas: "4 x 5"
+
+  S4:
+    series: 3
+    reps: "15-20"
+    rpe: 7
+    descripcion: "Vuelta después de las fiestas: retoma desde el nivel de la S2"
+    por_ejercicio:
+      ring_dips: "4 x (4 estrictos + 2 negativos de 4\")"
+      dominadas_estrictas: "4 x 4"
+
+  S5:
+    series: 3
+    reps: "15-20"
+    rpe: 7
+    descripcion: "Solo estrictos"
+    por_ejercicio:
+      ring_dips: "4 x 5 estrictos · si se corta, completar con banda"
+      dominadas_estrictas: "4 x 5"
+
+  S6:
+    series: 3
+    reps: "15-20"
+    rpe: 7
+    descripcion: "Submáximo antes del test"
+    por_ejercicio:
+      ring_dips: "3 series al máximo menos 1"
+      dominadas_estrictas: "3 series al máximo menos 1"
+
+  S7:
+    series: 1
+    reps: ""
+    rpe: 0
+    descripcion: "Test de ring dips; el de pull-ups va en el bloque de C2B"
+    por_ejercicio:
+      ring_dips: "TEST: Max Unbroken Ring Dips"
+      dominadas_estrictas: ""
+      hombro_posterior: ""
+
+  S8:
+    series: 2
+    reps: "15-20"
+    rpe: 6
+    descripcion: "Mantenimiento técnico"
+    por_ejercicio:
+      ring_dips: "2 x 4 estrictos técnicos"
+      dominadas_estrictas: "2 x 4"

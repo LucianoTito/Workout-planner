@@ -1,0 +1,69 @@
+# Progresión de Pliometría (PAP) — ciclo 2026-10
+# Acompaña al bloque olímpico: el motor la ubica en el día que lo absorbe
+#   5 días → Día E · 4 días → Día B · 3 días → Día A
+#
+# REGLA FIJA DEL PROYECTO: bajada caminando (step-down), nunca rebotando.
+#
+# La altura sube SOLO si el aterrizaje sale limpio. En setiembre apiló un
+# disco de 15 kg sobre los 60 cm porque 70 cm le daba miedo: el miedo es
+# información útil, significa que la altura está por encima de lo que
+# controla. Mejor dos semanas más en 60 y un salto limpio.
+#
+# Reps bajas a propósito: la potencia pura no tolera volumen alto.
+
+semanas:
+  S1:
+    ejercicio: "Seated Box Jump"
+    series: 4
+    reps: 3
+    altura: "Cajón 50 cm + discos"
+    foco: "Técnica de aterrizaje: recibir suave, cadera atrás"
+
+  S2:
+    ejercicio: "Seated Box Jump"
+    series: 4
+    reps: 3
+    altura: "Subir altura vs S1 (si el aterrizaje salió limpio)"
+    foco: "Consistencia: mismos saltos, más limpios"
+
+  S3:
+    ejercicio: "High Box Jump"
+    series: 4
+    reps: 2
+    altura: "Con contramovimiento"
+    foco: "Potencia máxima, salto explosivo"
+
+  S4:
+    ejercicio: "Saltos a cajón bajos"
+    series: 3
+    reps: 3
+    altura: "Cajón bajo, sin peso (descarga)"
+    foco: "Mantenimiento, sin fatiga"
+
+  S5:
+    ejercicio: "High Box Jump"
+    series: 4
+    reps: 2
+    altura: "Casi máxima"
+    foco: "Explosividad, altura casi máxima"
+
+  S6:
+    ejercicio: "Pliometría reactiva"
+    series: 3
+    reps: 2
+    altura: "Broad Jump → Box Jump (encadenado)"
+    foco: "Pico de RFD (ritmo de desarrollo de fuerza)"
+
+  S7:
+    ejercicio: "SIN PLIOMETRÍA"
+    series: 0
+    reps: 0
+    altura: "Semana de tests"
+    foco: ""
+
+  S8:
+    ejercicio: "Saltos a cajón bajos"
+    series: 3
+    reps: 3
+    altura: "Cajón bajo, sin peso"
+    foco: "Aterrizaje suave, cadera atrás"

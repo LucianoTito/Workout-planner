@@ -1,0 +1,55 @@
+# Progresiones de Pacing — ciclo 2026-10
+# Crucero base del atleta: 48 RPM (testeado setiembre 2026, era 44).
+# El ciclo busca 50.
+#
+# Exhalaciones largas en los minutos de recuperación, como el ciclo anterior:
+# la idea es remover lactato sin que las piernas se carguen.
+
+semanas:
+  S1:
+    formato: "EMOM 16 min"
+    bloque1: "30\" Trabajo / 30\" Rest"
+    bloque2: "30\" Pedaleo suave / 30\" Rest"
+    metrica: "Trabajo: 50 RPM / Suave: debajo de 36 RPM"
+
+  S2:
+    formato: "EMOM 16 min"
+    bloque1: "40\" Trabajo / 20\" Rest"
+    bloque2: "40\" Pedaleo suave / 20\" Rest"
+    metrica: "Trabajo: 49 RPM / Suave: debajo de 36 RPM"
+
+  S3:
+    formato: "EMOM 20 min"
+    bloque1: "45\" Trabajo / 15\" Rest"
+    bloque2: "45\" Pedaleo suave / 15\" Rest"
+    metrica: "Clavar las 48 RPM (Crucero) en min impares"
+
+  S4:
+    formato: "Descarga"
+    bloque1: "30\" Trabajo / 30\" Rest"
+    bloque2: "30\" Pedaleo suave / 30\" Rest"
+    metrica: "Mantener 44 RPM en trabajo"
+
+  S5:
+    formato: "EMOM 20 min"
+    bloque1: "50\" Trabajo / 10\" Rest"
+    bloque2: "50\" Pedaleo suave / 10\" Rest"
+    metrica: "Subir +1 RPM sobre el crucero (Objetivo 49 RPM)"
+
+  S6:
+    formato: "Intervalos 4x3'"
+    bloque1: "3 Minutos de Trabajo Continuo"
+    bloque2: "90 Segundos Descanso Pasivo Total"
+    metrica: "Sostener 50 RPM los 3 minutos completos"
+
+  S7:
+    formato: "RE-TEST"
+    bloque1: "Test de 3 Minutos Máximos"
+    bloque2: "—"
+    metrica: "¡Buscar el nuevo RPM de Crucero!"
+
+  S8:
+    formato: "Zona 2 continua"
+    bloque1: "20-30 Minutos continuos"
+    bloque2: "—"
+    metrica: "40-42 RPM · respiración nasal, boca cerrada"

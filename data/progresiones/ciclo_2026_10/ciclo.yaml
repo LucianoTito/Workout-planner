@@ -1,0 +1,76 @@
+# ═══════════════════════════════════════════════════════════════
+# CICLO 2026-10 · RECOMPOSICIÓN — 8 SEMANAS (Brisa)
+# ═══════════════════════════════════════════════════════════════
+# Sucesor del ciclo 2026-08 (ver data/progresiones/ciclo_2026_08/).
+# Inicio: 12/10/2026 · Cierre: 06/12/2026.
+#
+# OBJETIVO
+#   Recomposición corporal con foco estético en pierna y glúteo, llegando
+#   definida al verano, SIN resignar fuerza. El déficit calórico hace el
+#   trabajo estético; el entrenamiento sostiene la fuerza y la masa magra.
+#
+# QUÉ CAMBIA RESPECTO AL CICLO 2026-08
+#   · Back Squat normal (pie plano, ancho de hombros) en lugar de la variante
+#     de cuádriceps con stance cerrado y talones sobre disco. RM de trabajo
+#     recalibrado a 95 kg: el 102,5 era de la variante vieja.
+#   · El enfoque de cuádriceps se muda a la Sentadilla Búlgara, que además
+#     suma 3" de excéntrico en S5 porque venía clavada en 20 kg desde julio.
+#   · T2B sale de progresión dedicada (20 UB ya es sólido): pasa a volumen
+#     dentro de los WODs y a mantenimiento en el core.
+#   · HSW pasa a DOS toques semanales (día A corto + día E principal): con
+#     3 metros actuales la frecuencia rinde más que el volumen por sesión.
+#   · C2B es prioridad: las 3 primeras semanas trabajan el kipping (saltar
+#     en L, elevar la cadera) antes que el número de repeticiones.
+#   · Bloque de clean dedicado en S1-S4, C&J completo en S5-S7. Con 93 kg de
+#     front squat, el clean eficiente está entre 74 y 79: el cuello de
+#     botella es técnico, no de fuerza.
+#   · Secciones nuevas: BRAZOS (día B) y FINISHERS metabólicos (días A y C,
+#     solo S5-S6).
+#   · Step-ups altos entran como acompañante del día A.
+#
+# ESTRUCTURA DE FASES
+#   S1-S3 acumulación · S4 descarga · S5 definición · S6 pico (90%)
+#   S7 TESTS · S8 liviana/estética
+#   Los tests van en S7 y no en S8 para que la semana pico quede
+#   inmediatamente antes y la última semana la deje descansada.
+#
+# RESTRICCIONES ESTÉTICAS VIGENTES
+#   · Sin aislamiento de tríceps ni volúmenes altos de empuje vertical:
+#     el objetivo es NO ensanchar hombro, espalda ni brazo.
+#   · Sí entra aislamiento liviano y de altas reps de bíceps y hombro
+#     posterior (6 series semanales por grupo): es volumen de retención de
+#     tono, no de hipertrofia, y ninguno de los dos aporta ancho.
+#
+# ENTORNO
+#   Entrena sola en un box, sin máquinas comerciales. Bandas, mancuernas,
+#   barras, kettlebells y cajones.
+
+nombre: "Recomposición Oct-Dic 2026"
+atleta: "Brisa"
+inicio: "2026-10-12"
+fin: "2026-12-06"
+total_semanas: 8
+semana_descarga: 4
+semana_tests: 7
+
+# Títulos de día del ciclo. Pisan el valor por defecto de TipoDia cuando
+# el contenido del día cambió respecto al ciclo anterior.
+titulos_dias:
+  A_TREN_INFERIOR_T2B: "TREN INFERIOR + HSW CORTO"
+  B_GIMNASIA_C2B: "GIMNASIA + C2B + ESTÉTICA"
+  C_FUERZA_ABSOLUTA: "FUERZA ABSOLUTA"
+  D_CAPACIDAD_AEROBICA: "CAPACIDAD AERÓBICA + PACING"
+  E_RECUPERACION_SKILLS: "SKILLS + POTENCIA (HSW + CLEAN/C&J)"
+
+# Movilidad fija en la entrada en calor de los días A, C y E.
+# Son los dos puntos que ella marcó en sus notas de setiembre y los mismos
+# que limitan la recepción del clean y la profundidad del back squat sin
+# disco bajo el talón.
+movilidad_fija:
+  dias: ["A_TREN_INFERIOR_T2B", "C_FUERZA_ABSOLUTA", "E_RECUPERACION_SKILLS"]
+  texto: "Movilidad de tobillo (rodilla a la pared 2x10/lado) + apertura de cadera (90/90 2x6 · Cossack squat 2x10/lado)"
+
+notas: >-
+  Los WODs los escribe el coach aparte; el motor define fuerza, skills,
+  pacing, accesorios y finishers. En S5-S6 avisar que existen los finishers
+  para no apilar dos estímulos metabólicos el mismo día.

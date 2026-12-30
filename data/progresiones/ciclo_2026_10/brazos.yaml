@@ -1,0 +1,78 @@
+# Brazos — ciclo 2026-10 (Día B, 6 minutos al cierre)
+#
+# POR QUÉ ESTA SECCIÓN EXISTE Y POR QUÉ ES TAN CHICA
+#   La restricción estética del proyecto es no ensanchar hombro, espalda ni
+#   brazo. Pero al bajar la grasa, un brazo sin ningún estímulo directo
+#   queda delgado y sin tono, que no es el resultado buscado.
+#   La solución son 6 series semanales por grupo: volumen de RETENCIÓN de
+#   tono, no de hipertrofia. En déficit calórico y en 8 semanas, ese volumen
+#   no alcanza para ganar tamaño.
+#
+#   Solo bíceps y hombro posterior, que son justamente los dos que NO aportan
+#   ancho: el ancho viene del deltoides lateral y del dorsal. El hombro
+#   posterior además mejora la postura, que visualmente afina el torso.
+#   Tríceps y hombro ya tienen estímulo de sobra en los WODs (HSPU, ring
+#   dips, push press, thrusters, devil press), así que no entran acá.
+#
+# NO HAY REDUCCIÓN LOCALIZADA: la grasa del brazo no se quema entrenando el
+# brazo. La define el déficit. Esta sección solo decide si el brazo queda
+# tonificado o vacío cuando la grasa baja.
+
+ejercicios:
+  - id: curl_martillo
+    nombre: "Curl Martillo c/ Mancuernas"
+    unidad: ""
+    nota: "Peso liviano, sin balanceo"
+  - id: hombro_posterior
+    nombre: "Band Pull-apart o Face Pull con banda"
+    unidad: ""
+    nota: "Tensión baja, foco en postura"
+
+semanas:
+  S1:
+    series: 3
+    reps: "12-20"
+    rpe: 7
+    descripcion: "3 series de 12-20 reps — RPE 7. Subir reps en el rango antes de subir peso"
+
+  S2:
+    series: 3
+    reps: "12-20"
+    rpe: 7
+    descripcion: "3 series de 12-20 reps — RPE 7"
+
+  S3:
+    series: 3
+    reps: "12-20"
+    rpe: 7
+    descripcion: "3 series de 12-20 reps — RPE 7. Si llega a 20 reps cómoda, subir peso"
+
+  S4:
+    series: 0
+    reps: ""
+    rpe: 0
+    descripcion: "Sin brazos (descarga)"
+
+  S5:
+    series: 3
+    reps: "12-20"
+    rpe: 7
+    descripcion: "3 series de 12-20 reps — RPE 7"
+
+  S6:
+    series: 3
+    reps: "12-20"
+    rpe: 7
+    descripcion: "3 series de 12-20 reps — RPE 7"
+
+  S7:
+    series: 0
+    reps: ""
+    rpe: 0
+    descripcion: "Sin brazos (semana de tests)"
+
+  S8:
+    series: 2
+    reps: "15-20"
+    rpe: 6
+    descripcion: "2 series de 15-20 reps — RPE 6"

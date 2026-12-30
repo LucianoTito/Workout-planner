@@ -1,0 +1,143 @@
+# Acompañantes de Musculación — ciclo 2026-10
+#
+# Copenhague Plank  → Día A, junto a Front Squat + Hip Thrust
+# Step-ups altos    → Día A (nuevo en este ciclo)
+# Sentadilla Búlgara → Día C, junto a Sumo DL + Back Squat
+#
+# Los step-ups van al día A y no al B a propósito: el día B ya tiene C2B,
+# cuatro accesorios y los brazos, y un quinto ejercicio lo estiraba a más
+# de 75 minutos.
+
+copenhague:
+  nombre: "Copenhague Plank"
+  unidad: "por pierna"
+  dia: "A_TREN_INFERIOR_T2B"
+  semanas:
+    S1:
+      series: 3
+      reps: 10
+      nota: ""
+    S2:
+      series: 3
+      reps: 12
+      nota: ""
+    S3:
+      series: 3
+      reps: 12
+      nota: "Con peso"
+    S4:
+      series: 3
+      reps: 8
+      nota: "Liviano (descarga)"
+    S5:
+      series: 3
+      reps: 12
+      nota: "Con peso"
+    S6:
+      series: 3
+      reps: 10
+      nota: "Con peso (bajar volumen, semana pico)"
+    S7:
+      series: 2
+      reps: 8
+      nota: "Sin peso (semana de tests)"
+    S8:
+      series: 2
+      reps: 10
+      nota: "Sin peso"
+
+step_ups:
+  nombre: "Step-ups altos"
+  unidad: "por pierna"
+  dia: "A_TREN_INFERIOR_T2B"
+  semanas:
+    S1:
+      series: 3
+      reps: 12
+      rpe: 6
+      nota: "Cajón alto: subir con control, sin empujar con la pierna de atrás"
+    S2:
+      series: 3
+      reps: 10
+      rpe: 7
+      nota: ""
+    S3:
+      series: 3
+      reps: 8
+      rpe: 8
+      nota: "Carga alta"
+    S4:
+      series: 2
+      reps: 10
+      rpe: 5
+      nota: "Liviano (descarga)"
+    S5:
+      series: 3
+      reps: 8
+      rpe: 8
+      nota: ""
+    S6:
+      series: 3
+      reps: 6
+      rpe: 9
+      nota: "Máxima carga"
+    S7:
+      series: 0
+      reps: 0
+      rpe: 0
+      nota: "Semana de tests"
+    S8:
+      series: 2
+      reps: 12
+      rpe: 6
+      nota: ""
+
+bulgara:
+  # El enfoque de cuádriceps se muda acá: el back squat normal deja de
+  # cubrir ese estímulo. Venía clavada en mancuernas de 20 kg desde julio,
+  # así que S5 agrega 3" de excéntrico para que la progresión no dependa
+  # solo de sumar kilos. Objetivo del ciclo: mancuernas de 22,5 kg en S6.
+  nombre: "Sentadilla Búlgara (enfoque cuádriceps)"
+  unidad: "por pierna"
+  dia: "C_FUERZA_ABSOLUTA"
+  semanas:
+    S1:
+      series: 3
+      reps: 10
+      rpe: 7
+      nota: "Torso vertical, rodilla adelante"
+    S2:
+      series: 3
+      reps: 8
+      rpe: 8
+      nota: ""
+    S3:
+      series: 3
+      reps: 6
+      rpe: 8
+      nota: "Carga alta"
+    S4:
+      series: 3
+      reps: 8
+      rpe: 5
+      nota: "Liviano (descarga)"
+    S5:
+      series: 3
+      reps: 8
+      rpe: 8
+      nota: "Tempo: 3\" de excéntrico"
+    S6:
+      series: 3
+      reps: 6
+      rpe: 9
+      nota: "Objetivo del ciclo: mancuernas de 22,5 kg"
+    S7:
+      series: 0
+      reps: 0
+      rpe: 0
+      nota: "Semana de tests"
+    S8:
+      series: 2
+      reps: 10
+      rpe: 6
+      nota: ""

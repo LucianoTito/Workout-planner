@@ -1,0 +1,55 @@
+# Progresión de Pliometría (PAP) — ciclo 2026-12
+# El motor la ubica en el día que absorbe el bloque olímpico:
+#   5 días → Día E · 4 días → Día B · 3 días → Día A
+#
+# REGLA FIJA DEL PROYECTO: bajada caminando (step-down), nunca rebotando.
+#
+# PLANTA DEL PIE: en el cierre del ciclo anterior marcó molestia "a veces",
+# con muchas corridas o saltos al cajón. Por eso: máximo 12 saltos por sesión,
+# nada reactivo (sin broad jumps ni saltos encadenados) y, si ese día molesta,
+# todo pasa a Seated Box Jump, que aterriza sentada y casi no carga el pie.
+#
+# FIESTAS: S2 y S3 van con 3 días y sin pliometría, para que el Día 1 (que
+# absorbe HSW y C&J) no se estire. Una semana vacía ({}) = sin sección.
+
+semanas:
+  S1:
+    ejercicio: "Seated Box Jump"
+    series: 4
+    reps: 3
+    altura: "Cajón 50 cm + discos"
+    foco: "Bajada caminando"
+
+  S2: {}   # fiestas, 3 días
+
+  S3: {}   # fiestas, 3 días
+
+  S4:
+    ejercicio: "Seated Box Jump"
+    series: 4
+    reps: 3
+    altura: "Subir altura vs S1 si el aterrizaje sale limpio"
+    foco: "Bajada caminando"
+
+  S5:
+    ejercicio: "Box Jump con contramovimiento"
+    series: 4
+    reps: 2
+    altura: "60 cm + disco"
+    foco: "Bajada caminando · si molesta el pie: Seated Box Jump"
+
+  S6:
+    ejercicio: "High Box Jump"
+    series: 4
+    reps: 2
+    altura: "Casi máxima (aterrizaje limpio)"
+    foco: "Bajada caminando"
+
+  S7: {}   # semana de tests
+
+  S8:
+    ejercicio: "Saltos a cajón bajos"
+    series: 3
+    reps: 3
+    altura: "Cajón bajo, sin peso"
+    foco: "Bajada caminando"

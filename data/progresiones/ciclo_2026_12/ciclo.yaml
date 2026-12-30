@@ -1,0 +1,95 @@
+# ═══════════════════════════════════════════════════════════════
+# CICLO 2026-12 · DEFINICIÓN — 8 SEMANAS (Brisa)
+# ═══════════════════════════════════════════════════════════════
+# Sucesor del ciclo 2026-10 (ver data/progresiones/ciclo_2026_10/).
+# Descarga previa: 07/12 al 13/12/2026 (data/bloques/descarga_brisa_2026_12.yaml),
+# con el test de RM de Hip Thrust el Día 1.
+# Inicio: 14/12/2026 · Cierre: 07/02/2027.
+#
+# OBJETIVO
+#   Bajar grasa corporal perdiendo la menor cantidad posible de músculo.
+#   Segundo objetivo: gimnásticos (C2B, HSW y ring dips).
+#   El déficit lo maneja la nutricionista. El entrenamiento le da al cuerpo la
+#   razón para conservar el músculo: carga alta (75-92 % RM) con menos series,
+#   y el mismo estímulo de pierna y glúteo que le dio el 5/5 estético.
+#
+# QUÉ CAMBIA RESPECTO AL CICLO 2026-10
+#   · RM nuevos: FS 91 · Sumo 105 · BS 100 (primera marca real de la variante
+#     normal) · C&J 65 (push jerk) · crucero 52. Hip Thrust queda en 160 hasta
+#     el test del 07/12: con el número nuevo se regeneran las 8 semanas.
+#   · Sumo y Back Squat cortaron el test por técnica, no por fuerza: la S6
+#     trabaja singles al 92 % para ganar confianza cerca del máximo.
+#   · Tests en déficit: los básicos se testean con un single pesado a RPE 9, sin
+#     intentos fallados (texto_test). Igualar o quedar dentro del 3 % = músculo
+#     conservado. Gimnásticos, HSW, pacing y C&J se testean normal.
+#   · El test de Back Squat pasa a la S8 (fuerza_base.por_ejercicio): así no se
+#     testean dos levantamientos máximos el mismo día. Es lo que se hizo a mano
+#     en el ciclo anterior, ahora desde el YAML.
+#   · Jerk: push jerk para cargas altas (con ese salieron los 65 kg). El split se
+#     trabaja técnico, siempre por debajo del 65 %, para cargarlo más adelante.
+#   · Se levanta la restricción estética del tren superior: ella prioriza el
+#     rendimiento. BRAZOS pasa a TREN SUPERIOR con ring dips y dominadas
+#     estrictas, que eran su punto flojo en los WODs. Sale el curl de martillo
+#     (las dominadas cubren el bíceps) y sale el landmine press (los dips cubren
+#     el empuje).
+#   · C2B: lo que falta es subir la cadera. Drills de cadera a la barra antes de
+#     subir el volumen. Objetivo del test: 8-10 unbroken.
+#   · HSW con dos toques semanales, como antes. Objetivo del test: 10-12 m.
+#   · Pacing sobre crucero 52 + zona 2 con respiración nasal al cerrar la sesión
+#     del día D: le costó en la S8 y suma gasto sin sumar fatiga.
+#   · Sin finishers metabólicos: el gasto extra va por zona 2 y por caminatas en
+#     los días libres.
+#   · Planta del pie: molesta con muchas corridas o saltos al cajón. Pliometría
+#     con bajada caminando, pocas repeticiones y nada reactivo.
+#
+# ESTRUCTURA DE FASES
+#   S1 adaptación (5 días) · S2-S3 intensificación con 3 días por las fiestas:
+#   los básicos van completos y lo que baja es el volumen, así que esas dos
+#   semanas hacen de descarga · S4 intensificación 3 (5 días, sin descarga)
+#   · S5 definición (87 %) · S6 pico (singles al 92 %)
+#   S7 TESTS (FS, Sumo, T2B, C2B, pull-ups, dips, pacing, HSW, C&J)
+#   S8 liviana + test de Back Squat. El Hip Thrust se testea en la descarga
+#   que sigue al ciclo, como en octubre y diciembre.
+#
+# CALENDARIO
+#   S2 (21/12) y S3 (28/12, entrena 28, 29 y 30) van con 3 días. Si los entrena
+#   seguidos, orden Día 1 → Día 3 → Día 2, para no repetir pierna pesada.
+#
+# ENTORNO
+#   Entrena sola en un box, sin máquinas comerciales. Bandas, mancuernas,
+#   barras, kettlebells, cajones y anillas.
+
+nombre: "Definición Dic 2026-Feb 2027"
+atleta: "Brisa"
+inicio: "2026-12-14"
+fin: "2027-02-07"
+total_semanas: 8
+semana_descarga: null   # sin descarga en el medio: la hacen las fiestas (S2-S3)
+semana_tests: 7
+
+# Días por semana con los que se genera cada semana. El CLI los pide al
+# generar; acá quedan registrados para regenerar igual (ej: después del test
+# de Hip Thrust).
+dias_por_semana: {S1: 5, S2: 3, S3: 3, S4: 5, S5: 5, S6: 5, S7: 5, S8: 5}
+
+# Títulos de día del ciclo. Pisan el valor por defecto de TipoDia.
+titulos_dias:
+  A_TREN_INFERIOR_T2B: "TREN INFERIOR + HSW"   # con 3 días lleva el HSW principal
+  B_GIMNASIA_C2B: "GIMNASIA + C2B + TREN SUPERIOR"
+  C_FUERZA_ABSOLUTA: "FUERZA ABSOLUTA"
+  D_CAPACIDAD_AEROBICA: "CAPACIDAD AERÓBICA + PACING"
+  E_RECUPERACION_SKILLS: "SKILLS + POTENCIA (HSW + C&J)"
+
+# Movilidad fija en la entrada en calor de los días A, C y E: tobillo y cadera
+# siguen limitando la recepción del clean y la profundidad de la sentadilla.
+movilidad_fija:
+  dias: ["A_TREN_INFERIOR_T2B", "C_FUERZA_ABSOLUTA", "E_RECUPERACION_SKILLS"]
+  texto: "Tobillo a la pared 2x10/lado · 90/90 2x6 · Cossack squat 2x10/lado"
+
+notas: >-
+  Los WODs los propone el CLI con data/wod_reglas.yaml y los decide el coach;
+  el resto del motor define fuerza, skills,
+  pacing, accesorios y tren superior. Para la planta del pie: corridas en
+  tramos de hasta 400 m y no más de 1.200 m por WOD; si molesta, la corrida
+  pasa a Assault Bike. Saltos al cajón siempre con bajada caminando.
+  Días libres: caminata de 45-60' en zona 2.

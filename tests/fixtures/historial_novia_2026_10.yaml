@@ -1,0 +1,105 @@
+# ═══════════════════════════════════════════════════════════════
+# HISTORIAL DE MARCAS — Brisa
+# ═══════════════════════════════════════════════════════════════
+# Un período = una toma de marcas. Base de la futura sección de estadísticas.
+#
+# Convenciones:
+#   - El archivo se llama igual que el perfil (config/atletas/novia.yaml).
+#   - Los períodos van en orden cronológico; `clave` es AAAA-MM.
+#   - Lo que NO se testeó en un período va en null. No se arrastra el valor
+#     anterior: así la estadística no muestra un "estancamiento" que no existió.
+#   - El último período tiene que coincidir con `rm:` y `crucero_rpm:` del
+#     perfil (lo controla tests/test_historial_rm.py).
+#   - Un ejercicio cuyo valor del perfil NO es una marca medida se declara en
+#     `rm_trabajo:` (ver abajo). Es la excepción a la regla de arriba.
+#   - Unidades: kg en rm, RPM en crucero, reps o metros en gimnásticos.
+# ═══════════════════════════════════════════════════════════════
+
+atleta: "Brisa"
+
+# RM de TRABAJO: valores que el perfil usa para calcular cargas pero que NO son
+# marcas medidas. Solo vale declarar uno acá si el ejercicio no tiene ninguna
+# marca en los períodos (lo controla el test). Cuando se mide de verdad, se
+# agrega al período correspondiente y se borra la entrada de acá.
+rm_trabajo:
+  back_squat:
+    valor: 95
+    motivo: >-
+      Variante nueva (pie plano, ancho de hombros). Recalibrado desde los
+      102,5 kg de la variante de cuádriceps, que es otro patrón y queda
+      cerrada como back_squat_cuadriceps. Primer test real: S7 del ciclo 2026-10.
+
+periodos:
+
+  - clave: "2026-05"
+    etiqueta: "Mayo 2026 (S3)"
+    fuente: "RM.xlsx · columna 'RM Mayo (semana 3)'"
+    rm:
+      front_squat: 80
+      sumo_deadlift: 92
+      back_squat_cuadriceps: 82
+      hip_thrust: 135
+      rumanian_deadlift: 80
+      clean: 65
+      clean_and_jerk: null      # 40 kg en un WOD, no fue testeo
+    crucero_rpm: 41
+    gimnasticos:
+      t2b_max_ub: null
+      c2b_max_ub: null
+      hsw_max_metros: null
+      pullups_max_ub: null
+
+  - clave: "2026-07"
+    etiqueta: "Julio 2026 (S5)"
+    fuente: "RM.xlsx · columna 'RM Julio (semana 5)' · HT y RPM confirmados en Agosto S1"
+    rm:
+      front_squat: 90
+      sumo_deadlift: 100
+      back_squat_cuadriceps: 93
+      hip_thrust: 150
+      rumanian_deadlift: 90
+      clean: null
+      clean_and_jerk: null      # 55 kg en un WOD, no fue testeo
+    crucero_rpm: 44
+    gimnasticos:
+      t2b_max_ub: null
+      c2b_max_ub: null
+      hsw_max_metros: null
+      pullups_max_ub: null   # 18 reps de referencia del perfil, no testeo formal
+
+  - clave: "2026-09"
+    etiqueta: "Setiembre 2026 (S8 · fin de ciclo)"
+    fuente: "Setiembre - Brisa.xlsx · Semana 4 (toma de marcas)"
+    rm:
+      front_squat: 93
+      sumo_deadlift: 107.5
+      back_squat_cuadriceps: 102.5
+      hip_thrust: null          # no se midió en S8; medido el 05/10 (ver período 2026-10)
+      rumanian_deadlift: null
+      clean: null
+      clean_and_jerk: 62.5      # primer testeo formal (piramidal)
+    crucero_rpm: 48
+    gimnasticos:
+      t2b_max_ub: 20
+      c2b_max_ub: 3
+      hsw_max_metros: null      # no se midió en S8; medido el 05/10 (ver período 2026-10)
+      pullups_max_ub: null   # sin retest
+
+  - clave: "2026-10"
+    etiqueta: "Octubre 2026 (cierre de ciclo · Día 1 de la descarga)"
+    fuente: "RM.xlsx · cierre 05/10/2026"
+    rm:
+      front_squat: null             # no se testeó el 05/10
+      sumo_deadlift: null           # no se testeó el 05/10
+      back_squat_cuadriceps: null   # ejercicio cerrado: no se vuelve a testear
+      back_squat: null              # variante nueva: primer test en la S7
+      hip_thrust: 160
+      rumanian_deadlift: null
+      clean: null
+      clean_and_jerk: null          # testeado en setiembre, no se repitió
+    crucero_rpm: null
+    gimnasticos:
+      t2b_max_ub: null
+      c2b_max_ub: null
+      hsw_max_metros: 3
+      pullups_max_ub: null

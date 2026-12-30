@@ -1,0 +1,54 @@
+# Acompañantes de Musculación — ciclo 2026-12
+#
+# Copenhague Plank   → Día A, junto a Front Squat + Hip Thrust
+# Step-ups altos     → Día A
+# Sentadilla Búlgara → Día C, junto a Sumo DL + Back Squat
+#
+# Mismo esquema que el ciclo 2026-10: es el estímulo que le dio el 5/5 en
+# piernas y glúteo, y en déficit lo que conserva el músculo es sostenerlo.
+# Step-ups y búlgara no tienen impacto: no afectan la planta del pie.
+# Sin descarga en S4: las fiestas (S2-S3 con 3 días) ya bajan el volumen.
+
+copenhague:
+  nombre: "Copenhague Plank"
+  unidad: "por pierna"
+  dia: "A_TREN_INFERIOR_T2B"
+  semanas:
+    S1: {series: 3, reps: 10, nota: ""}
+    S2: {series: 3, reps: 12, nota: ""}
+    S3: {series: 3, reps: 12, nota: "Con peso"}
+    S4: {series: 3, reps: 12, nota: "Con peso"}
+    S5: {series: 3, reps: 12, nota: "Con peso"}
+    S6: {series: 3, reps: 10, nota: "Con peso"}
+    S7: {series: 2, reps: 8, nota: "Sin peso"}
+    S8: {series: 2, reps: 10, nota: "Sin peso"}
+
+step_ups:
+  nombre: "Step-ups altos"
+  unidad: "por pierna"
+  dia: "A_TREN_INFERIOR_T2B"
+  semanas:
+    S1: {series: 3, reps: 12, rpe: 6, nota: ""}
+    S2: {series: 3, reps: 10, rpe: 7, nota: ""}
+    S3: {series: 3, reps: 8, rpe: 8, nota: "Carga alta"}
+    S4: {series: 3, reps: 8, rpe: 8, nota: "Carga alta"}
+    S5: {series: 3, reps: 8, rpe: 8, nota: ""}
+    S6: {series: 3, reps: 6, rpe: 9, nota: "Máxima carga"}
+    S7: {series: 0, reps: 0, rpe: 0, nota: "Semana de tests"}
+    S8: {series: 2, reps: 12, rpe: 6, nota: ""}
+
+bulgara:
+  # Llegó a mancuernas de 22,5 kg en la S6 del ciclo anterior (era el objetivo).
+  # Objetivo de este ciclo: 25 kg en la S6.
+  nombre: "Sentadilla Búlgara (enfoque cuádriceps)"
+  unidad: "por pierna"
+  dia: "C_FUERZA_ABSOLUTA"
+  semanas:
+    S1: {series: 3, reps: 10, rpe: 7, nota: ""}
+    S2: {series: 3, reps: 8, rpe: 8, nota: ""}
+    S3: {series: 3, reps: 6, rpe: 8, nota: "Carga alta"}
+    S4: {series: 3, reps: 6, rpe: 8, nota: "Carga alta"}
+    S5: {series: 3, reps: 8, rpe: 8, nota: "Tempo: 3\" de excéntrico"}
+    S6: {series: 3, reps: 6, rpe: 9, nota: "Objetivo: mancuernas de 25 kg"}
+    S7: {series: 0, reps: 0, rpe: 0, nota: "Semana de tests"}
+    S8: {series: 2, reps: 10, rpe: 6, nota: ""}

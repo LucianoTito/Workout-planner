@@ -1,0 +1,54 @@
+# Progresión de Hip Thrust — ciclo 2026-10 (RM base 160 kg, testeado 05/10/2026)
+# Se ubica en el Día A (Tren Inferior), junto al Front Squat.
+#
+# NO se testea en S7: los 160 kg son del 05/10, volver a medirlo esa semana
+# no aporta dato nuevo y le roba un día de la semana de tests.
+
+semanas:
+  S1:
+    series: 4
+    reps: 10
+    porcentaje_rm: 65
+    descripcion: "4x10 al 65% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S2:
+    series: 4
+    reps: 8
+    porcentaje_rm: 68
+    descripcion: "4x8 al 68% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S3:
+    series: 4
+    reps: 8
+    porcentaje_rm: 72
+    descripcion: "4x8 al 72% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S4:
+    series: 3
+    reps: 10
+    porcentaje_rm: 55
+    descripcion: "Descarga: 3x10 al 55% RM. Liviano y técnico"
+
+  S5:
+    series: 4
+    reps: 6
+    porcentaje_rm: 75
+    descripcion: "4x6 al 75% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S6:
+    series: 4
+    reps: 5
+    porcentaje_rm: 80
+    descripcion: "4x5 al 80% RM. Carga pico del ciclo"
+
+  S7:
+    series: 2
+    reps: 8
+    porcentaje_rm: 60
+    descripcion: "2x8 al 60% RM. Liviano: esta semana no se testea"
+
+  S8:
+    series: 3
+    reps: 10
+    porcentaje_rm: 60
+    descripcion: "3x10 al 60% RM. Mantenimiento"

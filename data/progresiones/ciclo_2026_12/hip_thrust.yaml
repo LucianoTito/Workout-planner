@@ -1,0 +1,59 @@
+# Progresión de Hip Thrust — ciclo 2026-12
+# RM base: 160 kg (05/10/2026) hasta el test del 07/12/2026. Con el número
+# nuevo: actualizar config/atletas/novia.yaml (rm.hip_thrust), cargar el
+# período 2026-12 en el historial y regenerar las 8 semanas.
+# Va en el Día A (Tren Inferior), junto al Front Squat: con 3 días (S2-S3)
+# se mantiene completo.
+#
+# Es el ejercicio central del objetivo estético y ella está 5/5 con el glúteo:
+# la progresión sostiene la carga alta mientras baja la grasa.
+# No se testea en S7 ni en S8: se testea en la descarga que sigue al ciclo.
+
+semanas:
+  S1:
+    series: 4
+    reps: 10
+    porcentaje_rm: 65
+    descripcion: "4x10 al 65% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S2:
+    series: 4
+    reps: 8
+    porcentaje_rm: 70
+    descripcion: "4x8 al 70% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S3:
+    series: 4
+    reps: 6
+    porcentaje_rm: 75
+    descripcion: "4x6 al 75% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S4:
+    series: 4
+    reps: 6
+    porcentaje_rm: 77
+    descripcion: "4x6 al 77% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S5:
+    series: 4
+    reps: 5
+    porcentaje_rm: 80
+    descripcion: "4x5 al 80% RM. Tempo: 2\" pausa isométrica arriba"
+
+  S6:
+    series: 4
+    reps: 4
+    porcentaje_rm: 84
+    descripcion: "4x4 al 84% RM. Carga pico del ciclo"
+
+  S7:
+    series: 2
+    reps: 8
+    porcentaje_rm: 60
+    descripcion: "2x8 al 60% RM. Liviano: semana de tests"
+
+  S8:
+    series: 3
+    reps: 10
+    porcentaje_rm: 60
+    descripcion: "3x10 al 60% RM. Mantenimiento"

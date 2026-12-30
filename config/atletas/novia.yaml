@@ -1,18 +1,26 @@
-# Perfil de atleta - Datos de RM.xlsx (Julio Semana 5)
+# Perfil de atleta — RM vigentes (cierre del ciclo 2026-10 · S7-S8, 23/11 al 04/12/2026)
+# El historial completo por período está en data/historial/novia.yaml
 nombre: "Brisa"
 
 rm:
-  front_squat: 90
-  sumo_deadlift: 100
-  back_squat_cuadriceps: 93
-  hip_thrust: 150
-  rumanian_deadlift: 90
-  clean: 65
-  clean_and_jerk: 55   # Referencia de WOD, no testeo formal
+  front_squat: 91          # S7: falló 93 con la guía de aproximación completa
+  sumo_deadlift: 105       # S7: cortó por técnica, no por fuerza (piso, no techo)
+  back_squat: 100          # S8: primer RM real de la variante normal
+  hip_thrust: 160          # 05/10/2026 · se re-testea el 07/12 (Día 1 de la descarga)
+  rumanian_deadlift: 90    # sin retest desde julio
+  clean: 65                # sin retest desde mayo
+  clean_and_jerk: 65       # S8: con push jerk (validado por el coach)
 
-crucero_rpm: 44
+crucero_rpm: 52
 
 # Fecha de último testeo de RM
-ultimo_testeo: "2026-07-31"
+ultimo_testeo: "2026-12-04"
 
-notas: "RM de Julio Semana 5. Clean & Jerk es referencia de WOD, no testeo."
+notas: >-
+  Marcas del cierre del ciclo 2026-10 (recomposición oct-dic), con déficit
+  calórico. Front Squat 91: falló 93.
+  Sumo 105 y Back Squat 100: cortó por técnica o inseguridad, no por fuerza.
+  Back Squat 100 es la primera marca medida de la variante normal (el RM de
+  trabajo de 95 kg quedó corto). C&J 65 y 63 salieron con push jerk: el push
+  jerk es el jerk de cargas altas y el split se sigue trabajando técnico.
+  Hip Thrust 160 es del 05/10: el test nuevo va el 07/12.
