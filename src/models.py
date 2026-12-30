@@ -19,8 +19,10 @@ class Fase(Enum):
     DESCARGA = "Descarga Técnica"
     FUERZA_MAXIMA_1 = "Fuerza Máxima 1"
     FUERZA_MAXIMA_2 = "Fuerza Máxima 2"
+    DEFINICION_1 = "Definición 1"
     PICO_FUERZA = "Pico de Fuerza"
     TOMA_MARCAS = "TOMA DE MARCAS"
+    LIVIANA_ESTETICA = "Liviana · Estética"
 
 
 class TipoDia(Enum):
@@ -39,6 +41,7 @@ class Atleta:
     crucero_rpm: float
     ultimo_testeo: str = ""
     notas: str = ""
+    marcas: list[dict] = field(default_factory=list)   # mejores series, si no hay RM testeado
 
 
 @dataclass
@@ -94,6 +97,18 @@ class SeccionPliometria:
 
 
 @dataclass
+class SeccionFinisher:
+    """
+    Finisher metabólico de fin de sesión (días A y C, solo en las semanas
+    de definición). No baja el % RM de la fuerza base: ocupa el espacio que
+    dejan las series recortadas.
+    """
+    formato: str                   # "AMRAP 8'" / "EMOM 10'"
+    movimientos: list[str] = field(default_factory=list)
+    nota: str = ""
+
+
+@dataclass
 class AccesorioEjercicio:
     nombre: str
     esquema: str               # "3x12" o "3x8/pierna"
@@ -114,12 +129,26 @@ class AccesorioEjercicio:
 
 
 @dataclass
+class Wod:
+    """El WOD de un día, tal como va en la planilla."""
+    lineas: list[str]
+    videos: dict[str, str] = field(default_factory=dict)     # línea → link del video
+    ejercicios: list[str] = field(default_factory=list)      # ids de wod_movimientos.yaml
+    volumen: dict[str, int] = field(default_factory=dict)    # id → reps en todo el WOD
+    formato: str = ""              # amrap, emom, chipper... (ver wod_reglas.yaml)
+    origen: str = "generado"       # generado, modificado, escrito o repetido
+    detalle: str = ""              # para el CLI: duración estimada y qué estrena
+
+
+@dataclass
 class DiaEntrenamiento:
     numero: int                # 1-5
     tipo: TipoDia
     core_block: Optional[object] = None  # CoreBlock del core_selector
     skill_gimnastico: str = ""     # Protocolo de gimnásticos
     skill_nombre: str = ""         # "SKILL T2B", "SKILL C2B", etc.
+    skill_gimnastico_2: str = ""   # 2º skill del día (ej: T2B de mantenimiento)
+    skill_nombre_2: str = ""       # Header del 2º skill
     musculacion: list[EjercicioFuerza] = field(default_factory=list)
     acompanantes: list[AccesorioEjercicio] = field(default_factory=list)
     accesorios: str = ""           # Descripción de accesorios (RPE) - legacy
@@ -128,7 +157,12 @@ class DiaEntrenamiento:
     pacing: Optional[SeccionPacing] = None
     pliometria: Optional[SeccionPliometria] = None
     accesorios_lista: list[AccesorioEjercicio] = field(default_factory=list)
-    wod: str = "[COMPLETAR MANUALMENTE]"
+    brazos: list[AccesorioEjercicio] = field(default_factory=list)
+    brazos_titulo: str = ""       # Header de la sección ("" = BRAZOS)
+    finisher: Optional[SeccionFinisher] = None
+    movilidad: str = ""           # Movilidad fija de la entrada en calor
+    subtitulo_override: str = ""  # Título del día definido por el ciclo
+    wod: Optional[Wod] = None      # None = queda para completar a mano
     notas: str = ""
 
     @property
@@ -137,7 +171,7 @@ class DiaEntrenamiento:
 
     @property
     def subtitulo(self) -> str:
-        return self.tipo.value
+        return self.subtitulo_override or self.tipo.value
 
 
 @dataclass

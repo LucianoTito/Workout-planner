@@ -80,7 +80,7 @@ def reporte_pesos(rm_dict: dict, porcentaje: float,
     nombres = {
         "front_squat": "Front Squat",
         "sumo_deadlift": "Sumo Deadlift",
-        "back_squat_cuadriceps": "Back Squat (Cuádriceps)",
+        "back_squat": "Back Squat",
         "hip_thrust": "Hip Thrust",
         "rumanian_deadlift": "Rumanian Deadlift",
         "clean": "Clean",

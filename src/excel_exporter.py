@@ -29,6 +29,8 @@ CHARS_POR_LINEA = 34        # aprox. caracteres que entran en una línea a ese a
 FILA_NOTAS = 46             # fila fija donde arranca el bloque NOTAS
 FILAS_AREA_NOTAS = 18       # filas de escritura libre debajo del header NOTAS
 
+WOD_VACIO = "[COMPLETAR MANUALMENTE]"
+
 # ═══════════════════════════════════════════════════════════
 # TEMAS DE COLORES (perfiles)
 # ═══════════════════════════════════════════════════════════
@@ -39,6 +41,7 @@ FILAS_AREA_NOTAS = 18       # filas de escritura libre debajo del header NOTAS
 #   subtitulo → tipo de día / "qué entrenamiento es"
 #   bloque    → headers de sección (CORE, MUSCULACIÓN, WOD …)
 #   contenido → celdas de ejercicios
+#   link      → ejercicios con link a su video
 TEMAS = {
     "rosa": {   # actual — Brisa
         "semana":    {"fill": None,     "font": "A64D79", "bold": True,  "size": 11},
@@ -46,6 +49,7 @@ TEMAS = {
         "subtitulo": {"fill": "A64D79", "font": "FFFFFF", "bold": True,  "size": 10},
         "bloque":    {"fill": "F4D9E4", "font": "000000", "bold": True,  "size": 12},
         "contenido": {"fill": None,     "font": "000000", "bold": False, "size": 12},
+        "link":      {"fill": None,     "font": "A64D79", "bold": False, "size": 12},
     },
     "arena": {  # nuevo — Luciano
         "semana":    {"fill": "2B2B2B", "font": "FFFFFF", "bold": True,  "size": 11},
@@ -53,6 +57,7 @@ TEMAS = {
         "subtitulo": {"fill": "F4ECDD", "font": "7A5A1F", "bold": True,  "size": 10},
         "bloque":    {"fill": "B8863B", "font": "FFFFFF", "bold": True,  "size": 12},
         "contenido": {"fill": "FFFFFF", "font": "1A1A1A", "bold": False, "size": 12},
+        "link":      {"fill": "FFFFFF", "font": "7A5A1F", "bold": False, "size": 12},
     },
 }
 TEMA_DEFAULT = "rosa"
@@ -78,6 +83,8 @@ class _Estilos:
         self.font_normal_bold = Font(name="Arial", bold=True,
                                      color=tema["contenido"]["font"],
                                      size=tema["contenido"]["size"])
+        self.font_link   = Font(name="Arial", underline="single",
+                                color=tema["link"]["font"], size=tema["link"]["size"])
         self.font_notas  = Font(name="Arial", italic=True, color="808080",
                                 size=tema["contenido"]["size"])
 
@@ -185,8 +192,9 @@ class ExcelExporter:
 
         # ─── Renderizar bloques por columna (cada día fluye) ───
         max_fila_usada = fila_inicio_bloques
-        for col, bloques in enumerate(bloques_por_dia, 1):
+        for col, (dia, bloques) in enumerate(zip(semana.dias, bloques_por_dia), 1):
             fila_actual = fila_inicio_bloques
+            videos = dia.wod.videos if dia.wod else {}
             for header, lineas in bloques:
                 # Header del bloque (centrado, altura fija — normalmente 1 fila)
                 nf_header = filas_necesarias(header)
@@ -199,22 +207,25 @@ class ExcelExporter:
 
                 # Contenido: cada línea ocupa las filas que necesite
                 for i, linea in enumerate(lineas):
-                    es_wod_vacio = (linea == "[COMPLETAR MANUALMENTE]")
-                    # 1ª línea de CORE/ESTABILIDAD = formato (Rounds/Tabata) → negrita
-                    es_formato_core = (header in ("CORE", "ESTABILIDAD") and i == 0)
+                    es_wod_vacio = (linea == WOD_VACIO)
+                    # 1ª línea de CORE/ESTABILIDAD y del WOD = formato → negrita
+                    es_formato = (header in ("CORE", "ESTABILIDAD", "WOD") and i == 0)
+                    link = videos.get(linea) if header == "WOD" else None
                     nf = filas_necesarias(linea)
                     # Alineación: centrado si ocupa varias filas (merge), izq si 1
                     align = ALIGN_CENTER if nf > 1 else ALIGN_LEFT
                     if es_wod_vacio:
                         font = est.font_notas
-                    elif es_formato_core:
+                    elif link:
+                        font = est.font_link
+                    elif es_formato:
                         font = est.font_normal_bold
                     else:
                         font = est.font_normal
                     self._escribir_celda(
                         ws, fila_actual, col, linea,
                         font=font,
-                        fill=est.fill_contenido, filas=nf, align=align,
+                        fill=est.fill_contenido, filas=nf, align=align, link=link,
                     )
                     fila_actual += nf
 
@@ -245,13 +256,16 @@ class ExcelExporter:
         wb.save(str(ruta))
         return str(ruta)
 
-    def _escribir_celda(self, ws, fila, col, valor, font, fill, filas, align):
+    def _escribir_celda(self, ws, fila, col, valor, font, fill, filas, align, link=None):
         """
         Escribe una celda. Si necesita más de una fila, combina verticalmente
-        las filas y centra el contenido (como el merge manual).
+        las filas y centra el contenido (como el merge manual). Con `link`, la
+        celda entera abre esa dirección y el texto se sigue pudiendo editar.
         """
         celda = ws.cell(row=fila, column=col)
         celda.value = valor
+        if link:
+            celda.hyperlink = link
         celda.font = font
         if fill:
             celda.fill = fill
@@ -277,6 +291,10 @@ class ExcelExporter:
         """
         bloques = []
 
+        # ─── MOVILIDAD (entrada en calor fija del ciclo) ───
+        if dia.movilidad:
+            bloques.append(("ENTRADA EN CALOR · MOVILIDAD", [dia.movilidad]))
+
         # ─── CORE / ESTABILIDAD ───
         cb = dia.core_block
         if cb and cb.ejercicios:
@@ -286,6 +304,12 @@ class ExcelExporter:
         # ─── SKILL GIMNÁSTICO ───
         if dia.skill_nombre and dia.skill_gimnastico:
             bloques.append((dia.skill_nombre, [dia.skill_gimnastico]))
+
+        # ─── 2º SKILL DEL DÍA (HSW absorbido, test de T2B) ───
+        # El T2B de mantenimiento no se imprime: ya está en el core y en el WOD.
+        if dia.skill_nombre_2 and dia.skill_gimnastico_2 \
+                and not dia.skill_gimnastico_2.startswith("Mantenimiento"):
+            bloques.append((dia.skill_nombre_2, [dia.skill_gimnastico_2]))
 
         # ─── MUSCULACIÓN (fuerza base + acompañantes) ───
         muscu_lineas = []
@@ -312,6 +336,11 @@ class ExcelExporter:
             lineas = [ej.display for ej in dia.accesorios_lista]
             bloques.append(("ACCESORIOS", lineas))
 
+        # ─── BRAZOS (bíceps + hombro posterior, 6' al cierre) ───
+        if dia.brazos:
+            lineas = [ej.display for ej in dia.brazos]
+            bloques.append((dia.brazos_titulo or "BRAZOS", lineas))
+
         # ─── SKILL C&J ───
         if dia.skill_cj:
             bloques.append(("SKILL CLEAN & JERK", [dia.skill_cj]))
@@ -331,7 +360,15 @@ class ExcelExporter:
             ]
             bloques.append(("PACING", lineas))
 
-        # ─── WOD (siempre, vacío para completar) ───
-        bloques.append(("WOD", ["[COMPLETAR MANUALMENTE]"]))
+        # ─── WOD (siempre; si no se armó, queda para completar a mano) ───
+        bloques.append(("WOD", list(dia.wod.lineas) if dia.wod else [WOD_VACIO]))
+
+        # ─── FINISHER METABÓLICO (va al final de la sesión) ───
+        if dia.finisher:
+            f = dia.finisher
+            lineas = [f.formato] + list(f.movimientos)
+            if f.nota:
+                lineas.append(f"Nota: {f.nota}")
+            bloques.append(("FINISHER METABÓLICO", lineas))
 
         return bloques
