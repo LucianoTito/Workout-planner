@@ -39,7 +39,9 @@ python tests/test_week_builder.py           # motor CrossFit
 python tests/test_rm_calculator.py          # cálculo %RM → kg
 python tests/test_bloque_reconstruccion.py  # bloque viejo (regresión)
 python tests/test_bloque_recomposicion.py   # bloque activo
-python tests/test_cli_dias_bloque.py        # pantalla de días del menú 4
+python tests/test_cli_dias_bloque.py        # pantalla de días de un mesociclo
+python tests/test_cli_planes.py             # menú: planes, plan completo, RM y pesos
+python tests/test_cli_entradas.py           # respuestas equivocadas y volver atrás
 ```
 
 Si algo falla, lo vemos juntos. No lo arregles cambiando el test.
@@ -92,7 +94,7 @@ color: `rosa` (Brisa) y `arena` (yo).
 ### Esquema de un bloque
 
 ```yaml
-meta:      # nombre, atleta, tema, total_semanas, semana_deload, nota_global, fases[]
+meta:      # nombre, atleta, inicio, tema, total_semanas, semana_deload, nota_global, fases[]
 dias:
   CLAVE:
     titulo: "DÍA X"
@@ -104,7 +106,7 @@ dias:
         items: [...]           # líneas fijas, iguales todas las semanas
         ejercicios:
           - nombre: "..."
-            nota: "..."        # cue técnico fijo
+            nota: "..."        # opcional y corta: tempo, descanso o regla de dolor (ver 8)
             semanas: ["S1", "S2", "S3", "S4"]
 variantes:                     # qué días salen según cuántos se entrene
   3: {dias: [...], descripcion: "..."}
@@ -124,8 +126,23 @@ cargas), y `mover_a_e:` reubica secciones al día de accesorios en la variante d
   Arrancó el 31/08/2026. Primero de cuatro bloques hasta el verano, con
   reevaluación cada 4 semanas.
 
-El CLI (opción 4) escanea `data/bloques/` y deja elegir. No hay nombres de
-bloque hardcodeados.
+El CLI escanea `data/bloques/` y deja elegir: no hay nombres hardcodeados. El menú
+no habla de bloques: dice **mesociclo** (hasta 4 semanas) o **macrociclo** (más de
+4), según `total_semanas`. "Bloque" queda solo para el código y las carpetas.
+
+Toda pregunta nueva de `main.py` va con `pedir_numero`, `dice_que_si` o `preguntar`,
+nunca con `ask` directo: así se repite si la respuesta no sirve y acepta `v` para volver.
+
+En cada plan nuevo:
+
+- `nombre`: "Mesociclo N · Objetivo", no "Bloque N". Los de Luciano y Lucas son
+  entrenamiento **híbrido** (fuerza + WODs de CrossFit): "Mesociclo 2 · Base híbrida".
+  Los ya hechos quedan como están.
+- `inicio: "AAAA-MM-DD"` en `meta`: ordena la lista del más nuevo al más viejo.
+- `atleta`: igual al `nombre` de su perfil en `config/atletas/`.
+
+Los perfiles tienen `rm:` (testeado, el que usa el ciclo CrossFit) o `marcas:` (mejores
+series, de donde se estima el 1RM). Una marca sin reps no se estima: `reps: null`.
 
 ---
 
@@ -211,6 +228,16 @@ test.**
   RPE y carga, recordatorios al pie.
 - Los Excel se guardan en Google Drive como pestañas de un Sheets maestro por
   atleta.
+- **Poco texto.** Cada línea dice qué hacer, no cómo:
+  `Ejercicio — series×reps · RIR · carga · tempo · descanso`. Si hace falta, al
+  final va una sola regla de dolor, corta ("si el hombro pasa de 3/10: bajá el
+  peso").
+  - La técnica no se escribe: está en el video del ejercicio (`data/videos.yaml`).
+  - Tampoco van el porqué, las alternativas ni lo que ya dicen la nota de arriba
+    o REGISTRAR. Si vale la pena guardarlo, va en un comentario del YAML.
+  - En una superserie el descanso va una sola vez ("Superserie · desc 1:30"), sin
+    volver a nombrar los ejercicios.
+  - Lo controla `tests/test_lineas_cortas.py` en cada bloque nuevo.
 
 ---
 

@@ -12,6 +12,9 @@ env/
 # Salida generada
 output/*.xlsx
 
+# Planilla de marcas (se edita a mano, no se versiona)
+RM.xlsx
+
 # Editores / Sistema
 .vscode/
 .idea/
@@ -21,3 +24,9 @@ Thumbs.db
 token.json*
 credentials*.json
 *.vencido
+
+# Copias y archivos de trabajo
+Claude outputs/
+PROMPT_*.md
+*.bak
+*.patch
