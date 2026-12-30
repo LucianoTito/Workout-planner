@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/openpyxl-3.1%2B-1D6F42" alt="openpyxl"/>
   <img src="https://img.shields.io/badge/PyYAML-6.0%2B-CB171E" alt="PyYAML"/>
   <img src="https://img.shields.io/badge/rich-13%2B-B8860B" alt="rich"/>
-  <img src="https://img.shields.io/badge/tests-617%20passing-2EA44F" alt="617 tests passing"/>
+  <img src="https://img.shields.io/badge/tests-620%20passing-2EA44F" alt="620 tests passing"/>
   <img src="https://img.shields.io/badge/Google%20Drive-API-4285F4?logo=googledrive&logoColor=white" alt="Google Drive API"/>
 </p>
 
@@ -175,7 +175,7 @@ Toda la lógica de entrenamiento vive en **archivos YAML** (progresiones, cargas
 - **Distribución flexible:** el ciclo se adapta a **3, 4 o 5 días** por semana.
 - **Ciclos versionados:** cada ciclo vive en su propia carpeta (`data/progresiones/ciclo_2026_10/`), así el histórico no se pisa y se puede comparar la progresión de RM entre períodos.
 - **Integración con Google Drive:** sube la semana como una **pestaña** dentro del Sheets "maestro" del atleta, con red de seguridad para no pisar pestañas editadas a mano.
-- **617 tests** que cubren cálculos, progresiones, secciones nuevas y exportación.
+- **620 tests** que cubren cálculos, progresiones, secciones nuevas y exportación.
 
 #### Ciclos versionados
 
@@ -285,7 +285,7 @@ All training logic lives in **YAML files** (progressions, loads, catalogs), so t
 - **Styled console:** [`rich`](https://github.com/Textualize/rich)-powered terminal UI — panels, tables and a consistent **golden palette**, color-coded by role (titles, options, %RM, warnings and errors).
 - **Flexible split:** the cycle adapts to **3, 4 or 5 days** per week.
 - **Google Drive integration:** uploads the week as a **tab** inside the athlete's "master" Sheet, with a safety net so hand-edited tabs aren't overwritten.
-- **617 tests** covering calculations, progressions, new sections and export.
+- **620 tests** covering calculations, progressions, new sections and export.
 
 ### The two programs
 

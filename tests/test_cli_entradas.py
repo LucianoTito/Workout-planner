@@ -65,10 +65,12 @@ class ExportadorFalso:
 class Sesion:
     """Una corrida del CLI. `preguntas` guarda lo que preguntó, en orden."""
 
-    def __init__(self, historial: Path | None = None, intentos: int = 300, dias_lejos: int = 10**6, en_drive=()):
+    def __init__(self, historial: Path | None = None, intentos: int = 300, dias_lejos: int = 10**6,
+                 en_drive=(), abiertos=()):
         self.historial = historial or Path(tempfile.mkdtemp()) / "historial.yaml"
         self.intentos, self.dias_lejos = intentos, dias_lejos      # FECHA no depende de cuándo se corra
         self.en_drive = en_drive                                    # pestañas que ya existen
+        self.abiertos = set(abiertos)                               # archivos abiertos en Excel
         self.preguntas, self.exportado, self.subidas, self.rescatados, self.texto = [], [], [], [], ""
 
     def _selector(self) -> WodSelector:
@@ -98,11 +100,12 @@ class Sesion:
             respuesta = contestar(msg) if contestar else pendientes.pop(0)
             if isinstance(respuesta, type):
                 raise respuesta
-            return respuesta
+            return respuesta() if callable(respuesta) else respuesta
 
         falsos = {
             "ask": ask, "console": ConsolaMuda(), "DIAS_LEJOS": self.dias_lejos,
             "WodSelector": self._selector, "listar_planes": lambda **_: PLANES,
+            "esta_abierto": lambda ruta: ruta.name in self.abiertos,
             "ExcelExporter": ExportadorFalso, "BloqueExporter": ExportadorFalso,
             "shutil": types.SimpleNamespace(rmtree=shutil.rmtree,
                                             copy2=lambda de, a: self.rescatados.append(Path(a).name)),
@@ -324,9 +327,9 @@ def test_un_no_no_es_el_nombre_de_la_pestana():
     assert Sesion().correr(pedir, "n", "no", "1", "Enero - Semana 9") == "Enero - Semana 9"
 
 
-def _subir(*respuestas, en_drive=(PESTANA,)) -> Sesion:
+def _subir(*respuestas, en_drive=(PESTANA,), abiertos=()) -> Sesion:
     """Exporta solo a Drive, donde ya existen las pestañas `en_drive`."""
-    sesion = Sesion(en_drive=en_drive)
+    sesion = Sesion(en_drive=en_drive, abiertos=abiertos)
     sesion.correr(
         lambda: cli.exportar_y_subir(types.SimpleNamespace(dias=[]), exporter_cls=ExportadorFalso, tema="rosa",
                                      nombre_archivo="prueba", fecha=FECHA, atleta="Brisa"),
@@ -347,6 +350,50 @@ def test_si_no_la_sube_queda_el_excel():
     sesion = _subir("n", "")
     assert not sesion.subidas and sesion.rescatados == ["prueba.xlsx"]
     assert "No se subió" in sesion.texto and "Error" not in sesion.texto, sesion.texto
+
+
+# ═══════════════════════════════════════════════════════════════
+# El Excel abierto
+# ═══════════════════════════════════════════════════════════════
+
+EXCEL = "S4_Brisa_04-01-2027"
+
+
+def test_si_el_excel_esta_abierto_no_se_pierde_la_semana():
+    """Windows no deja pisar un archivo abierto en Excel: antes la app se cerraba ahí."""
+    bien, limpio = [b for _, b, _ in BRISA], _limpio("Brisa").exportado[0]
+
+    def cerrarlo():
+        sesion.abiertos.clear()
+        return ""
+    sesion = Sesion(abiertos=[f"{EXCEL}.xlsx"])
+    assert sesion.correr(cli.flujo_generar, *bien, "s", "x", cerrarlo) is None
+    assert sesion.exportado == [limpio], "lo cerró: lo reemplaza"
+    assert sesion.texto.count("No puedo reemplazar") == 2, "si sigue abierto, avisa de nuevo"
+
+    sesion = Sesion(abiertos=[f"{EXCEL}.xlsx", f"{EXCEL}_v2.xlsx"])
+    assert sesion.correr(cli.flujo_generar, *bien, "v", "", "n") is None
+    assert sesion.exportado == [(f"{EXCEL}_v3", *limpio[1:])], "no lo cerró: lo guarda aparte"
+
+
+def test_el_excel_rescatado_tampoco_pisa_uno_abierto():
+    assert _subir("n", "", abiertos=["prueba.xlsx"]).rescatados == ["prueba_v2.xlsx"]
+
+
+def test_esta_abierto():
+    with tempfile.TemporaryDirectory() as carpeta:
+        ruta = Path(carpeta) / "semana.xlsx"
+        assert not cli.esta_abierto(ruta), "todavía no existe"
+        ruta.write_bytes(b"excel")
+        assert not cli.esta_abierto(ruta) and ruta.read_bytes() == b"excel", "mirar no lo cambia"
+
+        def bloqueado(*_, **__):
+            raise PermissionError(13, "Permission denied")
+        original, Path.open = Path.open, bloqueado
+        try:
+            assert cli.esta_abierto(ruta)
+        finally:
+            Path.open = original
 
 
 # ═══════════════════════════════════════════════════════════════

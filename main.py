@@ -684,6 +684,36 @@ def pedir_tema(default: str = "rosa") -> str:
     return temas[pedir_numero("Elegí tema", range(1, 3), temas.index(default) + 1) - 1]
 
 
+def esta_abierto(ruta: Path) -> bool:
+    """Si ese archivo no se puede pisar. En Windows pasa cuando está abierto en Excel."""
+    try:
+        if ruta.exists():
+            ruta.open("r+b").close()
+        return False
+    except PermissionError:
+        return True
+
+
+def otra_version(ruta: Path) -> Path:
+    """La misma ruta con _v2, _v3...: la primera que se pueda escribir."""
+    n = 2
+    while esta_abierto(otra := ruta.with_stem(f"{ruta.stem}_v{n}")):
+        n += 1
+    return otra
+
+
+def nombre_para_guardar(nombre: str) -> str:
+    """El nombre del Excel. Si ese está abierto, espera a que lo cierre o guarda otra versión."""
+    ruta = Path("output") / f"{nombre}.xlsx"
+    while esta_abierto(ruta):
+        otra = otra_version(ruta)
+        warn(f"  ⚠️  No puedo reemplazar {ruta.name}: fijate si lo tenés abierto en Excel.")
+        say(f"      Cerralo, o lo guardo aparte como {otra.name}")
+        if not dice_que_si("¿Ya lo cerraste?"):
+            return otra.stem
+    return nombre
+
+
 def exportar_y_subir(semana, *, exporter_cls, nombre_archivo, fecha, atleta,
                      tema=None, tema_default="rosa", al_exportar=None):
     """
@@ -707,11 +737,12 @@ def exportar_y_subir(semana, *, exporter_cls, nombre_archivo, fecha, atleta,
     Devuelve la ruta final del .xlsx, o None si no quedó ningún archivo.
     """
     sep()
-    subir, guardar, tema, nombre_pestana = por_pasos(
+    subir, guardar, tema, nombre_pestana, nombre_archivo = por_pasos(
         lambda: dice_que_si("¿Subir a Google Drive?", default=""),
         lambda subir: dice_que_si("¿Guardar el Excel en output/?", default=""),
         lambda subir, guardar: tema or (pedir_tema(tema_default) if subir or guardar else None),
         lambda subir, guardar, tema: confirmar_nombre_pestana(fecha) if subir else None,
+        lambda subir, guardar, *_: nombre_para_guardar(nombre_archivo) if guardar else nombre_archivo,
     )
     if not subir and not guardar:
         info("  ℹ️  Listo, no se generó ningún archivo (quedó solo la vista previa)")
@@ -740,6 +771,8 @@ def exportar_y_subir(semana, *, exporter_cls, nombre_archivo, fecha, atleta,
         # No se subió y no pediste el Excel: lo rescatamos para no perderlo
         rescate = Path("output") / Path(ruta).name
         rescate.parent.mkdir(parents=True, exist_ok=True)
+        if esta_abierto(rescate):
+            rescate = otra_version(rescate)
         shutil.copy2(ruta, rescate)
         warn(f"  💾 No se subió, así que te dejé el Excel acá: {rescate}")
         return str(rescate)
