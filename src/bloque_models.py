@@ -21,7 +21,7 @@ class EjercicioBloque:
     """Un ejercicio con una prescripción distinta por semana."""
     nombre: str
     semanas: list[str]          # ["S1", "S2", "S3", "S4"] — carga/esquema
-    nota: str = ""              # cue técnico fijo (se repite todas las semanas)
+    nota: str = ""              # tempo, descanso o regla de dolor (igual todas las semanas)
     mover_a_e: bool = False     # en la variante de 5 días, se muda al Día E
 
     def prescripcion(self, semana: int) -> str:

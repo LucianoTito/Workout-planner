@@ -1,0 +1,1209 @@
+# ═══════════════════════════════════════════════════════════════
+# EJERCICIOS PARA LOS WODs — motor CrossFit (Brisa)
+# ═══════════════════════════════════════════════════════════════
+# 162 ejercicios: 57 que ya salieron en los WODs de Brisa (Ago S4 → Dic S4
+# de 2026), 17 que hace en otras partes del plan y 88 nuevos. Lo lee
+# src/wod_selector.py. Las reglas de armado están en wod_reglas.yaml y los
+# videos en videos.yaml, con el mismo id.
+#
+# CAMPOS
+#   id         único, sin espacios
+#   nombre     como sale en la planilla, después de la dosis ("12 Wall Balls")
+#   modalidad  M cardio · G gimnástico · W con carga
+#   nivel      1 base · 2 intermedio · 3 avanzado (series cortas)
+#   patrones   qué carga: sentadilla, bisagra, empuje_v (arriba de la cabeza),
+#              empuje_h (al frente), empuje_propio (con todo el peso del cuerpo),
+#              traccion_v, traccion_h, cuelgue, core, olimpico, acarreo, piso,
+#              carrera, salto (soga), salto_cajon, bici, remo. El burpee es solo
+#              `piso`: cansa entero, no suma como un empuje
+#   elementos  qué usa; tiene que estar en `gimnasio`
+#   series     dosis por ronda · chipper: dosis para una sola pasada
+#   alta       dosis por ronda más altas, siempre dentro de lo que ya hizo o
+#              cerca: solo para los formatos con `dosis_alta` (los Every, por
+#              ejemplo); el EMOM no las usa
+#   unidad     reps si no dice nada; si no: m, cal, brazadas o seg
+#   kg         cargas para WOD. `par: true` = dos mancuernas o kettlebells, y
+#              el peso es el de cada una
+#   ritmo      segundos por rep (o por metro, caloría, brazada). Los del
+#              historial salen de los tiempos de Brisa; los demás son
+#              estimados hasta tener uno real. `pesado`: ritmo desde esos kg
+#   couplet    true si aguanta un 21-15-9
+#   unilateral true: la dosis es el total entre los dos lados (siempre par)
+#   suave      true si por sí solo no hace fuerte a un WOD (core, acarreos,
+#              accesorios): en los días fuertes suma menos puntaje
+#   cajon      altura en cm
+#   origen     historial (con `usos`: en cuántos WODs de 2026 salió) · plan
+#              (lo hace en fuerza, skills, core o accesorios) · nuevo. Los de
+#              plan y nuevo salen en el Excel con el link a su video
+#   nota       aclaración sobre el ejercicio o sobre el dato
+#   activo     false = está cargado pero el motor no lo elige (ver `motivo`)
+#
+# QUÉ NO ESTÁ, A PROPÓSITO
+#   · Snatch con barra en todas sus variantes, muscle ups (barra y anillas) y
+#     ring dips: pedido de Luciano (28/12/2026). El snatch con mancuerna o
+#     kettlebell sí va.
+#   · Slam ball, D-ball, sandbag, trineo, ski y BikeErg: no hay en el gimnasio.
+#   · Saltos encadenados y saltos en largo: planta del pie (ver ciclo.yaml).
+#
+# REMO SIN PANTALLA: 2 BRAZADAS = 1 CALORÍA (aprox.)
+#   La pantalla de Concept2 calcula Cal/hora = 4 x watts / 1,1639 + 300, con
+#   watts = 2,80 / (segundos por metro)³. A 2:10-2:20 cada 500 m, un ritmo de
+#   WOD para una mujer intermedia (2 km entre 7:45 y 8:30), son 14 a 12
+#   calorías por minuto. Con 26 a 28 brazadas por minuto da entre 1,8 y 2,3
+#   brazadas por caloría. No hay un estudio que lo mida en mujeres: es una
+#   cuenta, sirve para repartir trabajo y no para comparar marcas.
+#   Para ajustarlo: en un remo con pantalla, contar cuántas brazadas le lleva
+#   hacer 20 calorías a ritmo de WOD y dividir por 20.
+#   Fuentes: concept2.co.uk (fórmula del monitor) · getwatta.com/stats (2 km y
+#   brazadas por minuto por nivel, mujeres)
+#
+# PARA SUMAR UN EJERCICIO: copiá uno parecido, cambiale el id, sumá su video en
+# videos.yaml y corré
+#   python tests/test_wod_datos.py
+# ═══════════════════════════════════════════════════════════════
+
+gimnasio:
+  elementos: [barra, discos, rack, banca, mancuernas, kettlebells, wall_ball, cajon,
+              barra_dominadas, anillas, soga_trepar, soga_saltar, ghd, abmat,
+              colchoneta, pared, assault_bike, remo]
+  # Pesos vistos en las planillas y las notas. Si hay otros, sumalos acá.
+  cargas:
+    mancuernas: [5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 30]
+    kettlebells: [12, 16, 21, 24]
+    par_kettlebells: [12, 16]     # de los que hay dos iguales
+    wall_ball: [6, 9]
+    discos: [2.5, 5, 10, 15]
+    cajon_cm: [40, 50, 60]
+
+brazadas_por_caloria: 2
+
+movimientos:
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # CARDIO
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: run
+    nombre: "Run"
+    tipo: {modalidad: M, nivel: 1, patrones: [carrera], elementos: []}
+    dosis: {series: [100, 200, 300, 400], chipper: [400], unidad: m, ritmo: 0.39}
+    origen: historial
+    usos: 17
+    nota: "tramos de hasta 400 m y 1.200 m por WOD (planta del pie)"
+
+  - id: suicide
+    nombre: "Suicides 7,5 mts"
+    tipo: {modalidad: M, nivel: 1, patrones: [carrera], elementos: []}
+    dosis: {series: [8, 10], chipper: [20], ritmo: 3.3, metros: 7.5}
+    origen: historial
+    usos: 4
+
+  - id: du
+    nombre: "DU"
+    tipo: {modalidad: M, nivel: 2, patrones: [salto], elementos: [soga_saltar]}
+    dosis: {series: [30, 40, 50], alta: [60, 75], chipper: [75, 100, 120], ritmo: 0.7}
+    origen: historial
+    usos: 14
+
+  - id: single_under
+    nombre: "Single Unders"
+    tipo: {modalidad: M, nivel: 1, patrones: [salto], elementos: [soga_saltar]}
+    dosis: {series: [50, 60, 75], alta: [100], chipper: [150], ritmo: 0.5}
+    origen: nuevo
+
+  - id: crossover
+    nombre: "Crossover Singles"
+    tipo: {modalidad: M, nivel: 2, patrones: [salto], elementos: [soga_saltar]}
+    dosis: {series: [15, 20, 30], chipper: [60], ritmo: 0.9}
+    origen: nuevo
+    nota: "cruza los brazos en cada salto"
+
+  - id: cal_bike
+    nombre: "Assault Bike"
+    tipo: {modalidad: M, nivel: 1, patrones: [bici], elementos: [assault_bike]}
+    dosis: {series: [8, 10, 12, 15], alta: [18, 20], chipper: [30, 40, 50], unidad: cal, ritmo: 5.55, couplet: true}
+    origen: historial
+    usos: 16
+
+  - id: row
+    nombre: "Remo"
+    tipo: {modalidad: M, nivel: 1, patrones: [remo], elementos: [remo]}
+    dosis: {series: [20, 24, 30], alta: [36, 40], chipper: [60, 80, 100], unidad: brazadas, ritmo: 2.2}
+    origen: nuevo
+    nota: "2 brazadas = 1 caloría aprox. (ver la cabecera)"
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # BARRA DE DOMINADAS, ANILLAS Y SOGA
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: t2b
+    nombre: "T2B"
+    tipo: {modalidad: G, nivel: 2, patrones: [cuelgue, core], elementos: [barra_dominadas]}
+    dosis: {series: [8, 10, 12, 15], chipper: [30], ritmo: 1.77, couplet: true}
+    origen: historial
+    usos: 18
+
+  - id: strict_t2b
+    nombre: "Strict T2B"
+    tipo: {modalidad: G, nivel: 3, patrones: [cuelgue, core], elementos: [barra_dominadas]}
+    dosis: {series: [4, 5, 6], ritmo: 4}
+    origen: nuevo
+
+  - id: k2e
+    nombre: "Knees to Elbows"
+    tipo: {modalidad: G, nivel: 2, patrones: [cuelgue, core], elementos: [barra_dominadas]}
+    dosis: {series: [8, 10, 12], chipper: [30], ritmo: 1.9, couplet: true}
+    origen: nuevo
+
+  - id: knee_raise
+    nombre: "Hanging Knee Raises"
+    tipo: {modalidad: G, nivel: 1, patrones: [cuelgue, core], elementos: [barra_dominadas]}
+    dosis: {series: [12, 15], chipper: [40], ritmo: 1.8}
+    origen: nuevo
+
+  - id: toes_to_rings
+    nombre: "Toes to Rings"
+    tipo: {modalidad: G, nivel: 2, patrones: [cuelgue, core], elementos: [anillas]}
+    dosis: {series: [6, 8, 10], chipper: [20], ritmo: 2.2}
+    origen: nuevo
+
+  - id: hang_l_sit
+    nombre: "Hang L-Sit"
+    tipo: {modalidad: G, nivel: 2, patrones: [cuelgue, core], elementos: [barra_dominadas]}
+    dosis: {series: [15, 20], unidad: seg, ritmo: 1, suave: true}
+    origen: plan
+
+  - id: pull_up
+    nombre: "Pull ups"
+    tipo: {modalidad: G, nivel: 2, patrones: [cuelgue, traccion_v], elementos: [barra_dominadas]}
+    dosis: {series: [8, 10, 12, 15], chipper: [30], ritmo: 1.3, couplet: true}
+    origen: historial
+    usos: 15
+
+  - id: strict_pull_up
+    nombre: "Strict Pull ups"
+    tipo: {modalidad: G, nivel: 3, patrones: [cuelgue, traccion_v], elementos: [barra_dominadas]}
+    dosis: {series: [3, 4, 5], ritmo: 10.6}
+    origen: historial
+    usos: 1
+
+  - id: chin_up
+    nombre: "Strict Chin ups"
+    tipo: {modalidad: G, nivel: 3, patrones: [cuelgue, traccion_v], elementos: [barra_dominadas]}
+    dosis: {series: [3, 4, 5], ritmo: 9}
+    origen: nuevo
+
+  - id: commando
+    nombre: "Commando Pull ups"
+    tipo: {modalidad: G, nivel: 3, patrones: [cuelgue, traccion_v], elementos: [barra_dominadas]}
+    dosis: {series: [4, 6], ritmo: 9, unilateral: true}
+    origen: nuevo
+    nota: "una rep de cada lado"
+
+  - id: c2b
+    nombre: "C2B"
+    tipo: {modalidad: G, nivel: 3, patrones: [cuelgue, traccion_v], elementos: [barra_dominadas]}
+    dosis: {series: [5, 6], chipper: [20], ritmo: 2.75}
+    origen: historial
+    usos: 7
+
+  - id: burpee_pull_up
+    nombre: "Burpee Pull ups"
+    tipo: {modalidad: G, nivel: 2, patrones: [traccion_v, piso], elementos: [barra_dominadas]}
+    dosis: {series: [5, 6, 8], chipper: [20], ritmo: 7}
+    origen: historial
+    usos: 2
+
+  - id: ring_row
+    nombre: "Ring Rows"
+    tipo: {modalidad: G, nivel: 1, patrones: [traccion_h], elementos: [anillas]}
+    dosis: {series: [10, 12, 15], chipper: [30], ritmo: 2, suave: true}
+    origen: nuevo
+
+  - id: rope_climb
+    nombre: "Rope Climb"
+    tipo: {modalidad: G, nivel: 2, patrones: [cuelgue, traccion_v], elementos: [soga_trepar]}
+    dosis: {series: [2, 3], chipper: [5], ritmo: 22.8}
+    origen: historial
+    usos: 5
+
+  - id: rope_pull
+    nombre: "Rope Pull to Stand"
+    tipo: {modalidad: G, nivel: 1, patrones: [traccion_v], elementos: [soga_trepar]}
+    dosis: {series: [3, 4, 5], chipper: [10], ritmo: 8, suave: true}
+    origen: nuevo
+    nota: "acostada, sube a mano hasta quedar parada"
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # EMPUJE CON EL PESO DEL CUERPO
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: push_up
+    nombre: "Push ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [empuje_h, empuje_propio, piso], elementos: []}
+    dosis: {series: [10, 12], alta: [15], chipper: [40], ritmo: 4.2, couplet: true}
+    origen: historial
+    usos: 3
+
+  - id: hr_push_up
+    nombre: "Hand Release Push ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [empuje_h, empuje_propio, piso], elementos: []}
+    dosis: {series: [8, 10, 12], chipper: [30], ritmo: 4.6}
+    origen: nuevo
+
+  - id: ring_push_up
+    nombre: "Ring Push ups"
+    tipo: {modalidad: G, nivel: 2, patrones: [empuje_h, empuje_propio], elementos: [anillas]}
+    dosis: {series: [6, 8, 10], chipper: [20], ritmo: 3.5}
+    origen: nuevo
+
+  - id: hspu
+    nombre: "HSPU"
+    tipo: {modalidad: G, nivel: 2, patrones: [empuje_v, empuje_propio], elementos: [pared, colchoneta]}
+    dosis: {series: [8, 10, 12], alta: [15], chipper: [30], ritmo: 2.2, couplet: true}
+    origen: historial
+    usos: 15
+
+  - id: strict_hspu
+    nombre: "Strict HSPU"
+    tipo: {modalidad: G, nivel: 3, patrones: [empuje_v, empuje_propio], elementos: [pared, colchoneta]}
+    dosis: {series: [3, 4, 5], ritmo: 5}
+    origen: nuevo
+
+  - id: box_pike_hspu
+    nombre: "Box Pike HSPU"
+    tipo: {modalidad: G, nivel: 1, patrones: [empuje_v, empuje_propio], elementos: [cajon]}
+    dosis: {series: [8, 10, 12], chipper: [25], ritmo: 3, suave: true}
+    origen: nuevo
+
+  - id: wall_walk
+    nombre: "Wall Walks"
+    tipo: {modalidad: G, nivel: 2, patrones: [empuje_v, empuje_propio], elementos: [pared]}
+    dosis: {series: [3, 4, 5], alta: [6], chipper: [10], ritmo: 16.5}
+    origen: historial
+    usos: 7
+
+  - id: hs_hold
+    nombre: "Handstand Hold"
+    tipo: {modalidad: G, nivel: 2, patrones: [empuje_v, empuje_propio, core], elementos: [pared]}
+    dosis: {series: [20, 30], unidad: seg, ritmo: 1, suave: true}
+    origen: plan
+
+  - id: hs_shoulder_tap
+    nombre: "Handstand Shoulder Taps"
+    tipo: {modalidad: G, nivel: 3, patrones: [empuje_v, empuje_propio, core], elementos: [pared]}
+    dosis: {series: [10, 12, 16], ritmo: 1.6, unilateral: true}
+    origen: nuevo
+
+  - id: plank_shoulder_tap
+    nombre: "Plank Shoulder Taps"
+    tipo: {modalidad: G, nivel: 1, patrones: [core, piso], elementos: []}
+    dosis: {series: [20, 24, 30], chipper: [60], ritmo: 0.9, unilateral: true, suave: true}
+    origen: plan
+
+  - id: inverted_burpee
+    nombre: "Inverted Burpees"
+    tipo: {modalidad: G, nivel: 3, patrones: [empuje_v, empuje_propio, core, piso], elementos: [colchoneta]}
+    dosis: {series: [4, 5, 6], ritmo: 7}
+    origen: nuevo
+    nota: "de acostada a la vertical y vuelve"
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # BURPEES Y PISO
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: burpee
+    nombre: "Burpees"
+    tipo: {modalidad: G, nivel: 1, patrones: [piso], elementos: []}
+    dosis: {series: [6, 8, 10, 12], chipper: [30], ritmo: 4.4, couplet: true}
+    origen: historial
+    usos: 2
+
+  - id: burpee_bar_facing
+    nombre: "Bar Facing Burpees"
+    tipo: {modalidad: G, nivel: 1, patrones: [piso], elementos: [barra]}
+    dosis: {series: [6, 8, 10, 12], chipper: [30], ritmo: 4.4, couplet: true}
+    origen: historial
+    usos: 8
+
+  - id: burpee_over_bar
+    nombre: "Burpees Over the Bar"
+    tipo: {modalidad: G, nivel: 1, patrones: [piso], elementos: [barra]}
+    dosis: {series: [6, 8, 10, 12], chipper: [30], ritmo: 4.4, couplet: true}
+    origen: historial
+    usos: 2
+
+  - id: burpee_target
+    nombre: "Burpees to Target"
+    tipo: {modalidad: G, nivel: 1, patrones: [piso], elementos: []}
+    dosis: {series: [6, 8, 10, 12], chipper: [30], ritmo: 4.4, couplet: true}
+    origen: historial
+    usos: 2
+
+  - id: burpee_over_db
+    nombre: "Burpees Over the Db"
+    tipo: {modalidad: G, nivel: 1, patrones: [piso], elementos: [mancuernas]}
+    dosis: {series: [6, 8, 10, 12], chipper: [30], ritmo: 4.4, couplet: true}
+    origen: nuevo
+
+  - id: db_facing_burpee
+    nombre: "Db Facing Burpees"
+    tipo: {modalidad: G, nivel: 1, patrones: [empuje_h, piso], elementos: [mancuernas]}
+    dosis: {series: [6, 8, 10, 12], chipper: [30], ritmo: 4.4, couplet: true}
+    origen: nuevo
+
+  - id: burpee_plate
+    nombre: "Burpees to Plate"
+    tipo: {modalidad: G, nivel: 1, patrones: [piso], elementos: [discos]}
+    dosis: {series: [6, 8, 10, 12], chipper: [30], ritmo: 4.4, couplet: true}
+    origen: nuevo
+    nota: "termina parada arriba del disco"
+
+  - id: burpee_box
+    nombre: "Burpee Box Jump Over"
+    tipo: {modalidad: G, nivel: 2, patrones: [piso, salto_cajon], elementos: [cajon]}
+    dosis: {series: [6, 8, 10], alta: [12], chipper: [30], cajon: 50, ritmo: 7.5}
+    origen: historial
+    usos: 5
+    nota: "baja caminando"
+
+  - id: burpee_get_over
+    nombre: "Burpee Box Get Over"
+    tipo: {modalidad: G, nivel: 2, patrones: [piso], elementos: [cajon]}
+    dosis: {series: [6, 8], alta: [10], chipper: [20], cajon: 50, ritmo: 5.1}
+    origen: historial
+    usos: 4
+
+  - id: burpee_step_over
+    nombre: "Burpee Box Step Over"
+    tipo: {modalidad: G, nivel: 1, patrones: [piso], elementos: [cajon]}
+    dosis: {series: [6, 8, 10], chipper: [20], cajon: 50, ritmo: 6.5}
+    origen: nuevo
+    nota: "sin salto: sirve si molesta el pie"
+
+  - id: up_down
+    nombre: "Up Downs"
+    tipo: {modalidad: G, nivel: 1, patrones: [piso], elementos: []}
+    dosis: {series: [8, 10, 12], chipper: [30], ritmo: 3.4}
+    origen: nuevo
+    nota: "burpee sin bajar el pecho: descansa el empuje"
+
+  - id: mountain_climber
+    nombre: "Mountain Climbers"
+    tipo: {modalidad: G, nivel: 1, patrones: [core, piso], elementos: []}
+    dosis: {series: [30, 40], chipper: [80], ritmo: 0.55, unilateral: true, suave: true}
+    origen: nuevo
+
+  - id: bear_crawl
+    nombre: "Bear Crawl"
+    tipo: {modalidad: G, nivel: 1, patrones: [core, piso], elementos: []}
+    dosis: {series: [15], chipper: [30], unidad: m, ritmo: 1.6, suave: true}
+    origen: nuevo
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # PIERNAS SIN CARGA Y CAJÓN
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: air_squat
+    nombre: "Air Squats"
+    tipo: {modalidad: G, nivel: 1, patrones: [sentadilla], elementos: []}
+    dosis: {series: [20, 25, 30], chipper: [50], ritmo: 1.2, couplet: true}
+    origen: historial
+    usos: 1
+
+  - id: walking_lunge
+    nombre: "Walking Lunges"
+    tipo: {modalidad: G, nivel: 1, patrones: [sentadilla], elementos: []}
+    dosis: {series: [16, 20, 24], chipper: [50], ritmo: 1.8, unilateral: true, suave: true}
+    origen: nuevo
+
+  - id: box_jump
+    nombre: "Box Jump"
+    tipo: {modalidad: G, nivel: 2, patrones: [salto_cajon], elementos: [cajon]}
+    dosis: {series: [10, 12, 15], alta: [20], chipper: [30], cajon: 50, ritmo: 2.3}
+    origen: historial
+    usos: 2
+    nota: "baja caminando"
+
+  - id: box_jump_over
+    nombre: "Box Jump Over"
+    tipo: {modalidad: G, nivel: 2, patrones: [salto_cajon], elementos: [cajon]}
+    dosis: {series: [10, 12, 15], alta: [20], chipper: [30], cajon: 50, ritmo: 2.3}
+    origen: historial
+    usos: 3
+    nota: "baja caminando"
+
+  - id: box_step_up
+    nombre: "Box Step Ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [sentadilla], elementos: [cajon]}
+    dosis: {series: [16, 20], chipper: [40], cajon: 50, ritmo: 1.9, unilateral: true, suave: true}
+    origen: plan
+
+  - id: box_step_over
+    nombre: "Box Step Over"
+    tipo: {modalidad: G, nivel: 1, patrones: [sentadilla], elementos: [cajon]}
+    dosis: {series: [12, 16, 20], chipper: [40], cajon: 50, ritmo: 2, suave: true}
+    origen: nuevo
+
+  - id: wall_sit
+    nombre: "Wall Sit"
+    tipo: {modalidad: G, nivel: 1, patrones: [sentadilla], elementos: [pared]}
+    dosis: {series: [30, 40], unidad: seg, ritmo: 1, suave: true}
+    origen: nuevo
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # CORE DENTRO DEL WOD
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: sit_up
+    nombre: "Sit ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: [abmat]}
+    dosis: {series: [15, 20], chipper: [50], ritmo: 1.9, suave: true}
+    origen: historial
+    usos: 2
+
+  - id: ghd_sit_up
+    nombre: "GHD Sit ups"
+    tipo: {modalidad: G, nivel: 2, patrones: [core], elementos: [ghd]}
+    dosis: {series: [12, 15, 20], alta: [24], chipper: [30], ritmo: 3.25}
+    origen: historial
+    usos: 1
+
+  - id: mb_sit_up
+    nombre: "Mb Sit ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: [wall_ball]}
+    dosis: {series: [15, 20], chipper: [40], kg: [6], ritmo: 2.9, suave: true}
+    origen: historial
+    usos: 2
+
+  - id: wall_ball_sit_up
+    nombre: "Wall Ball Sit ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: [wall_ball, pared]}
+    dosis: {series: [12, 15], chipper: [30], kg: [6], ritmo: 2.8, suave: true}
+    origen: nuevo
+    nota: "sentada frente a la pared, lanza y recibe"
+
+  - id: db_sit_up
+    nombre: "Db Sit ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: [mancuernas]}
+    dosis: {series: [12, 15], chipper: [30], kg: [10], ritmo: 2.6, suave: true}
+    origen: nuevo
+
+  - id: russian_twist
+    nombre: "Russian Twist c/ disco"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: [discos]}
+    dosis: {series: [20, 30, 40], chipper: [60], kg: [10, 15], ritmo: 0.76, unilateral: true, suave: true}
+    origen: historial
+    usos: 2
+
+  - id: v_up
+    nombre: "V-Ups"
+    tipo: {modalidad: G, nivel: 2, patrones: [core], elementos: []}
+    dosis: {series: [10, 12, 15], chipper: [40], ritmo: 2.1, suave: true}
+    origen: plan
+
+  - id: alt_v_up
+    nombre: "Alternating V-Ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: []}
+    dosis: {series: [16, 20], chipper: [40], ritmo: 1.6, unilateral: true, suave: true}
+    origen: nuevo
+
+  - id: tuck_up
+    nombre: "Tuck Ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: []}
+    dosis: {series: [12, 15, 20], chipper: [40], ritmo: 1.7, suave: true}
+    origen: nuevo
+
+  - id: hollow_rock
+    nombre: "Hollow Rocks"
+    tipo: {modalidad: G, nivel: 2, patrones: [core], elementos: []}
+    dosis: {series: [15, 20], chipper: [40], ritmo: 1.3, suave: true}
+    origen: plan
+
+  - id: flutter_kick
+    nombre: "Flutter Kicks"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: []}
+    dosis: {series: [30, 40], chipper: [80], ritmo: 0.55, unilateral: true, suave: true}
+    origen: nuevo
+
+  - id: plancha
+    nombre: "Plancha baja"
+    tipo: {modalidad: G, nivel: 1, patrones: [core], elementos: []}
+    dosis: {series: [30, 40], unidad: seg, ritmo: 1, suave: true}
+    origen: plan
+
+  - id: plank_up_down
+    nombre: "Plank Up-Downs"
+    tipo: {modalidad: G, nivel: 2, patrones: [core, empuje_h, piso], elementos: []}
+    dosis: {series: [10, 12], ritmo: 2.4, unilateral: true, suave: true}
+    origen: nuevo
+
+  - id: roll_out
+    nombre: "Barbell Roll Outs"
+    tipo: {modalidad: G, nivel: 2, patrones: [core, piso], elementos: [barra, discos]}
+    dosis: {series: [8, 10], ritmo: 2.6, suave: true}
+    origen: nuevo
+
+  - id: ghd_hip_ext
+    nombre: "GHD Hip Extensions"
+    tipo: {modalidad: G, nivel: 1, patrones: [bisagra], elementos: [ghd]}
+    dosis: {series: [12, 15], chipper: [30], ritmo: 2.2, suave: true}
+    origen: nuevo
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # BARRA OLÍMPICA
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: deadlift
+    nombre: "Dead Lift"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra], elementos: [barra, discos]}
+    dosis: {series: [10, 12, 15], alta: [20], chipper: [40], kg: [45, 50, 55], ritmo: 1.6, couplet: true}
+    origen: historial
+    usos: 9
+
+  - id: sumo_deadlift
+    nombre: "Sumo Dead Lift"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra], elementos: [barra, discos]}
+    dosis: {series: [8, 10, 12], chipper: [30], kg: [50, 55, 60], ritmo: 1.8, couplet: true}
+    origen: plan
+
+  - id: rdl
+    nombre: "Romanian Dead Lift"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra], elementos: [barra, discos]}
+    dosis: {series: [10, 12], chipper: [30], kg: [35, 40, 45], ritmo: 2.3, suave: true}
+    origen: nuevo
+
+  - id: sdhp
+    nombre: "SDHP"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra], elementos: [barra, discos]}
+    dosis: {series: [10, 12, 15], chipper: [40], kg: [25, 30], ritmo: 1.9, couplet: true}
+    origen: nuevo
+    nota: "sumo dead lift high pull"
+
+  - id: bent_over_row
+    nombre: "Bent Over Row"
+    tipo: {modalidad: W, nivel: 1, patrones: [traccion_h], elementos: [barra, discos]}
+    dosis: {series: [10, 12], chipper: [30], kg: [30, 35], ritmo: 1.9, suave: true}
+    origen: nuevo
+
+  - id: clean
+    nombre: "Clean"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, olimpico], elementos: [barra, discos]}
+    dosis: {series: [12, 15], chipper: [50], kg: [25, 30], ritmo: 2.6, couplet: true}
+    origen: historial
+    usos: 1
+
+  - id: power_clean
+    nombre: "Power Clean"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, olimpico], elementos: [barra, discos]}
+    dosis: {series: [6, 8, 10], alta: [12], chipper: [30], kg: [35, 40], ritmo: 3.2, couplet: true}
+    origen: historial
+    usos: 2
+
+  - id: hang_power_clean
+    nombre: "Hang Power Clean"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, olimpico], elementos: [barra, discos]}
+    dosis: {series: [6, 8, 10], alta: [12], chipper: [30], kg: [35, 40, 45], ritmo: 3.2, couplet: true}
+    origen: historial
+    usos: 3
+
+  - id: squat_clean
+    nombre: "Squat Clean"
+    tipo: {modalidad: W, nivel: 3, patrones: [bisagra, sentadilla, olimpico], elementos: [barra, discos]}
+    dosis: {series: [3, 4, 5], chipper: [15], kg: [45, 50], ritmo: 14.6}
+    origen: historial
+    usos: 2
+
+  - id: hang_squat_clean
+    nombre: "Hang Squat Clean"
+    tipo: {modalidad: W, nivel: 3, patrones: [bisagra, sentadilla, olimpico], elementos: [barra, discos]}
+    dosis: {series: [4, 5, 6], chipper: [20], kg: [35, 40], ritmo: 5}
+    origen: plan
+
+  - id: clean_jerk
+    nombre: "Clean and Jerk"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v, olimpico], elementos: [barra, discos]}
+    dosis: {series: [5, 6, 8], alta: [10], chipper: [30], kg: [35, 40], ritmo: 3.5}
+    origen: historial
+    usos: 7
+
+  - id: hang_clean_jerk
+    nombre: "Hang Clean and Jerk"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v, olimpico], elementos: [barra, discos]}
+    dosis: {series: [6, 8, 10], alta: [12], chipper: [40], kg: [30, 35], ritmo: 3.5}
+    origen: historial
+    usos: 1
+
+  - id: cluster
+    nombre: "Cluster"
+    tipo: {modalidad: W, nivel: 3, patrones: [bisagra, sentadilla, empuje_v, olimpico], elementos: [barra, discos]}
+    dosis: {series: [3, 4, 5], kg: [35, 40], ritmo: 7}
+    origen: historial
+    usos: 1
+
+  - id: thruster
+    nombre: "Thrusters"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla, empuje_v], elementos: [barra, discos]}
+    dosis: {series: [8, 10, 12], alta: [15], chipper: [30, 40], kg: [30, 35], ritmo: 2.35, pesado: {desde_kg: 35, ritmo: 3.1}, couplet: true}
+    origen: historial
+    usos: 9
+
+  - id: front_squat
+    nombre: "Front Squat"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [barra, discos]}
+    dosis: {series: [8, 10, 12], alta: [15], chipper: [30], kg: [35, 40, 45], ritmo: 2.2, pesado: {desde_kg: 45, ritmo: 2.85}, couplet: true}
+    origen: historial
+    usos: 5
+
+  - id: back_squat
+    nombre: "Back Squat"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [barra, discos, rack]}
+    dosis: {series: [8, 10, 12], chipper: [30], kg: [40, 45, 50], ritmo: 2.4}
+    origen: plan
+
+  - id: push_press
+    nombre: "Push Press"
+    tipo: {modalidad: W, nivel: 2, patrones: [empuje_v], elementos: [barra, discos]}
+    dosis: {series: [8, 10, 12], alta: [15], chipper: [30], kg: [30, 35], ritmo: 2.4, couplet: true}
+    origen: historial
+    usos: 2
+
+  - id: push_jerk
+    nombre: "Push Jerk"
+    tipo: {modalidad: W, nivel: 2, patrones: [empuje_v, olimpico], elementos: [barra, discos]}
+    dosis: {series: [6, 8, 10], chipper: [30], kg: [35, 40], ritmo: 2.3, couplet: true}
+    origen: plan
+
+  - id: stoh
+    nombre: "STOH"
+    tipo: {modalidad: W, nivel: 2, patrones: [empuje_v], elementos: [barra, discos]}
+    dosis: {series: [6, 8, 10], alta: [12], chipper: [30], kg: [35, 40], ritmo: 3.85, couplet: true}
+    origen: historial
+    usos: 3
+
+  - id: shoulder_press
+    nombre: "Shoulder Press"
+    tipo: {modalidad: W, nivel: 1, patrones: [empuje_v], elementos: [barra, discos]}
+    dosis: {series: [6, 8, 10], chipper: [20], kg: [20, 25], ritmo: 2.5, suave: true}
+    origen: nuevo
+
+  - id: front_rack_lunge
+    nombre: "Front Rack Lunges"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [barra, discos]}
+    dosis: {series: [10, 12, 16], chipper: [30], kg: [30, 35], ritmo: 2.2, unilateral: true}
+    origen: historial
+    usos: 1
+
+  - id: back_rack_lunge
+    nombre: "Back Rack Lunges"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [barra, discos]}
+    dosis: {series: [12, 16], chipper: [30], kg: [30, 35, 40], ritmo: 2.1, unilateral: true}
+    origen: nuevo
+
+  - id: overhead_lunge
+    nombre: "Overhead Lunges"
+    tipo: {modalidad: W, nivel: 3, patrones: [sentadilla, empuje_v], elementos: [barra, discos]}
+    dosis: {series: [10, 12], kg: [20, 25], ritmo: 2.6, unilateral: true}
+    origen: nuevo
+
+  - id: bear_complex
+    nombre: "Bear Complex"
+    tipo: {modalidad: W, nivel: 3, patrones: [bisagra, sentadilla, empuje_v, olimpico], elementos: [barra, discos]}
+    dosis: {series: [3, 4, 5], kg: [30, 35], ritmo: 12}
+    origen: nuevo
+    nota: "clean, front, push press, back, push press"
+
+  - id: curtis_p
+    nombre: "Curtis P"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, sentadilla, empuje_v, olimpico], elementos: [barra, discos]}
+    dosis: {series: [4, 5, 6], chipper: [15], kg: [25, 30], ritmo: 9}
+    origen: nuevo
+    nota: "hang clean, 1 lunge por lado, push press"
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # MANCUERNAS  (Db = una · DDb = dos)
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: db_snatch
+    nombre: "Db Snatch"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [10, 12, 14], alta: [16, 20], chipper: [30, 40], kg: [15, 17.5], ritmo: 1.15, unilateral: true}
+    origen: historial
+    usos: 5
+
+  - id: db_hang_snatch
+    nombre: "Db Hang Snatch"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [10, 12, 14], chipper: [30], kg: [15], ritmo: 1.2, unilateral: true}
+    origen: historial
+    usos: 1
+
+  - id: ddb_snatch
+    nombre: "DDb Snatch"
+    tipo: {modalidad: W, nivel: 3, patrones: [bisagra, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [6, 8], chipper: [20], kg: [10, 12.5], par: true, ritmo: 2.8}
+    origen: nuevo
+
+  - id: ddb_thruster
+    nombre: "DDb Thrusters"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [8, 10, 12], chipper: [30], kg: [10, 12.5, 15], par: true, ritmo: 5.5}
+    origen: historial
+    usos: 3
+
+  - id: db_thruster
+    nombre: "Single Arm Db Thrusters"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12.5, 15], ritmo: 2.7, unilateral: true}
+    origen: nuevo
+
+  - id: ddb_front_squat
+    nombre: "DDb Front Squat"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [mancuernas]}
+    dosis: {series: [10, 12, 15], chipper: [30], kg: [15, 17.5], par: true, ritmo: 2.3, couplet: true}
+    origen: nuevo
+
+  - id: ddb_deadlift
+    nombre: "DDb Dead Lift"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra], elementos: [mancuernas]}
+    dosis: {series: [12, 15], chipper: [40], kg: [17.5, 20, 22.5], par: true, ritmo: 1.6, couplet: true}
+    origen: nuevo
+
+  - id: ddb_power_clean
+    nombre: "DDb Power Clean"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra], elementos: [mancuernas]}
+    dosis: {series: [8, 10, 12], chipper: [30], kg: [12.5, 15], par: true, ritmo: 2.6, couplet: true}
+    origen: nuevo
+
+  - id: ddb_hang_power_clean
+    nombre: "DDb Hang Power Clean"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra], elementos: [mancuernas]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12.5, 15], par: true, ritmo: 2.1, couplet: true}
+    origen: nuevo
+
+  - id: ddb_squat_clean
+    nombre: "DDb Squat Clean"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, sentadilla], elementos: [mancuernas]}
+    dosis: {series: [6, 8, 10], chipper: [20], kg: [12.5, 15], par: true, ritmo: 3.8}
+    origen: nuevo
+
+  - id: ddb_hang_squat_clean
+    nombre: "DDb Hang Squat Clean"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, sentadilla], elementos: [mancuernas]}
+    dosis: {series: [6, 8, 10], chipper: [20], kg: [12.5, 15], par: true, ritmo: 3.2}
+    origen: nuevo
+
+  - id: ddb_cluster
+    nombre: "DDb Cluster"
+    tipo: {modalidad: W, nivel: 3, patrones: [bisagra, sentadilla, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [5, 6, 8], chipper: [15], kg: [10, 12.5], par: true, ritmo: 4.8}
+    origen: nuevo
+    nota: "squat clean + thruster, desde el piso"
+
+  - id: ddb_hang_clean_jerk
+    nombre: "DDb Hang Clean and Jerk"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [8, 10, 12], chipper: [30], kg: [10, 12.5, 15], par: true, ritmo: 2.2}
+    origen: historial
+    usos: 1
+
+  - id: db_hang_clean_jerk
+    nombre: "Db Hang Clean and Jerk"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [10, 12, 14], chipper: [40], kg: [15, 17.5], ritmo: 2.1, unilateral: true}
+    origen: nuevo
+    nota: "alternando el brazo"
+
+  - id: ddb_push_press
+    nombre: "DDb Push Press"
+    tipo: {modalidad: W, nivel: 2, patrones: [empuje_v], elementos: [mancuernas]}
+    dosis: {series: [8, 10, 12], chipper: [30], kg: [12.5, 15], par: true, ritmo: 1.7, couplet: true}
+    origen: historial
+    usos: 1
+
+  - id: ddb_push_jerk
+    nombre: "DDb Push Jerk"
+    tipo: {modalidad: W, nivel: 2, patrones: [empuje_v], elementos: [mancuernas]}
+    dosis: {series: [8, 10, 12], chipper: [30], kg: [12.5, 15], par: true, ritmo: 1.9, couplet: true}
+    origen: nuevo
+
+  - id: ddb_shoulder_press
+    nombre: "DDb Shoulder Press"
+    tipo: {modalidad: W, nivel: 1, patrones: [empuje_v], elementos: [mancuernas]}
+    dosis: {series: [8, 10], chipper: [20], kg: [10], par: true, ritmo: 2.3, suave: true}
+    origen: nuevo
+
+  - id: devil_press
+    nombre: "Devil Press"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v, piso], elementos: [mancuernas]}
+    dosis: {series: [6, 8, 10], alta: [12], chipper: [20], kg: [15, 17.5], ritmo: 4.8}
+    origen: historial
+    usos: 6
+
+  - id: ddb_devil_press
+    nombre: "DDb Devil Press"
+    tipo: {modalidad: W, nivel: 3, patrones: [bisagra, empuje_v, piso], elementos: [mancuernas]}
+    dosis: {series: [5, 6, 8], chipper: [15], kg: [10], par: true, ritmo: 5.4}
+    origen: historial
+    usos: 1
+
+  - id: man_maker
+    nombre: "DDb Man Makers"
+    tipo: {modalidad: W, nivel: 3, patrones: [bisagra, sentadilla, empuje_v, empuje_h, traccion_h, piso], elementos: [mancuernas]}
+    dosis: {series: [3, 4, 5], chipper: [12], kg: [10], par: true, ritmo: 11}
+    origen: nuevo
+
+  - id: ddb_burpee_deadlift
+    nombre: "DDb Burpee Dead Lift"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra, piso], elementos: [mancuernas]}
+    dosis: {series: [6, 8, 10], chipper: [20], kg: [15, 17.5], par: true, ritmo: 5.4}
+    origen: nuevo
+
+  - id: renegade_row
+    nombre: "Renegade Rows"
+    tipo: {modalidad: W, nivel: 2, patrones: [traccion_h, empuje_h, core, piso], elementos: [mancuernas]}
+    dosis: {series: [5, 6, 8], chipper: [20], kg: [10, 12.5], par: true, ritmo: 5.2}
+    origen: nuevo
+    nota: "1 push up + 1 remo por lado"
+
+  - id: ddb_row
+    nombre: "DDb Bent Over Row"
+    tipo: {modalidad: W, nivel: 1, patrones: [traccion_h], elementos: [mancuernas]}
+    dosis: {series: [10, 12], chipper: [30], kg: [15, 17.5], par: true, ritmo: 1.9, suave: true}
+    origen: nuevo
+
+  - id: ddb_bench_press
+    nombre: "DDb Bench Press"
+    tipo: {modalidad: W, nivel: 1, patrones: [empuje_h], elementos: [mancuernas, banca]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12.5, 15], par: true, ritmo: 2.1, suave: true}
+    origen: nuevo
+
+  - id: ddb_floor_press
+    nombre: "DDb Floor Press"
+    tipo: {modalidad: W, nivel: 1, patrones: [empuje_h], elementos: [mancuernas]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12.5, 15], par: true, ritmo: 2.1, suave: true}
+    origen: nuevo
+
+  - id: ddb_front_rack_lunge
+    nombre: "DDb Front Rack Lunges"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [mancuernas]}
+    dosis: {series: [12, 16], chipper: [40], kg: [12.5, 15], par: true, ritmo: 2, unilateral: true}
+    origen: historial
+    usos: 1
+
+  - id: ddb_suitcase_lunge
+    nombre: "DDb Suitcase Lunges"
+    tipo: {modalidad: W, nivel: 1, patrones: [sentadilla], elementos: [mancuernas]}
+    dosis: {series: [12, 16], chipper: [40], kg: [15, 17.5], par: true, ritmo: 1.9, unilateral: true}
+    origen: nuevo
+
+  - id: db_overhead_lunge
+    nombre: "Db Overhead Lunges"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [12, 16], chipper: [30], kg: [12.5, 15], ritmo: 2.2, unilateral: true}
+    origen: nuevo
+    nota: "mitad con cada brazo arriba"
+
+  - id: ddb_bulgarian
+    nombre: "DDb Bulgarian Split Squat"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [mancuernas, banca]}
+    dosis: {series: [12, 16], kg: [10, 12.5], par: true, ritmo: 2.4, unilateral: true, suave: true}
+    origen: plan
+
+  - id: ddb_box_step_over
+    nombre: "DDb Box Step Over"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [mancuernas, cajon]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12.5, 15], par: true, cajon: 40, ritmo: 2.5}
+    origen: historial
+    usos: 1
+
+  - id: db_box_step_over
+    nombre: "Db Box Step Over"
+    tipo: {modalidad: W, nivel: 1, patrones: [sentadilla], elementos: [mancuernas, cajon]}
+    dosis: {series: [10, 12], chipper: [30], kg: [15], cajon: 50, ritmo: 2.5}
+    origen: historial
+    usos: 1
+
+  - id: ddb_box_step_up
+    nombre: "DDb Box Step Ups"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [mancuernas, cajon]}
+    dosis: {series: [10, 12, 16], chipper: [30], kg: [10, 12.5], par: true, cajon: 50, ritmo: 2.6, unilateral: true}
+    origen: plan
+
+  - id: db_get_up
+    nombre: "Db Turkish Get-Up"
+    tipo: {modalidad: W, nivel: 2, patrones: [core, empuje_v], elementos: [mancuernas]}
+    dosis: {series: [2, 4], kg: [10], ritmo: 15, unilateral: true, suave: true}
+    origen: nuevo
+
+  - id: farmers_carry
+    nombre: "DDb Farmer's Carry"
+    tipo: {modalidad: W, nivel: 1, patrones: [acarreo, cuelgue], elementos: [mancuernas]}
+    dosis: {series: [30], unidad: m, kg: [20, 22.5, 25], par: true, ritmo: 0.9, suave: true}
+    origen: plan
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # KETTLEBELLS  (Kb = una · DKb = dos)
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: swing
+    nombre: "American Swing"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra], elementos: [kettlebells]}
+    dosis: {series: [15, 20], alta: [25], chipper: [50], kg: [16, 21], ritmo: 1.14, couplet: true}
+    origen: historial
+    usos: 4
+
+  - id: russian_swing
+    nombre: "Russian Swing"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra], elementos: [kettlebells]}
+    dosis: {series: [15, 20], alta: [25], chipper: [50], kg: [21, 24], ritmo: 1.1, couplet: true}
+    origen: nuevo
+
+  - id: kb_swing_un_brazo
+    nombre: "Single Arm Kb Swing"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, core], elementos: [kettlebells]}
+    dosis: {series: [16, 20], chipper: [40], kg: [12, 16], ritmo: 1.2, unilateral: true}
+    origen: nuevo
+
+  - id: kb_snatch
+    nombre: "Kb Snatch"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v], elementos: [kettlebells]}
+    dosis: {series: [10, 12, 14], chipper: [30], kg: [12, 16], ritmo: 2.2, unilateral: true}
+    origen: nuevo
+
+  - id: kb_clean_jerk
+    nombre: "Kb Clean and Jerk"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra, empuje_v], elementos: [kettlebells]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12, 16], ritmo: 2.8, unilateral: true}
+    origen: nuevo
+
+  - id: dkb_clean
+    nombre: "DKb Clean"
+    tipo: {modalidad: W, nivel: 2, patrones: [bisagra], elementos: [kettlebells]}
+    dosis: {series: [8, 10], chipper: [20], kg: [12, 16], par: true, ritmo: 2.4}
+    origen: nuevo
+
+  - id: kb_push_press
+    nombre: "Kb Push Press"
+    tipo: {modalidad: W, nivel: 1, patrones: [empuje_v], elementos: [kettlebells]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12, 16], ritmo: 1.9, unilateral: true}
+    origen: nuevo
+
+  - id: kb_sdhp
+    nombre: "Kb SDHP"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra], elementos: [kettlebells]}
+    dosis: {series: [12, 15, 20], chipper: [40], kg: [16, 21], ritmo: 1.5, couplet: true}
+    origen: nuevo
+    nota: "sumo dead lift high pull con Kb"
+
+  - id: goblet_squat
+    nombre: "Goblet Squat"
+    tipo: {modalidad: W, nivel: 1, patrones: [sentadilla], elementos: [kettlebells]}
+    dosis: {series: [12, 15], chipper: [40], kg: [16, 21], ritmo: 1.9, couplet: true}
+    origen: plan
+
+  - id: dkb_front_squat
+    nombre: "DKb Front Squat"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [kettlebells]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12, 16], par: true, ritmo: 2.3}
+    origen: nuevo
+
+  - id: dkb_thruster
+    nombre: "DKb Thrusters"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla, empuje_v], elementos: [kettlebells]}
+    dosis: {series: [8, 10, 12], chipper: [30], kg: [12], par: true, ritmo: 4}
+    origen: historial
+    usos: 1
+
+  - id: kb_lunge
+    nombre: "Kb Lunges"
+    tipo: {modalidad: W, nivel: 1, patrones: [sentadilla], elementos: [kettlebells]}
+    dosis: {series: [10, 12, 16], chipper: [40], kg: [16, 21], ritmo: 2, unilateral: true}
+    origen: historial
+    usos: 1
+
+  - id: goblet_lunge
+    nombre: "Goblet Lunges"
+    tipo: {modalidad: W, nivel: 1, patrones: [sentadilla], elementos: [kettlebells]}
+    dosis: {series: [12, 16], chipper: [40], kg: [12, 16], ritmo: 1.9, unilateral: true}
+    origen: nuevo
+
+  - id: dkb_box_step_over
+    nombre: "DKb Box Step Over"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla], elementos: [kettlebells, cajon]}
+    dosis: {series: [10, 12], chipper: [30], kg: [12, 16], par: true, cajon: 50, ritmo: 2.6}
+    origen: nuevo
+
+  - id: gorilla_row
+    nombre: "DKb Gorilla Row"
+    tipo: {modalidad: W, nivel: 1, patrones: [traccion_h], elementos: [kettlebells]}
+    dosis: {series: [12, 16], chipper: [30], kg: [12, 16], par: true, ritmo: 1.4, unilateral: true, suave: true}
+    origen: nuevo
+
+  - id: kb_oh_carry
+    nombre: "DKb OH Carry"
+    tipo: {modalidad: W, nivel: 2, patrones: [acarreo, empuje_v, core], elementos: [kettlebells]}
+    dosis: {series: [20, 30], unidad: m, kg: [12, 16], par: true, ritmo: 1.2, suave: true}
+    origen: historial
+    usos: 1
+
+  - id: front_rack_carry
+    nombre: "DKb Front Rack Carry"
+    tipo: {modalidad: W, nivel: 1, patrones: [acarreo, core], elementos: [kettlebells]}
+    dosis: {series: [30], unidad: m, kg: [12, 16], par: true, ritmo: 1, suave: true}
+    origen: nuevo
+
+  - id: suitcase_carry
+    nombre: "Suitcase Carry con Kb"
+    tipo: {modalidad: W, nivel: 1, patrones: [acarreo, core], elementos: [kettlebells]}
+    dosis: {series: [30], unidad: m, kg: [21, 24], ritmo: 1, unilateral: true, suave: true}
+    origen: plan
+    nota: "mitad con cada mano"
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # PELOTA (WALL BALL) Y DISCO
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: wall_ball
+    nombre: "Wall Balls"
+    tipo: {modalidad: W, nivel: 2, patrones: [sentadilla, empuje_v], elementos: [wall_ball, pared]}
+    dosis: {series: [12, 15, 20], alta: [25], chipper: [40, 50], kg: [6], ritmo: 2}
+    origen: historial
+    usos: 10
+
+  - id: mb_clean
+    nombre: "Mb Clean"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra, sentadilla], elementos: [wall_ball]}
+    dosis: {series: [12, 15], chipper: [30], kg: [6, 9], ritmo: 2.3}
+    origen: nuevo
+
+  - id: mb_lunge
+    nombre: "Lunges con pelota"
+    tipo: {modalidad: W, nivel: 1, patrones: [sentadilla], elementos: [wall_ball]}
+    dosis: {series: [16, 20], chipper: [40], kg: [6], ritmo: 1.8, unilateral: true}
+    origen: historial
+    usos: 1
+
+  - id: mb_box_step_over
+    nombre: "Box Step Over con pelota"
+    tipo: {modalidad: W, nivel: 1, patrones: [sentadilla], elementos: [wall_ball, cajon]}
+    dosis: {series: [12, 16], chipper: [30], kg: [6], cajon: 50, ritmo: 2.4}
+    origen: historial
+    usos: 1
+
+  - id: plate_g2oh
+    nombre: "Plate Ground to Overhead"
+    tipo: {modalidad: W, nivel: 1, patrones: [bisagra, empuje_v], elementos: [discos]}
+    dosis: {series: [12, 15, 20], chipper: [40], kg: [10, 15], ritmo: 1.9, couplet: true}
+    origen: nuevo
+
+  - id: plate_oh_lunge
+    nombre: "Plate Overhead Lunges"
+    tipo: {modalidad: W, nivel: 1, patrones: [sentadilla, empuje_v], elementos: [discos]}
+    dosis: {series: [12, 16], chipper: [30], kg: [10], ritmo: 2.1, unilateral: true}
+    origen: nuevo
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # EN PAUSA  (el motor no los elige; para sumarlos, borrá `activo` y `motivo`)
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: ring_dip
+    nombre: "Ring Dips"
+    tipo: {modalidad: G, nivel: 3, patrones: [empuje_v, empuje_propio], elementos: [anillas]}
+    dosis: {series: [5, 6, 8], ritmo: 5}
+    origen: historial
+    usos: 9
+    activo: false
+    motivo: "pedido de Luciano: los ring dips quedan en TREN SUPERIOR, no en el WOD"
+
+  - id: hsw
+    nombre: "Handstand Walk"
+    tipo: {modalidad: G, nivel: 3, patrones: [empuje_v, empuje_propio, core], elementos: []}
+    dosis: {series: [3, 5], unidad: m, ritmo: 4}
+    origen: plan
+    activo: false
+    motivo: "primero consolidar los 10-12 m del skill (objetivo de la S7)"
+
+  - id: legless_rope_climb
+    nombre: "Legless Rope Climb"
+    tipo: {modalidad: G, nivel: 3, patrones: [cuelgue, traccion_v], elementos: [soga_trepar]}
+    dosis: {series: [1, 2], ritmo: 25}
+    origen: nuevo
+    activo: false
+    motivo: "pide más tracción estricta que la que tiene hoy"
+
+  - id: l_pull_up
+    nombre: "L Pull ups"
+    tipo: {modalidad: G, nivel: 3, patrones: [cuelgue, traccion_v, core], elementos: [barra_dominadas]}
+    dosis: {series: [3, 4, 5], ritmo: 9}
+    origen: nuevo
+    activo: false
+    motivo: "pide más tracción estricta que la que tiene hoy"
+
+  - id: deficit_hspu
+    nombre: "Deficit HSPU"
+    tipo: {modalidad: G, nivel: 3, patrones: [empuje_v, empuje_propio], elementos: [pared, discos]}
+    dosis: {series: [3, 4, 5], ritmo: 4}
+    origen: nuevo
+    activo: false
+    motivo: "después de sumar volumen de Strict HSPU"
+
+  - id: wall_facing_hspu
+    nombre: "Wall Facing HSPU"
+    tipo: {modalidad: G, nivel: 3, patrones: [empuje_v, empuje_propio], elementos: [pared, colchoneta]}
+    dosis: {series: [3, 4, 5], ritmo: 6}
+    origen: nuevo
+    activo: false
+    motivo: "después de sumar volumen de Strict HSPU"
+
+  - id: overhead_squat
+    nombre: "Overhead Squat"
+    tipo: {modalidad: W, nivel: 3, patrones: [sentadilla, empuje_v], elementos: [barra, discos]}
+    dosis: {series: [6, 8, 10], kg: [20, 25], ritmo: 2.6}
+    origen: nuevo
+    activo: false
+    motivo: "tobillo y cadera todavía limitan la sentadilla (ver ciclo.yaml)"
+
+  - id: pistol
+    nombre: "Pistols"
+    tipo: {modalidad: G, nivel: 3, patrones: [sentadilla], elementos: []}
+    dosis: {series: [8, 10, 12], chipper: [20], ritmo: 3.2, unilateral: true}
+    origen: nuevo
+    nota: "alternadas"
+    activo: false
+    motivo: "pide el tobillo que todavía está trabajando (ver ciclo.yaml)"
+
+  - id: bench_press
+    nombre: "Bench Press"
+    tipo: {modalidad: W, nivel: 2, patrones: [empuje_h], elementos: [barra, discos, banca]}
+    dosis: {series: [8, 10, 12], kg: [30, 35], ritmo: 2.2}
+    origen: nuevo
+    activo: false
+    motivo: "entrena sola: con fatiga y sin ayudante, mejor el DDb Bench Press"
+
+  - id: jumping_pull_up
+    nombre: "Jumping Pull ups"
+    tipo: {modalidad: G, nivel: 1, patrones: [traccion_v, salto], elementos: [barra_dominadas, cajon]}
+    dosis: {series: [15, 20], ritmo: 1.5}
+    origen: nuevo
+    activo: false
+    motivo: "saltos seguidos: planta del pie"
+
+  - id: burpee_broad_jump
+    nombre: "Burpee Broad Jump"
+    tipo: {modalidad: G, nivel: 2, patrones: [piso, salto], elementos: []}
+    dosis: {series: [5, 6, 8], ritmo: 5.5}
+    origen: nuevo
+    activo: false
+    motivo: "salto horizontal: planta del pie"

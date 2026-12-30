@@ -1,0 +1,577 @@
+# ═══════════════════════════════════════════════════════════════
+# REGLAS PARA ARMAR LOS WODs — motor CrossFit (Brisa)
+# ═══════════════════════════════════════════════════════════════
+# Acá se decide qué puede ir en el WOD de cada día. Los ejercicios están en
+# wod_movimientos.yaml y los WODs ya hechos en wod_biblioteca.yaml. Lo lee
+# src/wod_selector.py: para cambiar un criterio se cambia este archivo, sin
+# tocar Python.
+#
+# CÓMO SE ARMA UN WOD
+#   1. El número de día da el estímulo y el formato (`semana` y `formatos`).
+#   2. Lo que tiene el día (`hoy`), el siguiente (`manana`) y el anterior
+#      (`ayer`) dicen qué no puede ir y cuánto como máximo.
+#   3. Los límites generales valen siempre (`impacto`, `volumen`, `armado`).
+#   4. Los WODs que cumplen todo se ordenan por `puntaje` y se sortea entre
+#      los mejores.
+#   5. La duración se calcula con los ritmos de Brisa y de ahí sale el Time
+#      Cap (`tiempo`).
+#
+# DE DÓNDE SALE CADA REGLA (campo `fuente`)
+#   luciano     lo pidió él el 28/12/2026
+#   planillas   los 69 WODs de 2026 y las notas de Brisa
+#   ciclo       data/progresiones/ciclo_2026_12/ciclo.yaml
+#   propuesta   criterio de entrenamiento sin fuente directa: para que lo
+#               confirme o lo cambie Luciano
+#   el resto    bibliografía (sección `fuentes`, al final)
+#
+# Corré  python tests/test_wod_datos.py  después de cambiar algo.
+# ═══════════════════════════════════════════════════════════════
+
+atleta: "Brisa"
+
+# ── QUÉ TOCA CADA DÍA ─────────────────────────────────────────────────
+# Los formatos van uno por semana del ciclo (S1, S2, S3...) y al terminar la
+# lista vuelve a empezar. En una misma semana no se repite ninguno.
+semana:
+  dias:
+    1: {estimulo: fuerte, formatos: [rondas, chipper, max_reps, intervalos, buy_in, espejo]}
+    2: {estimulo: controlado, formatos: [emom]}
+    3: {estimulo: fuerte, formatos: [couplet, triplet, escalera_amrap, cada_minuto, triplet, sprint]}
+    4: {estimulo: controlado, formatos: [amrap, buy_in, amrap_partes, amrap, amrap_partes, amrap]}
+    5: {estimulo: fuerte, formatos: [on_off, escalera, rondas, estaciones, max_reps, escalera]}
+  # Semana de tests, día con test de RM y semana liviana: todos los días van
+  # controlados y cortos, sin For Time. Acá la lista lleva un formato por día
+  # (el primero es el del día 1) y `minutos` y `trabajo` reemplazan a los del
+  # formato: en los Every de estas semanas sí tiene que sobrar.
+  test:
+    estimulo: controlado
+    formatos: [amrap, emom, amrap_partes, intervalos, emom]
+    minutos: [10, 14]
+    trabajo: [0.55, 0.68]
+  descarga:
+    estimulo: controlado
+    formatos: [intervalos, emom, amrap, amrap_partes, emom]
+    minutos: [10, 14]
+    trabajo: [0.55, 0.68]
+  porque: >-
+    Fuerte los días 1, 3 y 5 y controlado los días 2 y 4: después de un WOD
+    fuerte hacen falta 48 a 72 h para recuperar. El día 3 va corto porque es
+    el de sumo y back squat, y porque en 2026 hubo un solo WOD de menos de 10'.
+  fuente: [luciano, planillas, bmc_2024, crossfit_basics_2]
+
+# ── CUÁNTOS EJERCICIOS ────────────────────────────────────────────────
+# Lo habitual son 2 o 3. Los de 4 o más van para variar y siempre son la menor
+# parte de la semana. En 2026 Luciano los usó en 28 de los 69 WODs (41 %).
+cantidad:
+  cuatro_o_mas_por_semana: {3: 1, 4: 1, 5: 2}   # según los días que entrena
+  porque: >-
+    Con 2 o 3 ejercicios se sostiene mejor la intensidad; sumar más corre el
+    estímulo hacia aguantar. No hay estudios que comparen 3 contra 4 o 5: es
+    criterio de programación, así que se usan los dos.
+  fuente: [luciano, planillas, crossfit_basics_1, crossfit_formatos]
+
+# ── FORMATOS ──────────────────────────────────────────────────────────
+# minutos: duración buscada (estimada con los ritmos de Brisa).
+# movimientos: cuántos ejercicios distintos lleva, mínimo y máximo.
+# dosis_alta: true si además de `series` puede usar las dosis `alta` de cada
+# ejercicio (18 o 20 cal, 60 o 75 DU...). Los EMOM quedan como estaban.
+# sin_suaves: true si no van los ejercicios marcados `suave` (son a fondo).
+formatos:
+  # ─ Cortos: día 3 ─
+  couplet:
+    minutos: [5, 10]
+    movimientos: [2, 2]
+    esquemas: [[21, 15, 9], [15, 12, 9], [12, 9, 6], [10, 8, 6, 4, 2]]
+    porque: "dos ejercicios rinden más por debajo de los 10 minutos"
+    fuente: [crossfit_basics_1, crossfit_formatos]
+  triplet:
+    sin_suaves: true
+    minutos: [6, 10]
+    movimientos: [3, 3]
+    rondas: [3, 4]
+    porque: "la versión corta de las rondas, para el día de más carga en la fuerza"
+    fuente: [crossfit_basics_2, propuesta]
+  cada_minuto:             # For Time de un ejercicio, con otro al empezar cada minuto
+    minutos: [5, 10]
+    movimientos: [2, 2]
+    meta: [40, 50, 60, 75]
+    freno_seg: [14, 28]    # lo que tarda el ejercicio de cada minuto
+    avance: [6, 16]        # reps por minuto que llega a hacer del principal
+    meta_max_unbroken: 3   # la meta no pasa de 3 veces su máximo de corrido
+    parte_del_unbroken: 0.5   # el de cada minuto: hasta la mitad de su máximo
+    porque: "corto y distinto: si se duerme, el minuto le come el avance"
+    fuente: [propuesta]
+  sprint:                  # cada ronda a fondo, con descanso igual al trabajo
+    sin_suaves: true
+    minutos: [8, 14]       # con los descansos incluidos
+    movimientos: [2, 3]
+    rondas: [4, 5]
+    ronda_seg: [50, 100]
+    parte_del_unbroken: 0.8   # a fondo y sin cortar
+    porque: "intensidad cercana al máximo, descansar y repetir"
+    fuente: [crossfit_formatos]
+  escalera_amrap:          # AMRAP que suma reps en cada ronda
+    minutos: [7, 10]
+    movimientos: [2, 3]
+    pasos: [2, 3]
+    vueltas: [5, 9]
+    porque: "arranca liviano y termina a fondo; mismo WOD, marca fácil de comparar"
+    fuente: [propuesta]
+
+  # ─ Fuertes: días 1 y 5 ─
+  rondas:
+    minutos: [11, 17]
+    movimientos: [3, 5]
+    rondas: [3, 4, 5]
+    porque: "la mayoría de los WODs de CrossFit cae entre 8 y 15 minutos"
+    fuente: [crossfit_basics_1, planillas]
+  escalera:
+    minutos: [9, 15]
+    movimientos: [2, 3]
+    esquemas: [[3, 6, 9, 12, 15], [10, 9, 8, 7, 6, 5, 4, 3, 2, 1], [2, 4, 6, 8, 10, 12]]
+    porque: "formato que ya usa Luciano (6 de los 69 WODs)"
+    fuente: [planillas]
+  chipper:
+    minutos: [13, 20]
+    movimientos: [5, 6]
+    porque: "11 de los 69 WODs; en la semana tiene que haber uno largo"
+    fuente: [planillas, crossfit_basics_2]
+  espejo:                  # chipper de ida y vuelta: A B C B A
+    minutos: [10, 18]
+    movimientos: [3, 4]
+    porque: "como el Rogue E8 (15 HSPU, 75 DU, 35 sit ups, 30 BBJO y vuelta)"
+    fuente: [planillas]
+  intervalos:              # Every
+    dosis_alta: true
+    minutos: [14, 20]
+    movimientos: [3, 4]
+    rondas: [3, 4, 5]
+    ventana_seg: [150, 330]   # de 2:30 a 5:30, cada 30 segundos
+    trabajo: [0.78, 0.88]  # parte de la ventana que trabaja: en 4' le sobran 30 a 50"
+    porque: >-
+      En los Every de 2026, cuando trabajó entre 38 y 70 % de la ventana le
+      sobró de más; los duros que completó usaron 81 y 87 %; cerca del 100 %
+      quedó justa o no llegó. CrossFit sugiere hasta 3 ejercicios por
+      intervalo; acá llegan a 4 porque ya completó uno así con tiempo de sobra
+      (Dic S2 D1).
+    fuente: [luciano, planillas]
+  on_off:                  # 3' ON - 1' OFF
+    dosis_alta: true
+    minutos: [14, 20]
+    movimientos: [2, 4]
+    ventanas: [[2, 1], [3, 1], [3, 1.5], [4, 2]]
+    rondas: [4, 5]
+    trabajo: [0.80, 0.92]  # parte del ON que trabaja
+    porque: "en 2026 usó 64 a 78 % del ON: también sobraba"
+    fuente: [luciano, planillas]
+  max_reps:                # como el WFP Pro 2: una parte fija y el resto a máximas reps
+    dosis_alta: true
+    minutos: [14, 21]
+    movimientos: [3, 4]
+    ventanas: [[4, 5, 6], [3, 4, 5], [5, 4, 3], [4, 4, 4]]
+    descanso_min: 2
+    parte_fija: [0.40, 0.60]   # de la ventana más corta
+    meta: [30, 40, 50, 60]
+    porque: "lo que apura en la parte fija lo gana para el final; termina al llegar a la meta"
+    fuente: [luciano, planillas]
+  estaciones:              # como Fight Gone Bad: 1' por estación, máximas reps
+    minutos: [17, 17]
+    movimientos: [5, 5]
+    rondas: [3]
+    # Van los de cardio, los que aguantan un 21-15-9 (`couplet`) y estos:
+    tambien: [wall_ball, mb_clean, box_jump, box_jump_over, db_snatch, db_hang_snatch,
+              kb_snatch, ddb_thruster, ddb_box_step_over, db_box_step_over, kb_lunge,
+              walking_lunge, burpee_box, burpee_get_over, sit_up, ghd_sit_up, mb_sit_up]
+    porque: "5 ejercicios sin perder intensidad: el reloj corta cada estación"
+    fuente: [corto_vs_largo_2018]
+
+  # ─ Largos y controlados: día 4 ─
+  amrap:
+    minutos: [16, 20]
+    movimientos: [3, 4]    # la duración va de a 2 minutos
+    vueltas: [4, 7]
+    parte_del_unbroken: 0.8
+    lleva_cardio: true
+    porque: "ritmo parejo que pueda sostener; suma a la zona 2 del día"
+    fuente: [crossfit_basics_2, propuesta]
+  amrap_partes:            # dos AMRAP distintos con descanso entre medio
+    minutos: [14, 18]
+    movimientos: [4, 5]
+    bloque_min: [6, 7, 8]
+    descanso_min: 2
+    vueltas: [3, 7]
+    parte_del_unbroken: 0.8
+    lleva_cardio: true
+    porque: "4 o 5 ejercicios en dos partes cortas; parecido a los Part A y Part B de Luciano"
+    fuente: [planillas, propuesta]
+  buy_in:                  # entrada, rondas y salida
+    dosis_alta: true
+    minutos: [12, 20]
+    movimientos: [3, 4]
+    rondas: [3, 4]
+    entrada_seg: [40, 120]
+    porque: "marca el ritmo con la entrada y cierra con lo mismo"
+    fuente: [propuesta]
+
+  # ─ Día 2 ─
+  emom:
+    minutos: [12, 16]
+    movimientos: [3, 4]
+    vueltas: [4, 5]
+    estacion_seg: [18, 42]  # que sobren entre 18 y 42 segundos por minuto
+    parte_del_unbroken: 0.8 # hasta el 80 % de su máximo de corrido (ver `tiempo`)
+    porque: "con menos de 18 seg de descanso las notas muestran que no llega"
+    fuente: [luciano, planillas]
+
+# ── SEGÚN EL ENTRENAMIENTO DE HOY ─────────────────────────────────────
+# Qué puede tener un día (`si`; con varios, se tienen que cumplir todos):
+#   bisagra      sumo o peso muerto en MUSCULACIÓN
+#   sentadilla   front squat o back squat en MUSCULACIÓN
+#   traccion     skill de C2B o pull-ups, o pull ups estrictos en TREN SUPERIOR
+#   empuje       ring dips en TREN SUPERIOR
+#   cj           SKILL CLEAN & JERK (el pesado, no el técnico)
+#   hsw          skill de HSW
+#   pliometria   saltos al cajón
+#   pacing       EMOM de Assault Bike
+#   t2b          T2B de mantenimiento "dentro del WOD"
+#   test         algún test: RM, máximo de corrido, HSW o bici
+# `fuera`, `maximo` y `minimo` llevan patrones o ids de wod_movimientos.yaml;
+# los números son repeticiones en todo el WOD.
+hoy:
+  - si: [bisagra]
+    fuera: [bisagra, acarreo, carrera]
+    porque: "la lumbar ya trabajó pesado, y la columna está entre las zonas más lesionadas"
+    fuente: [lesiones_2022, lesiones_2025, propuesta]
+  - si: [bisagra, sentadilla]
+    fuera: [sentadilla]
+    porque: "sumo y back squat el mismo día: las piernas ya están hechas"
+    fuente: [propuesta]
+  - si: [sentadilla]
+    maximo: {sentadilla: 60}
+    carga_max_pct: 40      # % del RM de front squat para lo que sea sentadilla
+    porque: "piernas livianas y con volumen medido después del básico"
+    fuente: [crossfit_basics_1, propuesta]
+  - si: [traccion]
+    fuera: [traccion_v, traccion_h]
+    porque: "el C2B y las estrictas se entrenan frescas, no se repiten en el WOD"
+    fuente: [ciclo, propuesta]
+  - si: [empuje]
+    fuera: [empuje_propio]
+    maximo: {empuje_v: 60}
+    porque: "los ring dips ya gastaron tríceps y hombro"
+    fuente: [ciclo, planillas]
+  - si: [cj]
+    fuera: [olimpico]
+    porque: "el C&J pesado no se mezcla con cleans cansada"
+    fuente: [lesiones_2025, propuesta]
+  - si: [pliometria]
+    fuera: [salto_cajon]
+    porque: "los saltos del día ya están en PLIOMETRÍA"
+    fuente: [ciclo]
+  - si: [t2b]
+    minimo: {t2b: 30}
+    maximo: {t2b: 60}
+    porque: "el ciclo pide el mantenimiento de T2B con volumen dentro del WOD"
+    fuente: [ciclo]
+
+# ── SEGÚN EL PRÓXIMO DÍA DE ENTRENAMIENTO ─────────────────────────────
+manana:
+  - si: [bisagra]
+    fuera: [acarreo]
+    maximo: {bisagra: 40, sentadilla: 45}
+    porque: "llegar con la lumbar y las piernas enteras al sumo"
+    fuente: [bmc_2024, demandas_2026, propuesta]
+  - si: [traccion]
+    maximo: {traccion_v: 30, traccion_h: 30}
+    porque: "llegar con agarre y dorsales al C2B"
+    fuente: [planillas, propuesta]
+  - si: [empuje]
+    maximo: {empuje_v: 30, empuje_propio: 30}
+    porque: "los ring dips son su punto más flojo: que los haga fresca"
+    fuente: [ciclo, planillas]
+  - si: [cj]
+    fuera: [olimpico]
+    porque: "llegar fresca al C&J pesado"
+    fuente: [propuesta]
+  - si: [hsw, cj]
+    maximo: {empuje_v: 80, empuje_propio: 45, wall_walk: 15}
+    porque: "hombros enteros para HSW y C&J"
+    fuente: [propuesta]
+  - si: [pliometria]
+    fuera: [salto_cajon]
+    porque: "no juntar dos días seguidos de saltos al cajón"
+    fuente: [ciclo, propuesta]
+  # El día antes de un test no se toca lo que se va a medir.
+  - si: [test, bisagra]
+    fuera: [bisagra, sentadilla, salto_cajon]
+    porque: "llegar entera al test de sumo"
+    fuente: [propuesta]
+  - si: [test, sentadilla]
+    fuera: [bisagra, sentadilla, salto_cajon]
+    porque: "llegar entera al test de front o back squat"
+    fuente: [propuesta]
+  - si: [test, traccion]
+    fuera: [traccion_v, traccion_h, cuelgue]
+    porque: "llegar entera a los máximos de C2B y pull-ups"
+    fuente: [propuesta]
+  - si: [test, empuje]
+    fuera: [empuje_v, empuje_propio]
+    porque: "llegar entera al máximo de ring dips"
+    fuente: [propuesta]
+  - si: [test, cj]
+    fuera: [empuje_v, empuje_propio, bisagra, salto_cajon]
+    porque: "llegar entera a los tests de C&J y HSW"
+    fuente: [propuesta]
+  - si: [test, pacing]
+    fuera: [bici]
+    porque: "llegar entera al test de 3 minutos de Assault Bike"
+    fuente: [propuesta]
+
+# ── SEGÚN EL DÍA DE ENTRENAMIENTO ANTERIOR ────────────────────────────
+ayer:
+  - si: [sentadilla]
+    fuera: [front_squat, back_squat, ddb_bulgarian]
+    maximo: {sentadilla: 60}
+    porque: >-
+      no repetir en el WOD el básico pesado ni las búlgaras del día anterior;
+      en 20 de 26 días así Luciano puso 50 reps de pierna o menos
+    fuente: [planillas, bmc_2024, propuesta]
+  - si: [bisagra]
+    fuera: [deadlift, sumo_deadlift, rdl, ddb_deadlift]
+    maximo: {bisagra: 60}
+    porque: "viene del sumo pesado; en 2026 casi nunca hubo peso muerto al otro día"
+    fuente: [planillas, bmc_2024]
+  - si: [traccion]
+    maximo: {cuelgue: 30}
+    porque: "viene de C2B y estrictas: manos y dorsales; en 2026 se pasó de 30 una sola vez en 9"
+    fuente: [planillas, propuesta]
+
+# ── LÍMITES DE TODOS LOS DÍAS ─────────────────────────────────────────
+impacto:
+  carrera_tramo_max_m: 400
+  carrera_total_max_m: 1200
+  saltos_soga_max: 300             # lo más que hizo: 320 (Set S3 D4)
+  saltos_soga_max_con_carrera: 200
+  saltos_cajon_max: 60             # lo más que hizo: 60 (Nov S2 D3)
+  no_juntar: [[carrera, salto_cajon]]
+  porque: "planta del pie: molesta con muchas corridas o saltos al cajón; más DU a pedido de Luciano"
+  fuente: [luciano, ciclo, planillas]
+
+volumen:
+  maximo:
+    {cuelgue: 90, c2b: 30, ghd_sit_up: 60, acarreo: 150, piso: 75, bisagra: 100,
+     sentadilla: 120, empuje_v: 100, wall_walk: 24, rope_climb: 12}
+  # Con la barra pesada, menos reps en total. El % es del RM que la limita: C&J
+  # para olímpicos y empujes, front squat para sentadillas, sumo para el resto.
+  con_barra:
+    - {desde_pct: 60, maximo: 55}   # 55 Hang Power Clean con 40 kg (Dic S2 D2)
+    - {desde_pct: 68, maximo: 40}   # 36 con 45 kg (Dic S1 D4)
+    - {desde_pct: 75, maximo: 30}   # 30 Squat Clean con 60 kg (Ago S4 D4)
+  porque: >-
+    Agarre y callos: por encima de eso las notas muestran que se corta. El
+    resto queda dentro de lo que ya hizo en un WOD de 2026.
+  fuente: [planillas, lesiones_2025, propuesta]
+
+armado:
+  con_barra: 1             # una barra, un peso, un ejercicio
+  de_piso: 1               # un solo burpee, push up o similar por WOD
+  nivel_3: 1               # un solo ejercicio avanzado por WOD
+  implementos: 2           # barra, mancuernas, kettlebells, pelota, disco
+  no_juntar: [[bici, remo]]
+  mismos_patrones: false   # ni T2B con Knees to Elbows, ni DU con Single Unders
+  de_a_dos_mismo_grupo: false   # con solo dos ejercicios, nunca dos empujes, dos
+                                # tracciones o dos de pierna (ver `grupos`)
+  estacion_seg: [12, 110]  # lo que dura cada ejercicio en una ronda (20 cal son 110")
+  por_segundos_solo_en: [emom]   # plancha, wall sit, L-sit y vertical
+  sin_maximas_reps: [deadlift, sumo_deadlift, rdl, ddb_deadlift]   # en max_reps y estaciones
+  # De un día al otro no repite el ejercicio ni uno con los mismos patrones
+  # (burpees de otro tipo, por ejemplo), salvo estos:
+  puede_repetir_de_ayer: [bici, remo, salto]
+  # En este tiempo no arma un WOD que comparta más de la mitad de los ejercicios
+  # con otro que ya hizo.
+  semanas_sin_uno_parecido: 12
+  porque: >-
+    Entre 62 y 68 de los 69 WODs de 2026 ya cumplen cada uno de estos límites.
+    Dos estaciones seguidas no cargan lo mismo: pierna con tracción, bisagra
+    con empuje.
+  fuente: [planillas, crossfit_l2]
+
+# Los ejercicios con `origen: nuevo` debutan en un día controlado: primero la
+# técnica y después la intensidad. Cuando ya lo hizo una vez, va cualquier día.
+nuevos:
+  dias: [2, 4]
+  por_wod: 1
+  porque: "aprender el movimiento, repetirlo bien y recién ahí sumarle intensidad"
+  fuente: [crossfit_metodo]
+
+# ── CUÁL ELEGIR ENTRE LOS QUE CUMPLEN ─────────────────────────────────
+puntaje:
+  afinidad: 12                 # cuánto usó Luciano ese ejercicio en ese tipo de día
+  afinidad_sin_historial: 0.5  # plan y nuevo: la mitad de lo que usó los parecidos
+  tres_modalidades: 1.5        # cardio + gimnástico + carga
+  una_modalidad: -2
+  vecinos_mismo_patron: -3     # dos estaciones seguidas que cargan lo mismo
+  vecinos_mismo_grupo: -1.5    # dos empujes, dos tracciones o dos de pierna seguidos
+  patron_repetido_en_el_wod: -1.5   # GHD sit ups con T2B, por ejemplo
+  dos_implementos: -1          # barra y mancuernas en el mismo WOD: más armado
+  ya_salio_en_la_semana: -2    # el mismo ejercicio, por cada vez
+  patron_en_la_semana: -0.6    # cada patrón que ya se trabajó en la semana
+  # Cada ejercicio vuelve más o menos cuando volvía en 2026 (el wall ball cada 2
+  # semanas, el db snatch cada 4; los demás, como mucho cada 8). Antes de ese
+  # tiempo resta, y si ya pasó de largo suma, en los dos casos hasta este valor.
+  vuelta: 2
+  vuelta_max_semanas: 8
+  suave_en_dia_fuerte: -1.5    # los marcados `suave`: core, acarreos, accesorios
+  pierna_en_dia_de_basico: -2
+  cajon_en_dia_de_basico: -2.5
+  bici_en_dia_de_pacing: -4
+  empuje_en_dia_de_hsw_y_cj: -1
+  burpee_con_su_elemento: 1    # over the bar si ya hay barra, over the Db si hay Db
+  remate_con_carga: 2          # en max_reps, cerrar con carga antes que con la bici
+  # No sale siempre el primero: se sortea entre los que quedaron a esta distancia
+  # del mejor, para que roten más ejercicios sin perder calidad.
+  margen_sorteo: 1.5
+
+grupos:
+  empuje: [empuje_v, empuje_h, empuje_propio]
+  traccion: [traccion_v, traccion_h, cuelgue]
+  pierna: [sentadilla, bisagra]
+
+# ── DURACIÓN Y TIME CAP ───────────────────────────────────────────────
+# Con esto, los 34 WODs cronometrados se estiman con un error medio del 17,5 %.
+tiempo:
+  transicion_seg: 6
+  # máximos de corrido: T2B, pull ups y C2B del 23-24/11/2026; HSPU, de las notas
+  unbroken: {t2b: 20, pull_up: 15, c2b: 5, hspu: 15}
+  serie_comoda: 0.65           # parte del máximo que hace sin cortar en un WOD
+  cae_por_ronda: 0.05          # cuánto se achica esa serie en cada ronda
+  corte_seg: 12                # lo que agrega cada corte
+  fatiga: 0.10                 # 10 % más lento por cada 15 minutos
+  margen_tope: 1.35            # Time Cap = estimado x 1,35, redondeado para arriba
+  porque: "10 de 33 WODs For Time de 2026 se pasaron del tope"
+  fuente: [planillas]
+
+# ── REPETIR UN WOD VIEJO PARA COMPARAR ────────────────────────────────
+repetir_wod:
+  semanas_minimas: 8
+  maximo_por_semana: 1
+  porque: "Brisa pidió hacer WODs pasados para comparar (diciembre)"
+  fuente: [planillas]
+
+# ── CÓMO SE ESCRIBE EN LA PLANILLA ────────────────────────────────────
+# Cada formato tiene sus líneas. {ejercicios} se reemplaza por los del WOD, uno
+# por línea. Los pesos, el cajón y el Time Cap se agregan al final.
+texto:
+  formatos:
+    couplet: ["For Time: {esquema}", "{ejercicios}"]
+    triplet: ["{rondas} Rounds For Time", "{ejercicios}"]
+    rondas: ["{rondas} Rounds For Time", "{ejercicios}"]
+    escalera: ["For Time: {esquema}", "{ejercicios}"]
+    chipper: ["For Time", "{ejercicios}"]
+    espejo: ["For Time (ida y vuelta)", "{ejercicios}"]
+    cada_minuto: ["For Time", "{meta}", "Al empezar cada minuto:", "{freno}"]
+    sprint:
+      - "{rondas} Rounds a fondo"
+      - "{ejercicios}"
+      - "REST {descanso} entre rondas"
+      - "Se anota la ronda más lenta"
+    escalera_amrap: ["AMRAP {minutos} Minutes", "{esquema}", "{ejercicios}", "(+{paso} reps por ronda)"]
+    intervalos: ["Every {ventana} Minutes x {rondas} Rounds", "{ejercicios}"]
+    on_off: ["{on}' ON - {off}' OFF x {rondas} Rounds", "{ejercicios}"]
+    max_reps:
+      - "{cuantos} intervalos de {ventanas} min"
+      - "REST {descanso} Minutes entre intervalos"
+      - "En cada uno:"
+      - "{ejercicios}"
+      - "En lo que queda, max reps:"
+      - "{remate}"
+      - "Termina al llegar a {meta}"
+    estaciones:
+      - "{rondas} Rounds · 1' por estación"
+      - "Max reps en cada una:"
+      - "{ejercicios}"
+      - "REST 1 Minute entre rondas"
+      - "Se anota el total de reps"
+    amrap: ["AMRAP {minutos} Minutes", "{ejercicios}"]
+    amrap_partes:
+      - "A) AMRAP {minutos} Minutes"
+      - "{ejercicios_a}"
+      - "REST {descanso} Minutes"
+      - "B) AMRAP {minutos} Minutes"
+      - "{ejercicios_b}"
+    buy_in: ["Buy in: {entrada}", "{rondas} Rounds For Time", "{ejercicios}", "Buy out: {entrada}"]
+    emom: ["EMOM {minutos} Minutes", "{ejercicios}"]
+  estacion_emom: "{numero}' {linea}"
+  tope: "Time Cap: {minutos} Minutes"
+  unidades:
+    reps: "{n} {nombre}"
+    m: "{n} Mts {nombre}"
+    cal: "{n} Cal {nombre}"
+    brazadas: "{n} Brazadas en {nombre}"
+    seg: "{n}\" {nombre}"
+  cargas:
+    barra: "Barbell: {kg} Kg"
+    mancuernas: "Db: {kg} Kg"
+    par_mancuernas: "Db's: {kg} Kg"
+    kettlebells: "Kb: {kg} Kg"
+    par_kettlebells: "Kb's: {kg} Kg"
+    wall_ball: "Ball: {kg} Kg"
+    discos: "Disco: {kg} Kg"
+    cajon: "Box: {cm} cm"
+
+# ── BIBLIOGRAFÍA ──────────────────────────────────────────────────────
+fuentes:
+  crossfit_basics_1:
+    cita: "O'Connor E. Programming Basics, Part 1. CrossFit, noviembre de 2023"
+    url: "https://crossfit.com/pro-coach/programming-basics-part-1"
+    aporta: "duraciones (la mayoría entre 8 y 15'), carga según repeticiones seguidas, volumen total"
+  crossfit_basics_2:
+    cita: "O'Connor E. Programming Basics, Part 2. CrossFit"
+    url: "https://crossfit.com/pro-coach/programming-basics-part-2"
+    aporta: "repartir en la semana un WOD corto, varios medianos y uno largo"
+  crossfit_formatos:
+    cita: "Hendel. The Four Formats. CrossFit Essentials, 20/06/2026"
+    url: "https://www.crossfit.com/essentials/crossfit-intentional-programming"
+    aporta: "couplet hasta 10'; intervalos con 3 ejercicios como máximo"
+  crossfit_metodo:
+    cita: "CrossFit Methodology. crossfit.com, 2026"
+    url: "https://www.crossfit.com/crossfit-methodology"
+    aporta: "primero aprender el movimiento, después constancia y recién ahí intensidad"
+  crossfit_l2:
+    cita: "CrossFit Level 2 Training Guide, 2020"
+    url: "https://library.crossfit.com/free/pdf/CFJ_English_L2_TrainingGuide.pdf"
+    aporta: "combinar funciones que se complementan; planilla para analizar la semana"
+  bmc_2024:
+    cita: "Revisión de 68 estudios sobre CrossFit. BMC Sports Sci Med Rehabil 2024;16:196"
+    url: "https://link.springer.com/article/10.1186/s13102-024-00986-3"
+    aporta: "48 a 72 h para recuperar; For Time es el formato más exigente"
+  fuerza_primero_2026:
+    cita: "Zhang et al. Front Sports Act Living 2026;7:1692399"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12885173/"
+    aporta: "la fuerza va antes del WOD, como ya está en la planilla"
+  demandas_2026:
+    cita: "Malheiro et al. J Hum Kinet 2026;103:161-183 (19 estudios)"
+    url: "https://doi.org/10.5114/jhk/214743"
+    aporta: "el salto vertical baja después de un WOD: las piernas quedan cansadas"
+  corto_vs_largo_2018:
+    cita: "Tibana et al. J Funct Morphol Kinesiol 2018;3(4):60 (Fran contra Fight Gone Bad)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7739245/"
+    aporta: "en 4' llegaron al mismo pulso que en 17' (91 y 90 % del máximo); 9 hombres"
+  hiit_corto_2023:
+    cita: "Yin et al. Appl Physiol Nutr Metab 2024 (21 estudios, 849 personas)"
+    url: "https://doi.org/10.1139/apnm-2023-0329"
+    aporta: "sesiones de hasta 15' con hasta 5' intensos: sin diferencias con las largas"
+  hiit_dosis_2019:
+    cita: "Wen et al. J Sci Med Sport 2019;22(8):941-947 (53 ensayos)"
+    url: "https://pubmed.ncbi.nlm.nih.gov/30733142/"
+    aporta: "los cortos mejoran el VO2max; para exprimirlo hacen falta también los largos"
+  lesiones_2025:
+    cita: "Schlegel et al. J Sports Sci Med 2025;24:739-746 (456 atletas, 242 mujeres)"
+    url: "https://www.jssm.org/jssm-24-739.xml-Fulltext"
+    aporta: >-
+      columna 31 %, hombro 28 % y palma 15 %; más lesiones con snatch, saltos
+      al cajón, peso muerto, cleans y variantes de pull-up
+  lesiones_2022:
+    cita: "Rodríguez et al. Phys Sportsmed 2022;50(1):3-10 (25 estudios, 12.079 personas)"
+    url: "https://www.tandfonline.com/doi/10.1080/00913847.2020.1864675"
+    aporta: "hombro 26 %, columna 24 % y rodilla 18 %"

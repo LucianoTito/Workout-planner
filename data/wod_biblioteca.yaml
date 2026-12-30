@@ -1,0 +1,1288 @@
+# ═══════════════════════════════════════════════════════════════
+# BIBLIOTECA DE WODs DE BRISA — agosto a diciembre de 2026
+# ═══════════════════════════════════════════════════════════════
+# Los 69 WODs distintos que Luciano le programó a Brisa entre Ago S4 y Dic S4,
+# pasados de las planillas. Sirven para tres cosas:
+#   · que el generador aprenda qué ejercicios usa Luciano en cada tipo de día;
+#   · no armar uno igual a otro que ya hizo;
+#   · repetir uno y comparar la marca (Brisa lo pidió en diciembre).
+# Lo lee src/wod_selector.py. Los WODs de 2027 los anota el CLI en
+# wod_historial.yaml.
+#
+# Se unificó la escritura (Wall Walks, Bar Facing Burpees, Kg, mayúsculas) y se
+# acortaron las líneas de más de 34 caracteres. Reps, pesos y topes son los de
+# la planilla. Los días que eran solo zona 2 o caminata no están.
+#
+# CAMPOS
+#   id         mes_semana_dia de la planilla
+#   semana     lunes de esa semana · dia: número de día
+#   contexto   qué más tenía el día, con los nombres de core_bloques.yaml:
+#              sentadilla_frontal, bisagra, sentadilla, gimnasia, aerobico,
+#              potencia
+#   formato    rondas, chipper, escalera, emom, intervalos, amrap, por_partes
+#   lineas     lo que se imprime, hasta 34 caracteres por línea
+#   volumen    total de cada ejercicio (ids de wod_movimientos.yaml). En los
+#              AMRAP, lo que llegó a hacer
+#   resultado  lo que anotó Brisa (null = sin marca)
+#   repetido   si lo volvió a hacer, cuándo y cómo le fue
+#   repetible  false = queda como historial pero no se vuelve a proponer, con
+#              el motivo. Son 21: los que llevan ring dips y los que corren más
+#              de lo que hoy permite la planta del pie
+# ═══════════════════════════════════════════════════════════════
+
+wods:
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # AGOSTO
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: ago_s4_d1
+    semana: "2026-08-24"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: rondas
+    evento: "Noa Festival 1"
+    lineas:
+      - "3 Rounds For Time"
+      - "400 Mts Run"
+      - "2 Rope Climb"
+      - "12 Box Step Over con pelota"
+      - "15 Wall Balls"
+      - "Ball: 6 Kg"
+      - "Time Cap: 16 Minutes"
+    volumen: {run: 1200, rope_climb: 6, mb_box_step_over: 36, wall_ball: 45}
+    resultado: "14:20"
+    repetible: true
+
+  - id: ago_s4_d2
+    semana: "2026-08-24"
+    dia: 2
+    contexto: bisagra
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "75 Clean"
+      - "75 DU"
+      - "75 Pull ups"
+      - "75 Burpees to Target"
+      - "Barbell: 25 Kg"
+      - "Time Cap: 22 Minutes"
+    volumen: {clean: 75, du: 75, pull_up: 75, burpee_target: 75}
+    resultado: "no terminó: le faltaron 31 burpees"
+    repetible: true
+
+  - id: ago_s4_d3
+    semana: "2026-08-24"
+    dia: 3
+    contexto: aerobico
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "800 Mts Run"
+      - "30 Devil Press"
+      - "30 T2B"
+      - "30 HSPU"
+      - "51 Cal Assault Bike"
+      - "30 Db Hang Snatch"
+      - "30 T2B"
+      - "15 Wall Walks"
+      - "30 Cal Assault Bike"
+      - "Db: 15 Kg"
+      - "Time Cap: 40 Minutes"
+    volumen: {run: 800, devil_press: 30, t2b: 60, hspu: 30, cal_bike: 81, db_hang_snatch: 30,
+              wall_walk: 15}
+    resultado: "31:29"
+    repetible: false
+    motivo: "corre 800 m, con tramos de 800"
+
+  - id: ago_s4_d4
+    semana: "2026-08-24"
+    dia: 4
+    contexto: potencia
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "50 DU"
+      - "15 Squat Clean"
+      - "30 Burpees Over the Bar"
+      - "15 Squat Clean"
+      - "50 DU"
+      - "Barbell: 60 Kg"
+      - "Time Cap: 13 Minutes"
+    volumen: {du: 100, squat_clean: 30, burpee_over_bar: 30}
+    resultado: "12:42"
+    repetible: true
+
+  - id: ago_s5_d1
+    semana: "2026-08-31"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: rondas
+    evento: "Grand Park Pro 2"
+    lineas:
+      - "4 Rounds For Time"
+      - "12 HSPU (sin abmat)"
+      - "24 GHD Sit ups"
+      - "12 Box Jump Over"
+      - "6 Clean and Jerk"
+      - "Box: 60 cm"
+      - "Barbell: 55 Kg"
+      - "Time Cap: 26 Minutes"
+    volumen: {hspu: 48, ghd_sit_up: 96, box_jump_over: 48, clean_jerk: 24}
+    resultado: "17:29"
+    repetible: true
+
+  - id: ago_s5_d2
+    semana: "2026-08-31"
+    dia: 2
+    contexto: bisagra
+    formato: rondas
+    evento: "Grand Park Pro 5"
+    lineas:
+      - "4 Rounds For Time"
+      - "15 Pull ups"
+      - "18 Front Squat"
+      - "21 Mts DKb OH Carry"
+      - "Barbell: 35 Kg"
+      - "Kb's: 16 Kg"
+      - "Time Cap: 13 Minutes"
+    volumen: {pull_up: 60, front_squat: 72, kb_oh_carry: 84}
+    resultado: "10:50"
+    repetible: true
+
+  - id: ago_s5_d3
+    semana: "2026-08-31"
+    dia: 3
+    contexto: aerobico
+    formato: rondas
+    evento: "Northern California Classic 1"
+    lineas:
+      - "4 Rounds For Time"
+      - "16 Cal Assault Bike"
+      - "50 DU"
+      - "400 Mts Run"
+      - "20 Wall Balls"
+      - "Ball: 6 Kg"
+      - "Time Cap: 28 Minutes"
+    volumen: {cal_bike: 64, du: 200, run: 1600, wall_ball: 80}
+    resultado: "26:30"
+    repetible: false
+    motivo: "corre 1.600 m"
+
+  - id: ago_s5_d4
+    semana: "2026-08-31"
+    dia: 4
+    contexto: potencia
+    formato: rondas
+    lineas:
+      - "5 Rounds For Time"
+      - "6 Rope Climb"
+      - "12 DDb Thrusters"
+      - "12 T2B"
+      - "Db's: 10 Kg"
+      - "Time Cap: 15 Minutes"
+    volumen: {rope_climb: 30, ddb_thruster: 60, t2b: 60}
+    resultado: "no terminó: 4 rondas + 1 rope climb"
+    repetible: true
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # SETIEMBRE
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: set_s1_d1
+    semana: "2026-09-07"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: amrap
+    lineas:
+      - "AMRAP 12 Minutes"
+      - "6 Strict Pull ups"
+      - "20 American Swing"
+      - "50 DU"
+      - "10 Burpees Over the Line"
+      - "Kb: 21 Kg"
+    volumen: {strict_pull_up: 18, swing: 60, du: 150, burpee: 30}
+    resultado: "3 rondas"
+    repetible: true
+
+  - id: set_s1_d2
+    semana: "2026-09-07"
+    dia: 2
+    contexto: gimnasia
+    formato: emom
+    lineas:
+      - "EMOM 15 Minutes"
+      - "1' 10 HSPU (sin abmat)"
+      - "2' 10 Suicides 7,5 mts"
+      - "3' 40 Russian Twist con disco"
+      - "Disco: 10 Kg"
+    volumen: {hspu: 50, suicide: 50, russian_twist: 200}
+    resultado: "completo; le sobraron 30, 20 y 30 seg"
+    repetible: true
+
+  - id: set_s1_d3
+    semana: "2026-09-07"
+    dia: 3
+    contexto: bisagra
+    formato: escalera
+    lineas:
+      - "For Time: 21 - 15 - 9 - 6 - 3"
+      - "Ring Dips"
+      - "STOH"
+      - "Bar Facing Burpees"
+      - "Cal Assault Bike"
+      - "Barbell: 40 Kg"
+      - "Time Cap: 25 Minutes"
+    volumen: {ring_dip: 54, stoh: 54, burpee_bar_facing: 54, cal_bike: 54}
+    resultado: "24:16"
+    repetible: false
+    motivo: "lleva ring dips"
+
+  - id: set_s1_d5
+    semana: "2026-09-07"
+    dia: 5
+    contexto: potencia
+    formato: intervalos
+    lineas:
+      - "A) Every 4 Minutes x 3 Rounds"
+      - "100 Mts Run"
+      - "20 Mb Sit ups"
+      - "6 Clean and Jerk"
+      - "6 Burpee Box Jump Over"
+      - "REST 4 Minutes"
+      - "B) Every 4 Minutes x 3 Rounds"
+      - "10 T2B"
+      - "11 Thrusters"
+      - "12 Cal Assault Bike"
+      - "Ball: 6 Kg"
+      - "Barbell: A 50 Kg - B 40 Kg"
+      - "Box: 60 cm"
+    volumen: {run: 300, mb_sit_up: 60, clean_jerk: 18, burpee_box: 18, t2b: 30, thruster: 33,
+              cal_bike: 36}
+    resultado: "A: llegó a 3 burpees por ronda; B: le sobraron 2:00"
+    repetido:
+      - {semana: "2026-10-05", dia: 1, resultado: "A completo justo; B: le sobraron 1:40, 1:20 y 1:20"}
+    repetible: true
+
+  - id: set_s2_d1
+    semana: "2026-09-14"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: escalera
+    lineas:
+      - "For Time: 1 a 12"
+      - "DDb Thrusters"
+      - "DDb Box Step Over"
+      - "Pull ups"
+      - "Db's: 15 Kg"
+      - "Box: 40 cm"
+      - "Time Cap: 12 Minutes"
+    volumen: {ddb_thruster: 78, ddb_box_step_over: 78, pull_up: 78}
+    resultado: "no terminó: 9 vueltas en 12'"
+    repetido:
+      - {semana: "2026-12-21", dia: 3, resultado: "no terminó: 10 vueltas en 15'"}
+    repetible: true
+
+  - id: set_s2_d2
+    semana: "2026-09-14"
+    dia: 2
+    contexto: bisagra
+    formato: intervalos
+    lineas:
+      - "Every 3 Minutes x 5 Rounds"
+      - "3 Rope Climb"
+      - "8 Push Press"
+      - "10 Bar Facing Burpees"
+      - "Barbell: 41 Kg"
+    volumen: {rope_climb: 15, push_press: 40, burpee_bar_facing: 50}
+    resultado: "completo, en pareja (14:25)"
+    repetible: true
+
+  - id: set_s2_d3
+    semana: "2026-09-14"
+    dia: 3
+    contexto: aerobico
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "600 Mts Run"
+      - "30 T2B"
+      - "45 Wall Balls"
+      - "80 DU"
+      - "800 Mts Run"
+      - "30 Pull ups"
+      - "45 Wall Balls"
+      - "80 DU"
+      - "600 Mts Run"
+      - "30 HSPU (sin abmat)"
+      - "40 Db Snatch"
+      - "80 DU"
+      - "Ball: 6 Kg"
+      - "Db: 17,5 Kg"
+      - "Time Cap: 45 Minutes"
+    volumen: {run: 2000, t2b: 30, wall_ball: 90, du: 240, pull_up: 30, hspu: 30,
+              db_snatch: 40}
+    resultado: "37:59"
+    repetible: false
+    motivo: "corre 2.000 m, con tramos de 800"
+
+  - id: set_s3_d1
+    semana: "2026-09-21"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: intervalos
+    lineas:
+      - "Every 3:30 Minutes x 5 Rounds"
+      - "22 American Swing"
+      - "15 Front Squat"
+      - "12 Push ups"
+      - "Kb: 16 Kg"
+      - "Barbell: 45 Kg"
+    volumen: {swing: 110, front_squat: 75, push_up: 60}
+    resultado: "completo; le sobraron 1:44, 1:44, 0:44, 1:10 y 1:10"
+    repetible: true
+
+  - id: set_s3_d2
+    semana: "2026-09-21"
+    dia: 2
+    contexto: gimnasia
+    formato: rondas
+    lineas:
+      - "4 Rounds For Time"
+      - "15 HSPU"
+      - "8 C2B"
+      - "16 Cal Assault Bike"
+      - "12 Burpees to Target"
+      - "Time Cap: 18 Minutes"
+    volumen: {hspu: 60, c2b: 32, cal_bike: 64, burpee_target: 48}
+    resultado: "fuera de tope: unos 20:30"
+    repetible: true
+
+  - id: set_s3_d3
+    semana: "2026-09-21"
+    dia: 3
+    contexto: bisagra
+    formato: emom
+    lineas:
+      - "EMOM 16 Minutes"
+      - "1' 12 Ring Dips"
+      - "2' 12 Power Clean"
+      - "3' 12 Devil Press"
+      - "4' 12 Box Jump"
+      - "Barbell: 30 Kg"
+      - "Db: 15 Kg"
+      - "Box: 50 cm"
+    volumen: {ring_dip: 48, power_clean: 48, devil_press: 48, box_jump: 48}
+    resultado: "no pudo completarlo"
+    repetible: false
+    motivo: "lleva ring dips"
+
+  - id: set_s3_d4
+    semana: "2026-09-21"
+    dia: 4
+    contexto: aerobico
+    formato: rondas
+    lineas:
+      - "4 Rounds For Time"
+      - "600 Mts Run"
+      - "80 DU"
+      - "20 Lunges con pelota"
+      - "12 DKb Thrusters"
+      - "6 Wall Walks"
+      - "10 Burpee Pull ups"
+      - "Ball: 6 Kg"
+      - "Kb's: 12 Kg"
+      - "Time Cap: 35 Minutes"
+    volumen: {run: 2400, du: 320, mb_lunge: 80, dkb_thruster: 48, wall_walk: 24,
+              burpee_pull_up: 40}
+    resultado: null
+    repetible: false
+    motivo: "corre 2.400 m, con tramos de 600"
+
+  - id: set_s3_d5
+    semana: "2026-09-21"
+    dia: 5
+    contexto: potencia
+    formato: intervalos
+    lineas:
+      - "2' ON - 1:30' OFF x 5 Rounds"
+      - "10 Dead Lift"
+      - "10 Pull ups"
+      - "10 T2B"
+      - "Barbell: 55 Kg"
+    volumen: {deadlift: 50, pull_up: 50, t2b: 50}
+    resultado: "3 rondas en tiempo; en la 4 y la 5 llegó a 9 T2B"
+    repetible: true
+
+  - id: set_s4_d5
+    semana: "2026-09-28"
+    dia: 5
+    contexto: potencia
+    formato: intervalos
+    lineas:
+      - "A) Every 5 Minutes x 3 Rounds"
+      - "100 Mts Run"
+      - "20 Mb Sit ups"
+      - "6 Clean and Jerk"
+      - "6 Burpee Box Jump Over"
+      - "REST 5 Minutes"
+      - "B) Every 4 Minutes x 3 Rounds"
+      - "9 HSPU"
+      - "10 T2B"
+      - "11 Thrusters"
+      - "12 Cal Assault Bike"
+      - "13 Dead Lift"
+      - "Ball: 6 Kg"
+      - "Barbell: A 50 Kg - B 40 Kg"
+      - "Box: 60 cm"
+    volumen: {run: 300, mb_sit_up: 60, clean_jerk: 18, burpee_box: 18, hspu: 27, t2b: 30,
+              thruster: 33, cal_bike: 36, deadlift: 39}
+    resultado: null
+    repetible: true
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # OCTUBRE
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: oct_s1_d2
+    semana: "2026-10-05"
+    dia: 2
+    contexto: bisagra
+    formato: amrap
+    lineas:
+      - "AMRAP 12 Minutes"
+      - "40 DU"
+      - "12 Db Snatch alternado"
+      - "10 Push ups"
+      - "10 HSPU"
+      - "Db: 10 Kg"
+    volumen: {du: 160, db_snatch: 48, push_up: 36, hspu: 30}
+    resultado: "3 rondas + 40 DU + 12 Db Snatch + 6 push ups"
+    repetible: true
+
+  - id: oct_s1_d4
+    semana: "2026-10-05"
+    dia: 4
+    contexto: sentadilla
+    formato: emom
+    lineas:
+      - "EMOM 12 Minutes"
+      - "1' 12 T2B"
+      - "2' 12 Pull ups"
+      - "3' 10 Burpee Box Get Over"
+      - "Box: 50 cm"
+    volumen: {t2b: 48, pull_up: 48, burpee_get_over: 40}
+    resultado: "2 rondas completas; el burpee fue lo que faltó"
+    repetido:
+      - {semana: "2026-12-07", dia: 2, resultado: "1 ronda completa; después 11/9/9, 12/10/9 y 11/9/9"}
+    repetible: true
+
+  - id: oct_s2_d1
+    semana: "2026-10-12"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: intervalos
+    lineas:
+      - "3' ON - 1' OFF x 4 Rounds"
+      - "12 T2B"
+      - "12 HSPU"
+      - "10 Cal Assault Bike"
+    volumen: {t2b: 48, hspu: 48, cal_bike: 40}
+    resultado: "completo; le sobraron 53, 69, 73 y 30 seg"
+    repetible: true
+
+  - id: oct_s2_d2
+    semana: "2026-10-12"
+    dia: 2
+    contexto: gimnasia
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "120 DU"
+      - "50 Wall Balls"
+      - "40 Hang Clean and Jerk"
+      - "30 Pull ups"
+      - "20 Burpee Box Get Over"
+      - "10 Wall Walks"
+      - "Barbell: 30 Kg"
+      - "Ball: 6 Kg"
+      - "Time Cap: 18 Minutes"
+    volumen: {du: 120, wall_ball: 50, hang_clean_jerk: 40, pull_up: 30, burpee_get_over: 20,
+              wall_walk: 10}
+    resultado: "fuera de tope: unos 20:00"
+    repetido:
+      - {semana: "2026-12-21", dia: 1, resultado: "17:03 (tope 22)"}
+    repetible: true
+
+  - id: oct_s2_d3
+    semana: "2026-10-12"
+    dia: 3
+    contexto: aerobico
+    formato: intervalos
+    lineas:
+      - "Every 5 Minutes x 5 Rounds"
+      - "400 Mts Run"
+      - "12 Devil Press"
+      - "11 Push ups"
+      - "Db: 17,5 Kg"
+    volumen: {run: 2000, devil_press: 60, push_up: 55}
+    resultado: "completo; le sobraron 40 seg por ronda"
+    repetible: false
+    motivo: "corre 2.000 m"
+
+  - id: oct_s2_d4
+    semana: "2026-10-12"
+    dia: 4
+    contexto: bisagra
+    formato: por_partes
+    evento: "Freedom Battle 27.1"
+    lineas:
+      - "Min 0 - 6: 3 Rounds"
+      - "15 Thrusters (25 Kg)"
+      - "60 DU"
+      - "Min 6 - 10: 1 rep de Cluster"
+      - "(75 a 85% del RM de C&J)"
+      - "Min 10 - 16"
+      - "35 Burpee Box Jump Over (50 cm)"
+    volumen: {thruster: 45, du: 180, cluster: 1, burpee_box: 35}
+    resultado: "le faltaron 60 DU; cluster 50 kg; burpees con 2:00 de sobra"
+    repetido:
+      - {semana: "2026-12-07", dia: 3, resultado: "le faltaron 15 DU; cluster 55 kg; burpees con 2:48 de sobra"}
+    repetible: true
+
+  - id: oct_s3_d1
+    semana: "2026-10-19"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "25 Cal Assault Bike"
+      - "30 Power Clean"
+      - "5 Rope Climb"
+      - "40 Cal Assault Bike"
+      - "30 Power Clean"
+      - "5 Rope Climb"
+      - "25 Cal Assault Bike"
+      - "Barbell: 35 Kg"
+      - "Time Cap: 25 Minutes"
+    volumen: {cal_bike: 90, power_clean: 60, rope_climb: 10}
+    resultado: "18:34"
+    repetible: true
+
+  - id: oct_s3_d2
+    semana: "2026-10-19"
+    dia: 2
+    contexto: gimnasia
+    formato: intervalos
+    lineas:
+      - "2' ON - 1' OFF x 5 Rounds"
+      - "14 T2B"
+      - "10 Ring Dips"
+    volumen: {t2b: 70, ring_dip: 50}
+    resultado: "ring dips con banda e incompletos desde la 2"
+    repetible: false
+    motivo: "lleva ring dips"
+
+  - id: oct_s3_d3
+    semana: "2026-10-19"
+    dia: 3
+    contexto: bisagra
+    formato: intervalos
+    lineas:
+      - "Every 4:30 Minutes x 4 Rounds"
+      - "500 Mts Run"
+      - "12 Push Press"
+      - "10 Bar Facing Burpees"
+      - "Barbell: 25 Kg"
+    volumen: {run: 2000, push_press: 48, burpee_bar_facing: 40}
+    resultado: "1 ronda completa; después 5 o 6 burpees"
+    repetible: false
+    motivo: "corre 2.000 m, con tramos de 500"
+
+  - id: oct_s3_d4
+    semana: "2026-10-19"
+    dia: 4
+    contexto: aerobico
+    formato: emom
+    lineas:
+      - "EMOM 12 Minutes"
+      - "1' 10 HSPU"
+      - "2' 12 DDb Front Rack Lunges"
+      - "3' 10 Suicides 7,5 mts"
+      - "Db's: 15 Kg"
+    volumen: {hspu: 40, ddb_front_rack_lunge: 48, suicide: 40}
+    resultado: "completo; le sobraron 38, 36 y 30 seg"
+    repetible: true
+
+  - id: oct_s3_d5
+    semana: "2026-10-19"
+    dia: 5
+    contexto: potencia
+    formato: rondas
+    lineas:
+      - "4 Rounds For Time"
+      - "25 Dead Lift"
+      - "15 Pull ups"
+      - "Barbell: 55 Kg"
+      - "Time Cap: 16 Minutes"
+    volumen: {deadlift: 100, pull_up: 60}
+    resultado: "12:44"
+    repetible: true
+
+  - id: oct_s4_d1
+    semana: "2026-10-26"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: rondas
+    evento: "Rogue Invitational E1"
+    lineas:
+      - "7 Rounds For Time"
+      - "7 Cal Assault Bike"
+      - "3 Wall Walks"
+      - "7 Cal Assault Bike"
+      - "5 DDb Devil Press"
+      - "Db's: 10 Kg"
+      - "Time Cap: 19 Minutes"
+    volumen: {cal_bike: 98, wall_walk: 21, ddb_devil_press: 35}
+    resultado: "fuera de tope: unos 19:35"
+    repetible: true
+
+  - id: oct_s4_d2
+    semana: "2026-10-26"
+    dia: 2
+    contexto: gimnasia
+    formato: chipper
+    evento: "Rogue Invitational E8"
+    lineas:
+      - "For Time"
+      - "15 HSPU"
+      - "75 DU"
+      - "35 Sit ups"
+      - "30 Burpee Box Jump Over"
+      - "35 Sit ups"
+      - "75 DU"
+      - "15 HSPU"
+      - "Box: 50 cm"
+      - "Time Cap: 16 Minutes"
+    volumen: {hspu: 30, du: 150, sit_up: 70, burpee_box: 30}
+    resultado: "11:15"
+    repetible: true
+
+  - id: oct_s4_d3
+    semana: "2026-10-26"
+    dia: 3
+    contexto: bisagra
+    formato: rondas
+    evento: "Rogue Invitational E7"
+    lineas:
+      - "4 Rounds For Time"
+      - "3 Rope Climb"
+      - "12 Wall Balls"
+      - "12 - 9 - 6 - 3 Dead Lift"
+      - "Barbell: 70 - 80 - 90 - 95 Kg"
+      - "Ball: 9 Kg"
+      - "Time Cap: 15 Minutes"
+    volumen: {rope_climb: 12, wall_ball: 48, deadlift: 30}
+    resultado: "13:59"
+    repetible: true
+
+  - id: oct_s4_d4
+    semana: "2026-10-26"
+    dia: 4
+    contexto: aerobico
+    formato: rondas
+    evento: "Rogue Invitational E4"
+    lineas:
+      - "5 Rounds For Time"
+      - "500 Mts Run"
+      - "12 T2B"
+      - "12 DDb Hang Clean and Jerk"
+      - "Db's: 10 Kg"
+      - "Time Cap: 25 Minutes"
+    volumen: {run: 2500, t2b: 60, ddb_hang_clean_jerk: 60}
+    resultado: "24:25"
+    repetible: false
+    motivo: "corre 2.500 m, con tramos de 500"
+
+  - id: oct_s4_d5
+    semana: "2026-10-26"
+    dia: 5
+    contexto: potencia
+    formato: intervalos
+    lineas:
+      - "3' ON - 1:30' OFF x 4 Rounds"
+      - "11 Ring Dips"
+      - "11 Thrusters"
+      - "Barbell: 30 Kg"
+    volumen: {ring_dip: 44, thruster: 44}
+    resultado: "completo, ring dips con banda; le sobraron 120, 50, 40 y 20 seg"
+    repetible: false
+    motivo: "lleva ring dips"
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # NOVIEMBRE
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: nov_s1_d1
+    semana: "2026-11-02"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: rondas
+    lineas:
+      - "10 Rounds For Time"
+      - "8 Thrusters"
+      - "6 Burpees Over the Bar"
+      - "Barbell: 25 Kg"
+      - "Time Cap: 14 Minutes"
+    volumen: {thruster: 80, burpee_over_bar: 60}
+    resultado: "10:16"
+    repetible: true
+
+  - id: nov_s1_d2
+    semana: "2026-11-02"
+    dia: 2
+    contexto: gimnasia
+    formato: emom
+    lineas:
+      - "EMOM 15 Minutes"
+      - "1' 12 Dead Lift"
+      - "2' 12 HSPU"
+      - "3' 10 Suicides 7,5 mts"
+      - "Barbell: 45 Kg"
+    volumen: {deadlift: 60, hspu: 60, suicide: 50}
+    resultado: "completo; le sobraron 42, 39 y 29 seg"
+    repetible: true
+
+  - id: nov_s1_d3
+    semana: "2026-11-02"
+    dia: 3
+    contexto: bisagra
+    formato: rondas
+    lineas:
+      - "10 Rounds For Time"
+      - "6 T2B"
+      - "8 Front Squat"
+      - "Barbell: 25 Kg"
+      - "Time Cap: 13 Minutes"
+    volumen: {t2b: 60, front_squat: 80}
+    resultado: "7:24"
+    repetible: true
+
+  - id: nov_s1_d4
+    semana: "2026-11-02"
+    dia: 4
+    contexto: aerobico
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "800 Mts Run"
+      - "30 Wall Balls"
+      - "60 DU"
+      - "15 Pull ups"
+      - "700 Mts Run"
+      - "20 Wall Balls"
+      - "80 DU"
+      - "20 Pull ups"
+      - "600 Mts Run"
+      - "15 Wall Balls"
+      - "100 DU"
+      - "15 Pull ups"
+      - "500 Mts Run"
+      - "15 Pull ups"
+      - "60 DU"
+      - "25 Wall Balls"
+      - "Ball: 6 Kg"
+      - "Time Cap: 38 Minutes"
+    volumen: {run: 2600, wall_ball: 90, du: 300, pull_up: 65}
+    resultado: "34:58"
+    repetible: false
+    motivo: "corre 2.600 m, con tramos de 800"
+
+  - id: nov_s1_d5
+    semana: "2026-11-02"
+    dia: 5
+    contexto: potencia
+    formato: intervalos
+    lineas:
+      - "3' ON - 2' OFF x 5 Rounds"
+      - "10 Ring Dips"
+      - "14 Db Snatch"
+      - "6 Burpee Box Get Over"
+      - "Db: 15 Kg"
+    volumen: {ring_dip: 50, db_snatch: 70, burpee_get_over: 30}
+    resultado: "completo, ring dips con banda; le sobraron 80, 70, 70, 50 y 50 seg"
+    repetible: false
+    motivo: "lleva ring dips"
+
+  - id: nov_s2_d1
+    semana: "2026-11-09"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: escalera
+    lineas:
+      - "For Time: 3 - 6 - 9 - 12 - 16"
+      - "Devil Press (con una sola Db)"
+      - "DDb Thrusters"
+      - "T2B"
+      - "Db's: 15 Kg"
+      - "Time Cap: 13 Minutes"
+    volumen: {devil_press: 46, ddb_thruster: 46, t2b: 46}
+    resultado: "fuera de tope: 14:10"
+    repetible: true
+
+  - id: nov_s2_d2
+    semana: "2026-11-09"
+    dia: 2
+    contexto: bisagra
+    formato: intervalos
+    lineas:
+      - "Every 3 Minutes x 5 Rounds"
+      - "12 Cal Assault Bike"
+      - "10 Clean and Jerk"
+      - "Barbell: 40 Kg"
+    volumen: {cal_bike: 60, clean_jerk: 50}
+    resultado: "completo; le sobraron 23, 43, 46, 33 y 30 seg"
+    repetible: true
+
+  - id: nov_s2_d3
+    semana: "2026-11-09"
+    dia: 3
+    contexto: aerobico
+    formato: rondas
+    lineas:
+      - "4 Rounds For Time"
+      - "5 Wall Walks"
+      - "15 Box Jump Over"
+      - "15 Pull ups"
+      - "Box: 50 cm"
+      - "Time Cap: 14 Minutes"
+    volumen: {wall_walk: 20, box_jump_over: 60, pull_up: 60}
+    resultado: "11:57"
+    repetible: true
+
+  - id: nov_s2_d4
+    semana: "2026-11-09"
+    dia: 4
+    contexto: gimnasia
+    formato: emom
+    lineas:
+      - "EMOM 12 Minutes"
+      - "1' 10 Ring Dips"
+      - "2' 15 HSPU"
+      - "3' 12 Bar Facing Burpees"
+    volumen: {ring_dip: 40, hspu: 60, burpee_bar_facing: 48}
+    resultado: "1 ronda completa; después 7 u 8 HSPU"
+    repetible: false
+    motivo: "lleva ring dips"
+
+  - id: nov_s3_d1
+    semana: "2026-11-16"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: escalera
+    lineas:
+      - "For Time: 50 - 40 - 30 - 20 - 10"
+      - "DU"
+      - "Sit ups"
+      - "Air Squats"
+      - "Time Cap: 12 Minutes"
+    volumen: {du: 150, sit_up: 150, air_squat: 150}
+    resultado: "11:33"
+    repetible: true
+
+  - id: nov_s3_d2
+    semana: "2026-11-16"
+    dia: 2
+    contexto: gimnasia
+    formato: rondas
+    lineas:
+      - "5 Rounds For Time"
+      - "10 HSPU"
+      - "5 Squat Clean"
+      - "10 T2B"
+      - "Barbell: 50 Kg"
+      - "Time Cap: 12 Minutes"
+    volumen: {hspu: 50, squat_clean: 25, t2b: 50}
+    resultado: "11:26"
+    repetible: true
+
+  - id: nov_s3_d3
+    semana: "2026-11-16"
+    dia: 3
+    contexto: bisagra
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "50 Bar Facing Burpees"
+      - "40 Thrusters"
+      - "30 Box Jump Over"
+      - "20 C2B"
+      - "10 Wall Walks"
+      - "Barbell: 35 Kg"
+      - "Box: 60 cm"
+      - "Time Cap: 16 Minutes"
+    volumen: {burpee_bar_facing: 50, thruster: 40, box_jump_over: 30, c2b: 20, wall_walk: 10}
+    resultado: "al tope: le faltó bajar el último wall walk"
+    repetible: true
+
+  - id: nov_s3_d4
+    semana: "2026-11-16"
+    dia: 4
+    contexto: aerobico
+    formato: intervalos
+    lineas:
+      - "2' ON - 1' OFF x 5 Rounds"
+      - "10 Ring Dips"
+      - "14 Db Snatch"
+      - "Db: 17,5 Kg"
+    volumen: {ring_dip: 50, db_snatch: 70}
+    resultado: "completo, ring dips con banda; le sobraron 43, 39, 18, 15 y 14 seg"
+    repetible: false
+    motivo: "lleva ring dips"
+
+  - id: nov_s3_d5
+    semana: "2026-11-16"
+    dia: 5
+    contexto: potencia
+    formato: intervalos
+    lineas:
+      - "Every 4:30 Minutes x 5 Rounds"
+      - "400 Mts Run"
+      - "20 Wall Balls"
+      - "15 Pull ups"
+      - "Ball: 6 Kg"
+    volumen: {run: 2000, wall_ball: 100, pull_up: 75}
+    resultado: "2 de 5 rondas completas; faltaron pull ups"
+    repetible: false
+    motivo: "corre 2.000 m"
+
+  - id: nov_s4_d1
+    semana: "2026-11-23"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: amrap
+    lineas:
+      - "AMRAP 12 Minutes"
+      - "30 DU"
+      - "200 Mts Run"
+      - "10 Pull ups"
+      - "10 Burpee Box Get Over"
+    volumen: {du: 100, run: 600, pull_up: 30, burpee_get_over: 30}
+    resultado: "3 rondas + 10 DU"
+    repetible: true
+
+  - id: nov_s4_d2
+    semana: "2026-11-23"
+    dia: 2
+    contexto: gimnasia
+    formato: rondas
+    lineas:
+      - "4 Rounds For Time"
+      - "400 Mts Run"
+      - "8 C2B"
+      - "20 Russian Twist con disco"
+      - "12 Db Box Step Over"
+      - "Disco: 15 Kg"
+      - "Db: 15 Kg"
+      - "Box: 50 cm"
+      - "Time Cap: 18 Minutes"
+    volumen: {run: 1600, c2b: 32, russian_twist: 80, db_box_step_over: 48}
+    resultado: "fuera de tope: 23:40"
+    repetible: false
+    motivo: "corre 1.600 m"
+
+  - id: nov_s4_d3
+    semana: "2026-11-23"
+    dia: 3
+    contexto: bisagra
+    formato: emom
+    lineas:
+      - "EMOM 12 Minutes"
+      - "1' 7 Clean and Jerk"
+      - "2' 10 Devil Press"
+      - "3' 12 Box Jump"
+      - "Barbell: 40 Kg"
+      - "Db: 15 Kg"
+      - "Box: 50 cm"
+    volumen: {clean_jerk: 28, devil_press: 40, box_jump: 48}
+    resultado: "completo; le sobraron 37, 13 y 32 seg"
+    repetible: true
+
+  - id: nov_s4_d4
+    semana: "2026-11-23"
+    dia: 4
+    contexto: aerobico
+    formato: intervalos
+    lineas:
+      - "Every 4:30 Minutes x 5 Rounds"
+      - "15 Cal Assault Bike"
+      - "9 C2B"
+      - "10 Ring Dips"
+    volumen: {cal_bike: 75, c2b: 45, ring_dip: 50}
+    resultado: "C2B de a 3 y ring dips con banda"
+    repetible: false
+    motivo: "lleva ring dips"
+
+
+  # ══════════════════════════════════════════════════════════════════════
+  # DICIEMBRE
+  # ══════════════════════════════════════════════════════════════════════
+
+  - id: dic_s1_d1
+    semana: "2026-11-30"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: amrap
+    lineas:
+      - "AMRAP 18 Minutes"
+      - "15 T2B"
+      - "10 HSPU"
+      - "12 Burpee Box Jump Over"
+      - "9 Cal Assault Bike"
+      - "Box: 50 cm"
+    volumen: {t2b: 74, hspu: 40, burpee_box: 48, cal_bike: 36}
+    resultado: "4 rondas + 14 T2B"
+    repetible: true
+
+  - id: dic_s1_d2
+    semana: "2026-11-30"
+    dia: 2
+    contexto: gimnasia
+    formato: chipper
+    lineas:
+      - "For Time"
+      - "600 Mts Run"
+      - "25 Wall Balls"
+      - "20 Pull ups"
+      - "15 Front Squat"
+      - "500 Mts Run"
+      - "20 Wall Balls"
+      - "15 Pull ups"
+      - "10 Front Squat"
+      - "400 Mts Run"
+      - "15 Wall Balls"
+      - "10 Pull ups"
+      - "5 Front Squat"
+      - "Ball: 6 Kg"
+      - "Barbell: 55 Kg"
+      - "Time Cap: 25 Minutes"
+    volumen: {run: 1500, wall_ball: 60, pull_up: 45, front_squat: 30}
+    resultado: "19:50"
+    repetible: false
+    motivo: "corre 1.500 m, con tramos de 600"
+
+  - id: dic_s1_d3
+    semana: "2026-11-30"
+    dia: 3
+    contexto: aerobico
+    formato: intervalos
+    lineas:
+      - "Every 4 Minutes x 5 Rounds"
+      - "15 Thrusters"
+      - "15 American Swing"
+      - "10 Dead Lift"
+      - "Barbell: 35 Kg"
+      - "Kb: 16 Kg"
+    volumen: {thruster: 75, swing: 75, deadlift: 50}
+    resultado: "completo; le sobraron 2:30 por ronda"
+    repetible: true
+
+  - id: dic_s1_d4
+    semana: "2026-11-30"
+    dia: 4
+    contexto: gimnasia
+    formato: amrap
+    lineas:
+      - "AMRAP 15 Minutes"
+      - "6 Cal Assault Bike"
+      - "6 C2B"
+      - "6 Hang Power Clean"
+      - "6 Bar Facing Burpees"
+      - "Barbell: 45 Kg"
+    volumen: {cal_bike: 36, c2b: 36, hang_power_clean: 36, burpee_bar_facing: 36}
+    resultado: "6 rondas"
+    repetible: true
+
+  - id: dic_ad_d1
+    semana: "2026-12-07"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: intervalos
+    lineas:
+      - "3' ON - 1' OFF x 5 Rounds"
+      - "10 Clean and Jerk"
+      - "10 Bar Facing Burpees"
+      - "100 Mts Run"
+      - "Barbell: 35 Kg"
+    volumen: {clean_jerk: 50, burpee_bar_facing: 50, run: 500}
+    resultado: "completo; le sobraron 60, 60, 54, 40 y 46 seg"
+    repetible: true
+
+  - id: dic_ad_d4
+    semana: "2026-12-07"
+    dia: 4
+    contexto: potencia
+    formato: intervalos
+    lineas:
+      - "Every 2 Minutes x 8 Rounds"
+      - "6 Ring Dips"
+      - "7 Burpee Pull ups"
+      - "8 Cal Assault Bike"
+    volumen: {ring_dip: 48, burpee_pull_up: 56, cal_bike: 64}
+    resultado: "no llegó a las calorías; ring dips con banda desde la 2"
+    repetible: false
+    motivo: "lleva ring dips"
+
+  - id: dic_s2_d1
+    semana: "2026-12-14"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: intervalos
+    lineas:
+      - "Every 3 Minutes x 5 Rounds"
+      - "100 Mts Run"
+      - "10 T2B"
+      - "10 DDb Push Press"
+      - "10 Dead Lift"
+      - "Barbell: 45 Kg"
+      - "Db's: 15 Kg"
+    volumen: {run: 500, t2b: 50, ddb_push_press: 50, deadlift: 50}
+    resultado: "completo; le sobraron 55, 70, 72, 77 y 76 seg"
+    repetible: true
+
+  - id: dic_s2_d2
+    semana: "2026-12-14"
+    dia: 2
+    contexto: bisagra
+    formato: escalera
+    lineas:
+      - "For Time: 10 a 1"
+      - "Hang Power Clean"
+      - "HSPU"
+      - "Bar Facing Burpees"
+      - "Barbell: 40 Kg"
+      - "Time Cap: 14 Minutes"
+    volumen: {hang_power_clean: 55, hspu: 55, burpee_bar_facing: 55}
+    resultado: "13:23"
+    repetible: true
+
+  - id: dic_s2_d3
+    semana: "2026-12-14"
+    dia: 3
+    contexto: aerobico
+    formato: escalera
+    lineas:
+      - "For Time: 3 - 6 - 9 - 12 - 15"
+      - "Pull ups"
+      - "STOH"
+      - "Front Squat"
+      - "Barbell: 40 Kg"
+      - "Time Cap: 17 Minutes"
+    volumen: {pull_up: 45, stoh: 45, front_squat: 45}
+    resultado: "10:19"
+    repetible: true
+
+  - id: dic_s2_d4
+    semana: "2026-12-14"
+    dia: 4
+    contexto: potencia
+    formato: emom
+    lineas:
+      - "EMOM 15 Minutes"
+      - "1' 12 Thrusters"
+      - "2' 15 Wall Balls"
+      - "3' 45 DU"
+      - "Barbell: 30 Kg"
+      - "Ball: 6 Kg"
+    volumen: {thruster: 60, wall_ball: 75, du: 225}
+    resultado: "completo; le sobraron 32 seg por estación"
+    repetible: true
+
+  - id: dic_s3_d2
+    semana: "2026-12-21"
+    dia: 2
+    contexto: bisagra
+    formato: intervalos
+    lineas:
+      - "Every 5 Minutes x 5 Rounds"
+      - "18 Cal Assault Bike"
+      - "12 Devil Press"
+      - "10 T2B"
+      - "Db: 17,5 Kg"
+    volumen: {cal_bike: 90, devil_press: 60, t2b: 50}
+    resultado: "completo; le sobraron 1:30 por ronda"
+    repetible: true
+
+  - id: dic_s4_d1
+    semana: "2026-12-28"
+    dia: 1
+    contexto: sentadilla_frontal
+    formato: intervalos
+    evento: "WFP Pro 2"
+    lineas:
+      - "3 intervalos de 4, 5 y 6 min"
+      - "(2 min de descanso entre medio)"
+      - "12 T2B"
+      - "10 Pull ups"
+      - "8 C2B"
+      - "Max Thrusters en lo que queda"
+      - "Termina al acumular 60 thrusters"
+      - "Barbell: 43 Kg"
+    volumen: {t2b: 36, pull_up: 30, c2b: 24, thruster: 60}
+    resultado: null
+    repetible: true
+
+  - id: dic_s4_d2
+    semana: "2026-12-28"
+    dia: 2
+    contexto: aerobico
+    formato: rondas
+    evento: "WFP Pro 10"
+    lineas:
+      - "3 Rounds For Time"
+      - "12 Dead Lift"
+      - "9 Hang Power Clean"
+      - "6 STOH"
+      - "9 Mts Front Rack Lunges"
+      - "Barbell: 48 Kg"
+      - "Time Cap: 12 Minutes"
+    volumen: {deadlift: 36, hang_power_clean: 27, stoh: 18, front_rack_lunge: 36}
+    resultado: null
+    repetible: true
+
+  - id: dic_s4_d3
+    semana: "2026-12-28"
+    dia: 3
+    contexto: potencia
+    formato: chipper
+    evento: "Las 12 campanadas"
+    lineas:
+      - "For Time: 12 rondas acumulativas"
+      - "(R1: el 1 · R2: el 2 y el 1 ...)"
+      - "1 Clean and Jerk"
+      - "2 Wall Walks"
+      - "3 C2B"
+      - "4 T2B"
+      - "5 Burpees"
+      - "6 American Swing"
+      - "10 Kb Lunges"
+      - "8 Suicides 7,5 mts"
+      - "9 Db Snatch"
+      - "10 Wall Balls"
+      - "11 Cal Assault Bike"
+      - "12 Dead Lift"
+      - "Barbell: 50 Kg"
+      - "Kb: 21 Kg"
+      - "Db: 17,5 Kg"
+      - "Time Cap: 45 Minutes"
+    volumen: {clean_jerk: 12, wall_walk: 22, c2b: 30, t2b: 36, burpee: 40, swing: 42,
+              kb_lunge: 60, suicide: 40, db_snatch: 36, wall_ball: 30, cal_bike: 22,
+              deadlift: 12}
+    resultado: null
+    repetible: false
+    motivo: "es en pareja, para fin de año"

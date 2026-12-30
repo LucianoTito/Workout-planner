@@ -15,7 +15,10 @@ Layout (idéntico en espíritu al CrossFit):
 """
 
 import openpyxl
+from openpyxl.cell.rich_text import CellRichText, TextBlock
+from openpyxl.cell.text import InlineFont
 from openpyxl.utils import get_column_letter
+from openpyxl.xml.functions import Element
 from pathlib import Path
 
 from src.excel_exporter import (
@@ -25,12 +28,18 @@ from src.excel_exporter import (
     FILA_NOTAS, FILAS_AREA_NOTAS,
 )
 from src.bloque_models import SemanaBloque
+from src.videos import BibliotecaVideos
 
 
-def _escribir_celda(ws, fila, col, valor, font, fill, filas, align):
-    """Escribe una celda; si necesita >1 fila, combina verticalmente y centra."""
+def _escribir_celda(ws, fila, col, valor, font, fill, filas, align, link=None):
+    """
+    Escribe una celda; si necesita >1 fila, combina verticalmente y centra.
+    Con `link`, la celda entera abre esa dirección.
+    """
     celda = ws.cell(row=fila, column=col)
     celda.value = valor
+    if link:
+        celda.hyperlink = link
     celda.font = font
     if fill:
         celda.fill = fill
@@ -49,13 +58,41 @@ def _escribir_celda(ws, fila, col, valor, font, fill, filas, align):
                 cc.fill = fill
 
 
+class _SinSubrayar(TextBlock):
+    """
+    Deja escrito en el Excel que este texto no va subrayado. openpyxl no lo escribe,
+    y entonces Google Sheets subraya la celda entera, porque tiene un link.
+    """
+
+    def to_tree(self):
+        nodo = super().to_tree()
+        nodo.find("rPr").append(Element("u", val="none"))
+        return nodo
+
+
+def _con_link(linea: str, est: _Estilos) -> CellRichText:
+    """'Hip thrust — 3×8 · RIR 2' con solo el nombre a la vista como link."""
+    def parte(texto, font):
+        tramo = TextBlock if font.underline else _SinSubrayar
+        return tramo(InlineFont(rFont=font.name, sz=font.size, color=font.color, u=font.underline), texto)
+
+    nombre, guion, resto = linea.partition(" — ")
+    partes = [parte(nombre, est.font_link)]
+    if resto:
+        partes.append(parte(guion + resto, est.font_normal))
+    return CellRichText(partes)
+
+
 class BloqueExporter:
     """Exporta una semana de un bloque a un archivo Excel."""
 
-    def __init__(self, output_dir: str = "output", tema: str = TEMA_DEFAULT):
+    def __init__(self, output_dir: str = "output", tema: str = TEMA_DEFAULT,
+                 videos: BibliotecaVideos | None = None):
+        """Con `videos`, cada ejercicio de la biblioteca sale con el link a su video."""
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.tema = tema if tema in TEMAS else TEMA_DEFAULT
+        self.videos = videos
 
     def exportar_semana(self, semana: SemanaBloque,
                         nombre_archivo: str | None = None) -> str:
@@ -150,10 +187,11 @@ class BloqueExporter:
                 for linea in lineas:
                     nf = filas_necesarias(linea)
                     align = ALIGN_CENTER if nf > 1 else ALIGN_LEFT
+                    video = self.videos.de_linea(linea) if self.videos else None
                     _escribir_celda(
-                        ws, fila_actual, col, linea,
+                        ws, fila_actual, col, _con_link(linea, est) if video else linea,
                         font=est.font_normal, fill=est.fill_contenido,
-                        filas=nf, align=align,
+                        filas=nf, align=align, link=video.url if video else None,
                     )
                     fila_actual += nf
 

@@ -1,0 +1,364 @@
+# ═══════════════════════════════════════════════════════════════
+# BIBLIOTECA DE VIDEOS — la usan los dos carriles
+# ═══════════════════════════════════════════════════════════════
+# 304 ejercicios con su demostración en YouTube: los 162 de los WODs
+# (wod_movimientos.yaml) y 142 de fuerza, core, máquinas, bandas y movilidad.
+# La lee src/videos.py, y sirve para:
+#   · poner el link en los ejercicios nuevos del WOD de Brisa
+#   · poner los links en cualquier bloque (los tuyos o los de un cliente)
+#   · buscar un ejercicio desde el menú del CLI y copiar el link
+#
+# CAMPOS
+#   id        único; en los del WOD es el mismo que en wod_movimientos.yaml
+#   nombre    como lo escribís en la planilla
+#   tambien   otras formas de escribirlo. El link sale si la línea EMPIEZA con
+#             el nombre o con una de estas (la dosis de adelante no cuenta, ni
+#             las mayúsculas, los acentos, los guiones o los plurales). Si
+#             calzan varias, gana la más larga
+#   url       link corto de YouTube
+#   canal     de quién es
+#
+# Revisados el 28/12/2026: los 304 abren, son públicos y el título coincide con
+# el ejercicio. Si uno se cae, cambiale la url y listo.
+#
+# PARA SUMAR UNO: copiá una línea, cambiale el id y corré
+#   python tests/test_videos.py
+# ═══════════════════════════════════════════════════════════════
+
+videos:
+
+  "Cardio":
+    - {id: run, nombre: "Run", tambien: ["Trote", "Correr"], url: "https://youtu.be/n3FFFNowtd0", canal: "CrossFit"}
+    - {id: suicide, nombre: "Suicides 7,5 mts", tambien: ["Shuttle run", "Ida y vuelta 7,5 mts"], url: "https://youtu.be/ZyiZCDgqHKk", canal: "Mayhem Athlete"}
+    - {id: du, nombre: "DU", tambien: ["Double unders", "Dobles", "Saltos dobles"], url: "https://youtu.be/82jNjDS19lg", canal: "CrossFit"}
+    - {id: single_under, nombre: "Single Unders", tambien: ["Saltos simples", "Saltos de soga"], url: "https://youtu.be/hCuXYrTOMxI", canal: "CrossFit"}
+    - {id: crossover, nombre: "Crossover Singles", tambien: ["Crossover Single Unders", "Cruzados con soga"], url: "https://youtu.be/8wy-92FVJNg", canal: "ZOAR Fitness"}
+    - {id: cal_bike, nombre: "Assault Bike", tambien: ["Air bike", "Cal bike"], url: "https://youtu.be/Fv8tIEJhcsc", canal: "ConstantlyVariedFitness"}
+    - {id: row, nombre: "Remo (máquina)", tambien: ["Brazadas en remo", "Remo ergómetro", "Row"], url: "https://youtu.be/fxfhQMbATCw", canal: "CrossFit"}
+    - {id: ski, nombre: "Ski", tambien: ["SkiErg"], url: "https://youtu.be/B0lIgT5PHc8", canal: "Concept2"}
+
+  "Barra, soga y anillas":
+    - {id: t2b, nombre: "T2B", tambien: ["Toes to bar", "Kipping T2B"], url: "https://youtu.be/6dHvTlsMvNY", canal: "CrossFit"}
+    - {id: strict_t2b, nombre: "Strict T2B", tambien: ["T2B estrictos"], url: "https://youtu.be/xX9Hzi7Onnw", canal: "CrossFit"}
+    - {id: k2e, nombre: "Knees to Elbows", url: "https://youtu.be/TVq0U4zLWq8", canal: "NCFIT"}
+    - {id: knee_raise, nombre: "Hanging Knee Raises", tambien: ["Rodillas al pecho colgado"], url: "https://youtu.be/iC_fu-XjNPo", canal: "Jenny LaBaw"}
+    - {id: elevacion_piernas, nombre: "Elevación de piernas colgado", tambien: ["Elevación de piernas", "Hanging leg raises", "Hanging leg raise"], url: "https://youtu.be/JigA9pBFdn0", canal: "CrossFit Invictus"}
+    - {id: toes_to_rings, nombre: "Toes to Rings", url: "https://youtu.be/O84cgnFyre8", canal: "OPEX Fitness"}
+    - {id: hang_l_sit, nombre: "Hang L-Sit", tambien: ["L-sit colgado"], url: "https://youtu.be/WHi1bvZLwlw", canal: "CrossFit"}
+    - {id: kipping_swing, nombre: "Kipping Swing", tambien: ["Kipping bar", "Balanceo de kipping"], url: "https://youtu.be/ymxd34qjXS8", canal: "CrossFit Jääkarhu"}
+    - {id: hip_to_bar, nombre: "Hip-to-Bar", tambien: ["Cadera a la barra"], url: "https://youtu.be/G3MK-AAbkPw", canal: "Chalk Fitness"}
+    - {id: pull_up, nombre: "Pull ups", tambien: ["Kipping pull ups", "Dominadas con kipping"], url: "https://youtu.be/lzRo-4pq_AY", canal: "CrossFit"}
+    - {id: strict_pull_up, nombre: "Strict Pull ups", tambien: ["Pull-ups estrictos", "Dominada estricta", "Dominadas estrictas"], url: "https://youtu.be/HRV5YKKaeVw", canal: "CrossFit"}
+    - {id: chin_up, nombre: "Strict Chin ups", tambien: ["Chin ups", "Dominadas supinas"], url: "https://youtu.be/8mryJ3w2S78", canal: "MovementLink"}
+    - {id: dominada_banda, nombre: "Dominada con banda", tambien: ["Dominada asistida", "Band pull up"], url: "https://youtu.be/5rR_bzBc1NA", canal: "Jenny LaBaw"}
+    - {id: c2b, nombre: "C2B", tambien: ["Chest to bar"], url: "https://youtu.be/AyPTCEXTjOo", canal: "CrossFit"}
+    - {id: c2b_estricta, nombre: "C2B estricta", tambien: ["Strict C2B"], url: "https://youtu.be/xf69XHAs5w8", canal: "CrossFit"}
+    - {id: commando, nombre: "Commando Pull ups", url: "https://youtu.be/MTpg2fM-_F4", canal: "Functional Bodybuilding"}
+    - {id: jumping_pull_up, nombre: "Jumping Pull ups", url: "https://youtu.be/KdjfFHefFkg", canal: "CrossFit"}
+    - {id: l_pull_up, nombre: "L Pull ups", url: "https://youtu.be/qeGS55RHBUU", canal: "CrossFit"}
+    - {id: burpee_pull_up, nombre: "Burpee Pull ups", url: "https://youtu.be/ZrAa9DXquEo", canal: "Functional Bodybuilding"}
+    - {id: colgado_activo, nombre: "Colgado activo en barra", tambien: ["Colgado activo", "Active hang"], url: "https://youtu.be/0_YZc2yuKkE", canal: "Calixpert"}
+    - {id: ring_row, nombre: "Ring Rows", tambien: ["Remo en anillas", "Remo invertido en anillas"], url: "https://youtu.be/sEAOZc77wk8", canal: "CrossFit"}
+    - {id: ring_dip, nombre: "Ring Dips", tambien: ["Fondos en anillas"], url: "https://youtu.be/EznLCDBAPIU", canal: "CrossFit"}
+    - {id: dips_negativos, nombre: "Ring Dips negativos", tambien: ["Negativos de ring dips"], url: "https://youtu.be/-r1DosBwm8g", canal: "Bulldog Gear"}
+    - {id: ring_support, nombre: "Ring Support Hold", tambien: ["Soporte en anillas"], url: "https://youtu.be/kONbxg4kzkE", canal: "Marcus Filly"}
+    - {id: rope_climb, nombre: "Rope Climb", tambien: ["Trepar la soga"], url: "https://youtu.be/zBoTgBpkn7o", canal: "CrossFit"}
+    - {id: rope_pull, nombre: "Rope Pull to Stand", url: "https://youtu.be/BsDRv1fiXIY", canal: "CrossFit"}
+    - {id: legless_rope_climb, nombre: "Legless Rope Climb", url: "https://youtu.be/rfr-Tw3Pxh8", canal: "CrossFit"}
+
+  "Push ups y vertical":
+    - {id: push_up, nombre: "Push ups", tambien: ["Flexiones", "Flexiones de brazos"], url: "https://youtu.be/0pkjOk0EiAk", canal: "CrossFit"}
+    - {id: hr_push_up, nombre: "Hand Release Push ups", url: "https://youtu.be/zPrcw-WIdZs", canal: "Functional Bodybuilding"}
+    - {id: ring_push_up, nombre: "Ring Push ups", url: "https://youtu.be/FRiiZRhapeU", canal: "CrossFit"}
+    - {id: hspu, nombre: "HSPU", tambien: ["Handstand push ups"], url: "https://youtu.be/9wIkPCS4Mbo", canal: "CrossFit"}
+    - {id: strict_hspu, nombre: "Strict HSPU", url: "https://youtu.be/0wDEO6shVjc", canal: "CrossFit"}
+    - {id: box_pike_hspu, nombre: "Box Pike HSPU", url: "https://youtu.be/iEn2EdmP4V4", canal: "The Active Life"}
+    - {id: deficit_hspu, nombre: "Deficit HSPU", url: "https://youtu.be/DJA1t6Fp5WE", canal: "CrossFit"}
+    - {id: wall_facing_hspu, nombre: "Wall Facing HSPU", url: "https://youtu.be/lkPPVyExFpU", canal: "CrossFit"}
+    - {id: wall_walk, nombre: "Wall Walks", tambien: ["Wall climb"], url: "https://youtu.be/NK_OcHEm8yM", canal: "CrossFit"}
+    - {id: kick_up, nombre: "Handstand Kick-up", tambien: ["Kick up"], url: "https://youtu.be/NNFOTR2hU8Q", canal: "Inner City CrossFit"}
+    - {id: hs_hold, nombre: "Handstand Hold", tambien: ["Wall hold", "Vertical en la pared"], url: "https://youtu.be/_-9_46by2JI", canal: "CrossFit"}
+    - {id: hs_wall_facing, nombre: "Wall-facing Hold", tambien: ["Handstand hold mirando la pared"], url: "https://youtu.be/hUC_f45ZStI", canal: "Functional Bodybuilding"}
+    - {id: hs_shoulder_tap, nombre: "Handstand Shoulder Taps", url: "https://youtu.be/3COI_mV7oUc", canal: "Paradiso CrossFit"}
+    - {id: hsw, nombre: "Handstand Walk", tambien: ["HSW"], url: "https://youtu.be/FdgJ9jZIT-Q", canal: "CrossFit"}
+
+  "Burpees y piso":
+    - {id: burpee, nombre: "Burpees", url: "https://youtu.be/auBLPXO8Fww", canal: "CrossFit"}
+    - {id: burpee_bar_facing, nombre: "Bar Facing Burpees", tambien: ["Burpees facing the bar"], url: "https://youtu.be/D7cqOflDv9s", canal: "Mayhem Athlete"}
+    - {id: burpee_over_bar, nombre: "Burpees Over the Bar", tambien: ["Burpees over bar", "Lateral burpees over the bar"], url: "https://youtu.be/9ZclFW6ytMs", canal: "OPEX Fitness"}
+    - {id: burpee_over_db, nombre: "Burpees Over the Db", url: "https://youtu.be/ZxFVFxMn6GY", canal: "OPEX Fitness"}
+    - {id: db_facing_burpee, nombre: "Db Facing Burpees", url: "https://youtu.be/xvaggUQFTuU", canal: "Mayhem Athlete"}
+    - {id: burpee_target, nombre: "Burpees to Target", url: "https://youtu.be/7GZpMw42O8w", canal: "OPEX Fitness"}
+    - {id: burpee_plate, nombre: "Burpees to Plate", url: "https://youtu.be/LdHYPtYaBzE", canal: "CrossFit"}
+    - {id: burpee_box, nombre: "Burpee Box Jump Over", tambien: ["BBJO", "Burpee box jump"], url: "https://youtu.be/62gxoEF07Qg", canal: "Marcus Filly"}
+    - {id: burpee_get_over, nombre: "Burpee Box Get Over", url: "https://youtu.be/0dFXCOWvA4w", canal: "Stream Fitness"}
+    - {id: burpee_step_over, nombre: "Burpee Box Step Over", url: "https://youtu.be/zZXz31wc5tM", canal: "Mayhem Athlete"}
+    - {id: inverted_burpee, nombre: "Inverted Burpees", url: "https://youtu.be/M6_nkTKhaFY", canal: "CrossFit"}
+    - {id: burpee_broad_jump, nombre: "Burpee Broad Jump", url: "https://youtu.be/4JjCzeWN_Z4", canal: "PureGym"}
+    - {id: up_down, nombre: "Up Downs", url: "https://youtu.be/EbCy4PTp2Gs", canal: "CrossFit"}
+    - {id: mountain_climber, nombre: "Mountain Climbers", tambien: ["Escaladores"], url: "https://youtu.be/zgbuKJCp524", canal: "CrossFit Invictus"}
+    - {id: bear_crawl, nombre: "Bear Crawl", tambien: ["Caminata de oso"], url: "https://youtu.be/HWkvlvg9zm0", canal: "NCFIT"}
+
+  "Cajón y saltos":
+    - {id: box_jump, nombre: "Box Jump", tambien: ["Salto al cajón", "Saltos al cajón", "Saltos a cajón"], url: "https://youtu.be/P9KY1d_86aI", canal: "Functional Bodybuilding"}
+    - {id: box_jump_over, nombre: "Box Jump Over", url: "https://youtu.be/2iwTwNcBSDs", canal: "OnlineWOD"}
+    - {id: box_step_up, nombre: "Box Step Ups", tambien: ["Step-ups", "Subida al cajón"], url: "https://youtu.be/5qjqDHOUh-A", canal: "CrossFit"}
+    - {id: box_step_over, nombre: "Box Step Over", url: "https://youtu.be/8ZPVPf_biqE", canal: "NCFIT"}
+    - {id: seated_box_jump, nombre: "Seated Box Jump", tambien: ["Salto al cajón desde sentado"], url: "https://youtu.be/64OAo8kINPQ", canal: "OPEX Fitness"}
+    - {id: box_jump_contramovimiento, nombre: "Box Jump con contramovimiento", tambien: ["High box jump"], url: "https://youtu.be/wshNk3D1muo", canal: "Champion Fitness"}
+    - {id: pogo, nombre: "Saltitos a dos piernas", tambien: ["Pogo jumps", "Pogos"], url: "https://youtu.be/j0nl5dWuqN4", canal: "Runna"}
+    - {id: saltos_laterales, nombre: "Saltos laterales", tambien: ["Line hops"], url: "https://youtu.be/MuPAc9YTg-8", canal: "Erica Pulido"}
+
+  "Core":
+    - {id: sit_up, nombre: "Sit ups", tambien: ["Abdominales"], url: "https://youtu.be/VIZX2Ru9qU8", canal: "CrossFit"}
+    - {id: ghd_sit_up, nombre: "GHD Sit ups", url: "https://youtu.be/oFwt7WfnPcc", canal: "CrossFit"}
+    - {id: mb_sit_up, nombre: "Mb Sit ups", tambien: ["Sit ups con pelota"], url: "https://youtu.be/LEbPgIM7LO4", canal: "Paradiso CrossFit"}
+    - {id: wall_ball_sit_up, nombre: "Wall Ball Sit ups", url: "https://youtu.be/gbf71HXl-aU", canal: "Wodstar"}
+    - {id: db_sit_up, nombre: "Db Sit ups", url: "https://youtu.be/BBYcd8-iFVk", canal: "NCFIT"}
+    - {id: sit_up_oh_disco, nombre: "Sit ups OH con disco", url: "https://youtu.be/rBLLfvmNIIs", canal: "Ironbluehen"}
+    - {id: sit_up_oh_kb, nombre: "One Arm OH Kb Sit up", tambien: ["Turkish sit up"], url: "https://youtu.be/KpufjJRtyPc", canal: "Functional Bodybuilding"}
+    - {id: v_up, nombre: "V-Ups", url: "https://youtu.be/7UVgs18Y1P4", canal: "CrossFit"}
+    - {id: alt_v_up, nombre: "Alternating V-Ups", url: "https://youtu.be/oS_jMSRN_jc", canal: "NCFIT"}
+    - {id: tuck_up, nombre: "Tuck Ups", url: "https://youtu.be/l7Zc3aVfamM", canal: "NCFIT"}
+    - {id: hollow_rock, nombre: "Hollow Rocks", url: "https://youtu.be/p7j02V1fIzU", canal: "CrossFit"}
+    - {id: hollow_hold, nombre: "Hollow Hold", tambien: ["Hollow"], url: "https://youtu.be/4xRpGgttca8", canal: "Marcus Filly"}
+    - {id: hollow_crunch, nombre: "Hollow Crunch", url: "https://youtu.be/zt6V5LPiJBE", canal: "Joren Matton"}
+    - {id: flutter_kick, nombre: "Flutter Kicks", url: "https://youtu.be/cHX0tpqCYls", canal: "NCFIT"}
+    - {id: russian_twist, nombre: "Russian Twist c/ disco", tambien: ["Russian Twist con disco", "Russian twist"], url: "https://youtu.be/4p5jWyz-YRQ", canal: "Functional Bodybuilding"}
+    - {id: dragon_flag, nombre: "Dragon Flags", tambien: ["Dragon flag negativo"], url: "https://youtu.be/U5pviWt7sMo", canal: "Coach Myers"}
+    - {id: dragon_flag_tuck, nombre: "Dragon Flag tuck", tambien: ["Tuck dragon flag"], url: "https://youtu.be/ip9aegcVPas", canal: "Berlinda Verweij"}
+    - {id: plancha, nombre: "Plancha baja", tambien: ["Plancha frontal", "Elbow plank"], url: "https://youtu.be/HFbqqBGJyXk", canal: "NCFIT"}
+    - {id: plancha_disco, nombre: "Plancha con disco", tambien: ["Plancha baja con disco"], url: "https://youtu.be/aET_xBkImX8", canal: "PureGym"}
+    - {id: plancha_lateral, nombre: "Plancha lateral", tambien: ["Side plank", "Lateral plank"], url: "https://youtu.be/Oe9Tp9SvTCE", canal: "PureGym"}
+    - {id: plancha_lateral_abduccion, nombre: "Side plank con abducción", tambien: ["Plancha lateral con elevación de pierna", "Plancha lateral con abducción"], url: "https://youtu.be/GtnSaENGhBw", canal: "The Active Life"}
+    - {id: plank_shoulder_tap, nombre: "Plank Shoulder Taps", url: "https://youtu.be/8rgurWd-PB8", canal: "The Active Life"}
+    - {id: plank_up_down, nombre: "Plank Up-Downs", url: "https://youtu.be/BqVFJakgHP0", canal: "CrossFit"}
+    - {id: plank_pull_through, nombre: "Plank pull through", tambien: ["Plank pull-through con mancuerna"], url: "https://youtu.be/Zko5x2SoQmo", canal: "Functional Bodybuilding"}
+    - {id: limb_plank, nombre: "Limb plank", url: "https://youtu.be/8T_LhlSK8Po", canal: "FYR Fitness"}
+    - {id: plank_ext_cadera, nombre: "Plank + extensión de cadera", url: "https://youtu.be/9Y4ZhPyxtp0", canal: "Exercise Library dot com"}
+    - {id: dead_bug, nombre: "Dead bug", tambien: ["Bicho muerto"], url: "https://youtu.be/BZYaCzbP09M", canal: "E3 Rehab"}
+    - {id: bird_dog, nombre: "Bird dog", url: "https://youtu.be/egKWoMZ6cXM", canal: "E3 Rehab"}
+    - {id: superman, nombre: "Superman", url: "https://youtu.be/LZoWdePF1NQ", canal: "Live Lean TV"}
+    - {id: roll_out, nombre: "Barbell Roll Outs", tambien: ["Roll out"], url: "https://youtu.be/E4TJJiWOf7c", canal: "NCFIT"}
+    - {id: ghd_hip_ext, nombre: "GHD Hip Extensions", url: "https://youtu.be/P0iuN0xygc0", canal: "CrossFit"}
+    - {id: wood_chop, nombre: "Wood chop", tambien: ["Leñador"], url: "https://youtu.be/Yp2DmHk3KnY", canal: "YuryFit"}
+    - {id: pallof_banda, nombre: "Pallof press con banda", tambien: ["Pallof press"], url: "https://youtu.be/suXbr509tFQ", canal: "OPEX Fitness"}
+    - {id: pallof_polea, nombre: "Pallof press en polea", url: "https://youtu.be/-0N2xTi69t8", canal: "Synergy Strength and Sports Therapy"}
+    - {id: pallof_rodillas, nombre: "Pallof press en polea (de rodillas)", tambien: ["Pallof press de rodillas"], url: "https://youtu.be/yUzjX1LdySo", canal: "Functional Bodybuilding"}
+    - {id: crunch_polea, nombre: "Crunch en polea", tambien: ["Cable crunch"], url: "https://youtu.be/ToJeyhydUxU", canal: "Testosterone Nation"}
+
+  "Barra":
+    - {id: deadlift, nombre: "Dead Lift", tambien: ["Peso muerto", "Deadlift"], url: "https://youtu.be/op9kVnSso6Q", canal: "CrossFit"}
+    - {id: sumo_deadlift, nombre: "Sumo Dead Lift", tambien: ["Peso muerto sumo", "Sumo deadlift"], url: "https://youtu.be/wQHSYDSgDn8", canal: "CrossFit"}
+    - {id: rdl, nombre: "Romanian Dead Lift", tambien: ["Peso muerto rumano", "RDL con barra", "RDL"], url: "https://youtu.be/_Y0ExjMcT6Q", canal: "CrossFit Invictus"}
+    - {id: buenos_dias, nombre: "Buenos días con barra", tambien: ["Buenos días", "Good morning"], url: "https://youtu.be/nWyx81AfTos", canal: "PureGym"}
+    - {id: sdhp, nombre: "SDHP", tambien: ["Sumo deadlift high pull"], url: "https://youtu.be/gh55vVlwlQg", canal: "CrossFit"}
+    - {id: bent_over_row, nombre: "Bent Over Row", tambien: ["Remo con barra"], url: "https://youtu.be/9Gf-Ourup_k", canal: "OPEX Fitness"}
+    - {id: back_squat, nombre: "Back Squat", tambien: ["Sentadilla con barra", "Sentadilla trasera"], url: "https://youtu.be/QmZAiBqPvZw", canal: "CrossFit"}
+    - {id: sentadilla_cajon, nombre: "Sentadilla al cajón con barra", tambien: ["Back squat a cajón", "Box squat"], url: "https://youtu.be/rMEPHwNhQfo", canal: "The Active Life"}
+    - {id: front_squat, nombre: "Front Squat", tambien: ["Sentadilla frontal"], url: "https://youtu.be/uYumuL_G_V0", canal: "CrossFit"}
+    - {id: overhead_squat, nombre: "Overhead Squat", url: "https://youtu.be/pn8mqlG0nkE", canal: "CrossFit"}
+    - {id: clean, nombre: "Clean", tambien: ["Cargada"], url: "https://youtu.be/Ty14ogq_Vok", canal: "CrossFit"}
+    - {id: power_clean, nombre: "Power Clean", tambien: ["Cargada de potencia"], url: "https://youtu.be/KwYJTpQ_x5A", canal: "CrossFit"}
+    - {id: squat_clean, nombre: "Squat Clean", url: "https://youtu.be/EKRiW9Yt3Ps", canal: "CrossFit"}
+    - {id: hang_power_clean, nombre: "Hang Power Clean", url: "https://youtu.be/0aP3tgKZcHQ", canal: "CrossFit"}
+    - {id: hang_squat_clean, nombre: "Hang Squat Clean", url: "https://youtu.be/DaKC_BEN5bk", canal: "CrossFit"}
+    - {id: tiron_clean, nombre: "Tirón de clean", tambien: ["Hang clean pull", "Clean pull"], url: "https://youtu.be/FZaEqAAzH4Y", canal: "Catalyst Athletics"}
+    - {id: clean_jerk, nombre: "Clean and Jerk", tambien: ["Clean & Jerk", "C&J"], url: "https://youtu.be/PjY1rH4_MOA", canal: "CrossFit"}
+    - {id: hang_clean_jerk, nombre: "Hang Clean and Jerk", url: "https://youtu.be/KBpys4KTG5Q", canal: "CrossFit"}
+    - {id: cluster, nombre: "Cluster", url: "https://youtu.be/XmoilY-pc-k", canal: "Weightlifting 101"}
+    - {id: thruster, nombre: "Thrusters", url: "https://youtu.be/L219ltL15zk", canal: "CrossFit"}
+    - {id: shoulder_press, nombre: "Shoulder Press", tambien: ["Press militar", "Press de hombro con barra"], url: "https://youtu.be/5yWaNOvgFCM", canal: "CrossFit"}
+    - {id: push_press, nombre: "Push Press", url: "https://youtu.be/iaBVSJm78ko", canal: "CrossFit"}
+    - {id: push_jerk, nombre: "Push Jerk", url: "https://youtu.be/VrHNJXoSyXw", canal: "CrossFit"}
+    - {id: stoh, nombre: "STOH", tambien: ["Shoulder to overhead"], url: "https://youtu.be/UUcXwF4shCg", canal: "TrainFTW"}
+    - {id: split_jerk, nombre: "Split Jerk", url: "https://youtu.be/PsiO8lZTU2I", canal: "CrossFit"}
+    - {id: split_jerk_nuca, nombre: "Split Jerk detrás de nuca", url: "https://youtu.be/uvfyz6Rg0fg", canal: "Catalyst Athletics"}
+    - {id: split_jerk_pausa, nombre: "Pause Dip Split Jerk", tambien: ["Pause split jerk"], url: "https://youtu.be/xxFqQ-d_P4M", canal: "Catalyst Athletics"}
+    - {id: jerk_balance, nombre: "Jerk Balance", url: "https://youtu.be/VWU_0OwXoPQ", canal: "Catalyst Athletics"}
+    - {id: front_rack_lunge, nombre: "Front Rack Lunges", tambien: ["Estocadas con barra adelante"], url: "https://youtu.be/f3WLs_HutLw", canal: "CrossFit"}
+    - {id: back_rack_lunge, nombre: "Back Rack Lunges", tambien: ["Estocadas con barra"], url: "https://youtu.be/ZPoMxOrIeO4", canal: "CrossFit"}
+    - {id: overhead_lunge, nombre: "Overhead Lunges", url: "https://youtu.be/m6MczOv_Ayg", canal: "CrossFit"}
+    - {id: bear_complex, nombre: "Bear Complex", url: "https://youtu.be/NvE63HqxFqQ", canal: "Wodstar"}
+    - {id: curtis_p, nombre: "Curtis P", url: "https://youtu.be/S0pO8jOahNM", canal: "Mountain Tactical Institute"}
+    - {id: bench_press, nombre: "Bench Press", tambien: ["Press de banca", "Press banca"], url: "https://youtu.be/SCVCLChPQFY", canal: "CrossFit"}
+    - {id: landmine, nombre: "Landmine Press", tambien: ["Landmine press de pie"], url: "https://youtu.be/5Cs27w8WVz4", canal: "Functional Bodybuilding"}
+    - {id: landmine_rodilla, nombre: "Landmine press arrodillado", tambien: ["Landmine press de rodillas", "Half kneeling landmine press"], url: "https://youtu.be/ORoOn93dnh4", canal: "Marcus Filly"}
+    - {id: hip_thrust, nombre: "Hip Thrust", tambien: ["Empuje de cadera con barra"], url: "https://youtu.be/hg9MMvd-MY8", canal: "Functional Bodybuilding"}
+
+  "Mancuernas en el WOD":
+    - {id: db_snatch, nombre: "Db Snatch", tambien: ["Snatch con mancuerna"], url: "https://youtu.be/Gpw5TLxtF1A", canal: "OPEX Fitness"}
+    - {id: db_hang_snatch, nombre: "Db Hang Snatch", url: "https://youtu.be/JXNPBnzBCt0", canal: "CrossFit"}
+    - {id: ddb_snatch, nombre: "DDb Snatch", url: "https://youtu.be/v4hYEXbXILw", canal: "NCFIT"}
+    - {id: db_hang_clean_jerk, nombre: "Db Hang Clean and Jerk", url: "https://youtu.be/ee0hJzll6wM", canal: "Functional Bodybuilding"}
+    - {id: ddb_hang_clean_jerk, nombre: "DDb Hang Clean and Jerk", url: "https://youtu.be/GeEbAysbVOA", canal: "Synergy Strength and Sports Therapy"}
+    - {id: ddb_power_clean, nombre: "DDb Power Clean", url: "https://youtu.be/viWI2rEt-HU", canal: "CrossFit"}
+    - {id: ddb_hang_power_clean, nombre: "DDb Hang Power Clean", url: "https://youtu.be/myc1taX-uBs", canal: "CrossFit"}
+    - {id: ddb_squat_clean, nombre: "DDb Squat Clean", url: "https://youtu.be/SYxObzJ3gn0", canal: "CrossFit"}
+    - {id: ddb_hang_squat_clean, nombre: "DDb Hang Squat Clean", url: "https://youtu.be/8r44xv_Aqbw", canal: "CrossFit"}
+    - {id: ddb_cluster, nombre: "DDb Cluster", url: "https://youtu.be/uiKyT6_7bho", canal: "Boulder Athletics"}
+    - {id: ddb_thruster, nombre: "DDb Thrusters", tambien: ["Thrusters con mancuernas"], url: "https://youtu.be/u3wKkZjE8QM", canal: "CrossFit"}
+    - {id: db_thruster, nombre: "Single Arm Db Thrusters", url: "https://youtu.be/03aX4h5-EkA", canal: "Functional Bodybuilding"}
+    - {id: ddb_push_press, nombre: "DDb Push Press", url: "https://youtu.be/4tCaD42ghlc", canal: "CrossFit"}
+    - {id: ddb_push_jerk, nombre: "DDb Push Jerk", url: "https://youtu.be/rnN3pYswScE", canal: "CrossFit"}
+    - {id: ddb_shoulder_press, nombre: "DDb Shoulder Press", tambien: ["Press de hombro de pie con mancuernas"], url: "https://youtu.be/AqzDJHxynwo", canal: "CrossFit"}
+    - {id: devil_press, nombre: "Devil Press", url: "https://youtu.be/l6_aD2IWEEA", canal: "Functional Bodybuilding"}
+    - {id: ddb_devil_press, nombre: "DDb Devil Press", url: "https://youtu.be/zlqEtAUds-I", canal: "Functional Bodybuilding"}
+    - {id: man_maker, nombre: "DDb Man Makers", url: "https://youtu.be/rXjJ46zoQrM", canal: "CrossFit"}
+    - {id: ddb_burpee_deadlift, nombre: "DDb Burpee Dead Lift", url: "https://youtu.be/rV4jqEwBs64", canal: "OPEX Fitness"}
+    - {id: renegade_row, nombre: "Renegade Rows", url: "https://youtu.be/Ws_Uw1fybx0", canal: "The Active Life"}
+    - {id: ddb_deadlift, nombre: "DDb Dead Lift", tambien: ["Peso muerto con mancuernas"], url: "https://youtu.be/JNpUNRPQkAk", canal: "CrossFit"}
+    - {id: ddb_front_squat, nombre: "DDb Front Squat", url: "https://youtu.be/B86Zj72LwzA", canal: "CrossFit"}
+    - {id: ddb_front_rack_lunge, nombre: "DDb Front Rack Lunges", url: "https://youtu.be/7EmwtpAI8cM", canal: "CrossFit"}
+    - {id: ddb_suitcase_lunge, nombre: "DDb Suitcase Lunges", tambien: ["Estocadas con mancuernas"], url: "https://youtu.be/M3gri3NTQfQ", canal: "NCFIT"}
+    - {id: db_overhead_lunge, nombre: "Db Overhead Lunges", url: "https://youtu.be/J3DxelcaaMU", canal: "CrossFit"}
+    - {id: ddb_box_step_up, nombre: "DDb Box Step Ups", url: "https://youtu.be/tCZ5yde3F2U", canal: "CrossFit"}
+    - {id: ddb_box_step_over, nombre: "DDb Box Step Over", url: "https://youtu.be/KQDTjtHKku8", canal: "Mayhem Athlete"}
+    - {id: db_box_step_over, nombre: "Db Box Step Over", url: "https://youtu.be/sKUnRy2osEc", canal: "Mayhem Athlete"}
+    - {id: db_get_up, nombre: "Db Turkish Get-Up", tambien: ["Turkish get up"], url: "https://youtu.be/saYKvqSscuY", canal: "CrossFit"}
+    - {id: farmers_carry, nombre: "DDb Farmer's Carry", tambien: ["Farmer's carry", "Farmer carry", "Paseo del granjero"], url: "https://youtu.be/p5MNNosenJc", canal: "CrossFit"}
+
+  "Kettlebell":
+    - {id: swing, nombre: "American Swing", tambien: ["KB swing", "Kettlebell swing"], url: "https://youtu.be/vdezTMulJ-k", canal: "CrossFit"}
+    - {id: russian_swing, nombre: "Russian Swing", tambien: ["Kettlebell swing ruso", "KB swing ruso"], url: "https://youtu.be/-OI7p_pj698", canal: "NCFIT"}
+    - {id: kb_swing_un_brazo, nombre: "Single Arm Kb Swing", url: "https://youtu.be/GmOzLHbn-7Y", canal: "NCFIT"}
+    - {id: kb_snatch, nombre: "Kb Snatch", url: "https://youtu.be/Pm-b2XFeABA", canal: "CrossFit"}
+    - {id: kb_clean_jerk, nombre: "Kb Clean and Jerk", url: "https://youtu.be/8g2CUgbGg6k", canal: "ATH Sport"}
+    - {id: dkb_clean, nombre: "DKb Clean", url: "https://youtu.be/Nh50qdSqKt0", canal: "NCFIT"}
+    - {id: kb_push_press, nombre: "Kb Push Press", url: "https://youtu.be/KUsZAGWd0VQ", canal: "Functional Bodybuilding"}
+    - {id: kb_sdhp, nombre: "Kb SDHP", url: "https://youtu.be/0xpSOScnr1E", canal: "Functional Bodybuilding"}
+    - {id: dkb_thruster, nombre: "DKb Thrusters", url: "https://youtu.be/5-mxMxigTfw", canal: "Functional Bodybuilding"}
+    - {id: goblet_squat, nombre: "Goblet Squat", tambien: ["Sentadilla goblet", "Goblet"], url: "https://youtu.be/6aLLiik02yU", canal: "Rec Gym Kirrawee"}
+    - {id: dkb_front_squat, nombre: "DKb Front Squat", url: "https://youtu.be/bl557HBjDrs", canal: "NCFIT"}
+    - {id: goblet_lunge, nombre: "Goblet Lunges", url: "https://youtu.be/xUCboR2zpY8", canal: "NCFIT"}
+    - {id: kb_lunge, nombre: "Kb Lunges", url: "https://youtu.be/vnwL74DnWK8", canal: "OPEX Fitness"}
+    - {id: dkb_box_step_over, nombre: "DKb Box Step Over", url: "https://youtu.be/PIR42ioauDU", canal: "Functional Bodybuilding"}
+    - {id: gorilla_row, nombre: "DKb Gorilla Row", url: "https://youtu.be/Ln1j7lm6SrE", canal: "Functional Bodybuilding"}
+    - {id: front_rack_carry, nombre: "DKb Front Rack Carry", tambien: ["Front Rack Carry"], url: "https://youtu.be/H5SvCASqrgY", canal: "Functional Bodybuilding"}
+    - {id: suitcase_carry, nombre: "Suitcase Carry con Kb", tambien: ["Suitcase Carry"], url: "https://youtu.be/BaRMAhD7SP4", canal: "HEARTCORE Athletics"}
+    - {id: kb_oh_carry, nombre: "DKb OH Carry", url: "https://youtu.be/7JUe6YXSM3g", canal: "Functional Bodybuilding"}
+    - {id: kb_oh_carry_un_brazo, nombre: "Over Head Kb Carry", tambien: ["Over Head Walk con Kb", "Overhead carry"], url: "https://youtu.be/UTV5o4Oi2KM", canal: "Functional Bodybuilding"}
+
+  "Pelota y discos":
+    - {id: wall_ball, nombre: "Wall Balls", tambien: ["Wall ball shots", "Lanzamientos a la pared"], url: "https://youtu.be/EqjGKsiIMCE", canal: "CrossFit"}
+    - {id: mb_clean, nombre: "Mb Clean", url: "https://youtu.be/KVGhkHSrDJo", canal: "CrossFit"}
+    - {id: mb_lunge, nombre: "Lunges con pelota", url: "https://youtu.be/L87oMO-u2n0", canal: "Rehab My Patient"}
+    - {id: mb_box_step_over, nombre: "Box Step Over con pelota", url: "https://youtu.be/SZBsZqWXilQ", canal: "Stream Fitness"}
+    - {id: plate_g2oh, nombre: "Plate Ground to Overhead", url: "https://youtu.be/THqx8zLX8bA", canal: "NCFIT"}
+    - {id: plate_oh_lunge, nombre: "Plate Overhead Lunges", url: "https://youtu.be/81BoiDPKljY", canal: "NCFIT"}
+
+  "Pierna y glúteo":
+    - {id: air_squat, nombre: "Air Squats", tambien: ["Sentadilla al aire", "Sentadilla sin carga"], url: "https://youtu.be/C_VtOYc6j5c", canal: "CrossFit"}
+    - {id: walking_lunge, nombre: "Walking Lunges", tambien: ["Estocadas caminando", "Estocadas"], url: "https://youtu.be/DlhojghkaQ0", canal: "CrossFit"}
+    - {id: pistol, nombre: "Pistols", url: "https://youtu.be/qDcniqddTeE", canal: "CrossFit"}
+    - {id: wall_sit, nombre: "Wall Sit", tambien: ["Sentadilla isométrica en la pared"], url: "https://youtu.be/Qm5bpLeqqhE", canal: "NCFIT"}
+    - {id: cossack, nombre: "Cossack squat", url: "https://youtu.be/dhDjKmTX8tU", canal: "Functional Bodybuilding"}
+    - {id: goblet_talones, nombre: "Goblet squat con talones sobre un disco", tambien: ["Goblet con talones elevados"], url: "https://youtu.be/3dLIa1YljLs", canal: "The Active Life"}
+    - {id: split_squat, nombre: "Split squat con mancuernas", tambien: ["Split squat"], url: "https://youtu.be/Wcmg-3iHwjQ", canal: "OPEX Fitness"}
+    - {id: ddb_bulgarian, nombre: "DDb Bulgarian Split Squat", tambien: ["Búlgara con mancuernas", "Sentadilla búlgara", "Búlgara"], url: "https://youtu.be/z2cZhASjoI8", canal: "NCFIT"}
+    - {id: step_up_lateral, nombre: "Step-up lateral", url: "https://youtu.be/CCdqnBLIUfU", canal: "Facet Seven Fitness"}
+    - {id: step_up_alto, nombre: "Step-ups altos", url: "https://youtu.be/2bjBtT94Zxo", canal: "Denvyr"}
+    - {id: step_down_lateral, nombre: "Step-down lateral", tambien: ["Bajada lenta de un escalón"], url: "https://youtu.be/_r_vsI64pyw", canal: "E3 Rehab"}
+    - {id: rdl_db, nombre: "RDL con mancuernas", tambien: ["Peso muerto rumano con mancuernas"], url: "https://youtu.be/6USOovx8pYI", canal: "OPEX Fitness"}
+    - {id: rdl_una_pierna, nombre: "RDL a una pierna", tambien: ["RDL unilateral"], url: "https://youtu.be/pJewPISyHjw", canal: "OPEX Fitness"}
+    - {id: bstance_rdl, nombre: "B-Stance RDL c/ Mancuernas", tambien: ["B-Stance RDL"], url: "https://youtu.be/NqL21LLv5ak", canal: "Flux Functional"}
+    - {id: hip_thrust_maquina, nombre: "Hip thrust en máquina", url: "https://youtu.be/ZSPmIyX9RZs", canal: "Renaissance Periodization"}
+    - {id: puente_gluteo, nombre: "Puente de glúteo", tambien: ["Glute bridge"], url: "https://youtu.be/tqp5XQPpTxY", canal: "PureGym"}
+    - {id: puente_una_pierna, nombre: "Puente de glúteo a una pierna", tambien: ["Glute bridge a una pierna"], url: "https://youtu.be/sVfp4LN9niA", canal: "PureGym"}
+    - {id: puente_banda, nombre: "Glute bridge con banda", tambien: ["Glute bridge c/ banda", "Puente de glúteo con banda"], url: "https://youtu.be/Zr2RLjIjCN0", canal: "Glute Lab"}
+    - {id: puente_isquio, nombre: "Single-Leg Hamstring Bridge", tambien: ["Puente de isquio a una pierna"], url: "https://youtu.be/iezSb9W0NSw", canal: "Kinetic Sports Physical Therapy"}
+    - {id: frog_pump, nombre: "Frog Pumps", url: "https://youtu.be/wklI-e2WpFQ", canal: "Onnit Academy"}
+    - {id: prensa, nombre: "Prensa", tambien: ["Leg press"], url: "https://youtu.be/yZmx_Ac3880", canal: "Renaissance Periodization"}
+    - {id: hack, nombre: "Sentadilla hack", tambien: ["Hack squat"], url: "https://youtu.be/rYgNArpwE7E", canal: "Renaissance Periodization"}
+    - {id: extension_cuadriceps, nombre: "Extensión de cuádriceps", tambien: ["Sillón de cuádriceps", "Leg extension"], url: "https://youtu.be/m0FOpMEgero", canal: "Renaissance Periodization"}
+    - {id: curl_femoral, nombre: "Curl femoral", tambien: ["Curl femoral acostado", "Camilla de femorales", "Lying leg curl"], url: "https://youtu.be/n5WDXD_mpVY", canal: "Renaissance Periodization"}
+    - {id: curl_femoral_sentado, nombre: "Curl femoral sentado", tambien: ["Seated leg curl"], url: "https://youtu.be/Orxowest56U", canal: "Renaissance Periodization"}
+    - {id: curl_femoral_una_pierna, nombre: "Curl femoral unilateral", tambien: ["Curl femoral a una pierna"], url: "https://youtu.be/lQSlJHtsnRA", canal: "James Kohler"}
+    - {id: curl_femoral_pelota, nombre: "Curl femoral con pelota", tambien: ["Curl femoral con fitball"], url: "https://youtu.be/R_ixoqCNuNE", canal: "[P]rehab"}
+    - {id: curl_femoral_deslizante, nombre: "Curl femoral deslizante", tambien: ["Slider leg curl"], url: "https://youtu.be/UaecXxAgsKA", canal: "Theory of Motion"}
+    - {id: curl_nordico, nombre: "Curl nórdico", tambien: ["Nordic curl"], url: "https://youtu.be/NfBGKhjedD8", canal: "STYRK"}
+    - {id: hiperextension, nombre: "Hiperextensión a 45°", tambien: ["Back extension", "Extensión de espalda a 45°"], url: "https://youtu.be/5_ejbGfdAQE", canal: "Renaissance Periodization"}
+    - {id: aductores_maquina, nombre: "Aductores en máquina", url: "https://youtu.be/CjAVezAggkI", canal: "PureGym"}
+    - {id: abductores_maquina, nombre: "Abductores en máquina", url: "https://youtu.be/oLOkB5o4xr4", canal: "Strong With Stef"}
+    - {id: copenhague, nombre: "Copenhague Plank", tambien: ["Plancha de Copenhague"], url: "https://youtu.be/aDsaGBnvDQo", canal: "E3 Rehab"}
+    - {id: gemelos_escalon, nombre: "Gemelos en escalón", tambien: ["Elevación de talones", "Gemelos"], url: "https://youtu.be/__qfDhdByMY", canal: "Renaissance Periodization"}
+    - {id: gemelo_una_pierna, nombre: "Gemelo a una pierna", url: "https://youtu.be/qPd73snQfUs", canal: "Hospital for Special Surgery"}
+
+  "Empuje: pecho y hombro":
+    - {id: press_plano_db, nombre: "Press plano con mancuernas, agarre neutro", tambien: ["Press plano con mancuernas"], url: "https://youtu.be/fZuQpjhaR_M", canal: "PureGym"}
+    - {id: press_plano_db_prono, nombre: "Press plano con mancuernas, agarre prono", url: "https://youtu.be/YQ2s_Y7g5Qk", canal: "Renaissance Periodization"}
+    - {id: ddb_bench_press, nombre: "DDb Bench Press", url: "https://youtu.be/U14BvBQNi2M", canal: "CrossFit"}
+    - {id: ddb_floor_press, nombre: "DDb Floor Press", tambien: ["Press de piso con mancuernas", "Press de piso", "Floor press"], url: "https://youtu.be/EP1lL2sqg7c", canal: "NCFIT"}
+    - {id: press_inclinado_db, nombre: "Press inclinado con mancuernas", url: "https://youtu.be/5CECBjd7HLQ", canal: "Renaissance Periodization"}
+    - {id: press_pecho_maquina, nombre: "Press de pecho en máquina", url: "https://youtu.be/NwzUje3z0qY", canal: "Renaissance Periodization"}
+    - {id: cruce_polea, nombre: "Cruce en polea", tambien: ["Cruces en polea", "Cable fly"], url: "https://youtu.be/4mfLHnFL0Uw", canal: "Renaissance Periodization"}
+    - {id: cruce_bajo, nombre: "Cruce bajo en polea", tambien: ["Cruce de abajo hacia arriba"], url: "https://youtu.be/FJfDGl1Z_mk", canal: "OPEX Fitness"}
+    - {id: fondos, nombre: "Fondos en paralelas", tambien: ["Fondos", "Dips"], url: "https://youtu.be/4LA1kF7yCGo", canal: "Renaissance Periodization"}
+    - {id: press_sentado_db, nombre: "Press de hombro sentado", tambien: ["Press sentado con mancuernas"], url: "https://youtu.be/TsduLWuhlFM", canal: "PureGym"}
+    - {id: z_press, nombre: "Press de hombro sentado en el piso", tambien: ["Z press"], url: "https://youtu.be/k_kXBEjURUA", canal: "Functional Bodybuilding"}
+    - {id: elevacion_lateral_db, nombre: "Elevación lateral con mancuernas", tambien: ["Elevación lateral", "Vuelos laterales"], url: "https://youtu.be/OuG1smZTsQQ", canal: "Renaissance Periodization"}
+    - {id: elevacion_polea_cruzada, nombre: "Elevación lateral cruzada en polea", tambien: ["Elevación lateral en polea"], url: "https://youtu.be/2OMbdPF7mz4", canal: "Renaissance Periodization"}
+
+  "Tracción: espalda":
+    - {id: jalon_neutro, nombre: "Jalón al pecho, agarre neutro", tambien: ["Jalón neutro"], url: "https://youtu.be/--utaPT7XYQ", canal: "Renaissance Periodization"}
+    - {id: jalon_prono, nombre: "Jalón al pecho", tambien: ["Lat pulldown"], url: "https://youtu.be/EUIri47Epcg", canal: "Renaissance Periodization"}
+    - {id: pullover_polea, nombre: "Pullover en polea", tambien: ["Jalón con brazos rectos"], url: "https://youtu.be/G9uNaXGTJ4w", canal: "Renaissance Periodization"}
+    - {id: remo_mancuerna, nombre: "Remo con mancuerna a una mano", tambien: ["Remo a una mano", "Remo a un brazo"], url: "https://youtu.be/DMo3HJoawrU", canal: "Renaissance Periodization"}
+    - {id: remo_pecho_apoyado, nombre: "Remo con pecho apoyado", tambien: ["Remo en banco inclinado"], url: "https://youtu.be/0-DXJiceG-0", canal: "OPEX Fitness"}
+    - {id: ddb_row, nombre: "DDb Bent Over Row", tambien: ["Remo con mancuernas"], url: "https://youtu.be/t7VDDNKBNx8", canal: "CrossFit"}
+    - {id: remo_polea, nombre: "Remo sentado en polea", tambien: ["Remo en polea"], url: "https://youtu.be/UCXxvVItLoM", canal: "Renaissance Periodization"}
+    - {id: remo_maquina_discos, nombre: "Remo sentado en máquina de discos", tambien: ["Remo en máquina de discos"], url: "https://youtu.be/VZmJ8z6zh3g", canal: "Hammer Strength"}
+    - {id: remo_pecho_maquina, nombre: "Remo en máquina con pecho apoyado", tambien: ["Remo en máquina"], url: "https://youtu.be/_FrrYQxA6kc", canal: "Renaissance Periodization"}
+    - {id: remo_bajo_convergente, nombre: "Remo bajo convergente", tambien: ["Remo convergente"], url: "https://youtu.be/9v_mOqTt5Ng", canal: "FITASTIC"}
+    - {id: encogimientos, nombre: "Encogimientos con mancuernas", tambien: ["Encogimientos de hombros"], url: "https://youtu.be/_t3lrPI6Ns4", canal: "Renaissance Periodization"}
+
+  "Bíceps y tríceps":
+    - {id: curl_w, nombre: "Curl con barra W", tambien: ["Curl bíceps barra W", "Curl W", "Curl de bíceps con barra W"], url: "https://youtu.be/cdmnvo3augg", canal: "Renaissance Periodization"}
+    - {id: curl_martillo, nombre: "Curl martillo", url: "https://youtu.be/XOEL4MgekYE", canal: "Renaissance Periodization"}
+    - {id: curl_martillo_cuerda, nombre: "Curl martillo en polea con cuerda", url: "https://youtu.be/V8AR3SGzboU", canal: "James Harrison"}
+    - {id: curl_mancuernas, nombre: "Curl con mancuernas", tambien: ["Curl alternado con mancuernas"], url: "https://youtu.be/iixND1P2lik", canal: "Renaissance Periodization"}
+    - {id: curl_inclinado, nombre: "Curl inclinado con mancuernas", tambien: ["Curl inclinado"], url: "https://youtu.be/aTYlqC_JacQ", canal: "Renaissance Periodization"}
+    - {id: curl_predicador, nombre: "Curl predicador", tambien: ["Curl en banco Scott"], url: "https://youtu.be/02TvQZiVdic", canal: "Men's Health"}
+    - {id: curl_polea, nombre: "Curl en polea baja", tambien: ["Curl en polea"], url: "https://youtu.be/rfRdD5PKrko", canal: "TurnFit"}
+    - {id: pushdown, nombre: "Tríceps pushdown en polea", tambien: ["Tríceps pushdown", "Pushdown"], url: "https://youtu.be/6Fzep104f0s", canal: "Renaissance Periodization"}
+    - {id: pushdown_cuerda, nombre: "Tríceps pushdown con cuerda", tambien: ["Pushdown con cuerda"], url: "https://youtu.be/-xa-6cQaZKY", canal: "Renaissance Periodization"}
+    - {id: ext_triceps_polea, nombre: "Extensión de tríceps sobre la cabeza en polea", tambien: ["Extensión de tríceps sobre la cabeza", "Tríceps tras nuca"], url: "https://youtu.be/1u18yJELsh0", canal: "Renaissance Periodization"}
+    - {id: ext_triceps_mancuerna, nombre: "Extensión de tríceps sobre la cabeza con mancuerna", tambien: ["Tríceps tras nuca con mancuerna"], url: "https://youtu.be/dxdr8iSRLA8", canal: "OPEX Fitness"}
+    - {id: press_frances, nombre: "Press francés con mancuernas", tambien: ["Press francés"], url: "https://youtu.be/m0nx3a5ePuE", canal: "Testosterone Nation"}
+    - {id: patada_triceps, nombre: "Patada de tríceps", url: "https://youtu.be/shoqcV-yVrg", canal: "Functional Bodybuilding"}
+
+  "Bandas y manguito rotador":
+    - {id: rot_ext_banda, nombre: "Rotación externa con banda", url: "https://youtu.be/fO9SE9fgne8", canal: "TrackActive"}
+    - {id: rot_ext_polea, nombre: "Rotación externa en polea", url: "https://youtu.be/GxDF2AYsI1Q", canal: "Physio Plus Fitness"}
+    - {id: iso_rot_ext_pared, nombre: "Isometría de rotación externa contra la pared", tambien: ["Isometría de rotación externa"], url: "https://youtu.be/K1OWFdhPbAg", canal: "OrthoIndy"}
+    - {id: band_pull_apart, nombre: "Band pull-apart", url: "https://youtu.be/MnDpmNYUjbc", canal: "Functional Bodybuilding"}
+    - {id: pull_apart_bajo, nombre: "Band pull-apart con brazos bajos", url: "https://youtu.be/3KYFu3dJvRQ", canal: "Clear Creek Chiropractic"}
+    - {id: pull_apart_supino, nombre: "Band pull-apart (palmas arriba)", tambien: ["Band pull-apart supino"], url: "https://youtu.be/v5cRY--6VMI", canal: "Totus Fitness"}
+    - {id: face_pull_banda, nombre: "Face pull con banda", tambien: ["Face pull"], url: "https://youtu.be/toHfpKStJ48", canal: "Onnit"}
+    - {id: serrato_punch, nombre: "Serrato punch con banda", tambien: ["Serrato punch"], url: "https://youtu.be/NkTWEsXgDlY", canal: "The Active Life"}
+    - {id: serrato_pared, nombre: "Serrato: deslizamiento en la pared", tambien: ["Deslizamiento en la pared con banda", "Wall slides"], url: "https://youtu.be/wHWHZ5FAksA", canal: "The Active Life"}
+    - {id: prone_iyt, nombre: "Prone IYT", tambien: ["IYT"], url: "https://youtu.be/aFtzZl4ySMo", canal: "[P]rehab"}
+    - {id: reverse_fly, nombre: "Reverse fly inclinado", tambien: ["Reverse fly", "Pájaros en banco inclinado"], url: "https://youtu.be/iCbVhDNpG-Y", canal: "Functional AF"}
+    - {id: posterior_polea, nombre: "Deltoides posterior en polea", tambien: ["Pájaros en polea"], url: "https://youtu.be/qz1OLup4W_M", canal: "Renaissance Periodization"}
+    - {id: monster_walk, nombre: "Monster walk con banda", tambien: ["Monster walk"], url: "https://youtu.be/snbNxUIUQPc", canal: "MedStar Health"}
+    - {id: pasos_laterales, nombre: "Pasos laterales con banda", tambien: ["Caminata lateral", "Lateral band walk"], url: "https://youtu.be/zT09KKiAJ0w", canal: "Functional Bodybuilding"}
+    - {id: clamshell, nombre: "Clamshell con banda", tambien: ["Clamshell"], url: "https://youtu.be/InAOx0qA9EE", canal: "OPEX Fitness"}
+    - {id: abduccion_cadera, nombre: "Abducción de cadera acostado de lado", tambien: ["Abducción cadera acostado de lado", "Abducción de cadera"], url: "https://youtu.be/s6lDpy4AO6w", canal: "E3 Rehab"}
+    - {id: iso_gluteo_pared, nombre: "Isométrico de glúteo contra la pared", tambien: ["Isométrico de glúteo", "Isométrico contra la pared"], url: "https://youtu.be/NIycWL3cZEE", canal: "Evolutio Sports Physio"}
+    - {id: tke, nombre: "TKE con banda", tambien: ["TKE", "Extensión terminal de rodilla"], url: "https://youtu.be/xdKm8PSX438", canal: "E3 Rehab"}
+
+  "Movilidad":
+    - {id: noventa_noventa, nombre: "90/90", tambien: ["Cadera 90/90", "Apertura de cadera: 90/90"], url: "https://youtu.be/m51AZSXMvEA", canal: "The Active Life"}
+    - {id: psoas, nombre: "Psoas en media rodilla", tambien: ["Estiramiento de psoas"], url: "https://youtu.be/mzPvzMivukw", canal: "Hospital for Special Surgery"}
+    - {id: couch, nombre: "Couch stretch", url: "https://youtu.be/QB42mpL30gM", canal: "CrossFit Affiliate Programming"}
+    - {id: figura_4, nombre: "Figura 4 acostado", tambien: ["Figura 4"], url: "https://youtu.be/SSbRKbeoFCs", canal: "E3 Rehab"}
+    - {id: paloma, nombre: "Paloma", tambien: ["Pigeon"], url: "https://youtu.be/AI5A1PRYX7E", canal: "YOGABODY"}
+    - {id: tobillo_pared, nombre: "Tobillo: rodilla a la pared", tambien: ["Movilidad tobillo contra pared", "Movilidad de tobillo"], url: "https://youtu.be/Y48sAE4m2Uc", canal: "Peak Physio"}
+    - {id: open_books, nombre: "Open books", tambien: ["Torácica: open books"], url: "https://youtu.be/EHZJns1bXPM", canal: "The Active Life"}
+    - {id: ext_toracica, nombre: "Extensión torácica con rodillo", url: "https://youtu.be/7CQc5JpyZso", canal: "E3 Rehab"}
+    - {id: gato_camello, nombre: "Gato-camello", tambien: ["Cat cow"], url: "https://youtu.be/LIVJZZyZ2qM", canal: "Dr. Dawn"}
+    - {id: nino_dorsal, nombre: "Postura del niño con dorsales", tambien: ["Child pose"], url: "https://youtu.be/2pkLUbN34GI", canal: "Functional Bodybuilding"}
+    - {id: mejor_estiramiento, nombre: "World's greatest stretch", tambien: ["El mejor estiramiento del mundo"], url: "https://youtu.be/-CiWQ2IvY34", canal: "Squat University"}
+    - {id: bisagra_baston, nombre: "Bisagra con bastón", tambien: ["Hip hinge con bastón"], url: "https://youtu.be/ctMrDzw8LYQ", canal: "Champion Physical Therapy"}
+    - {id: muneca, nombre: "Movilidad de muñeca", tambien: ["Movilidad de muñecas"], url: "https://youtu.be/r1HERKUN5Vw", canal: "The Active Life"}
+    - {id: sleeper, nombre: "Sleeper stretch", url: "https://youtu.be/HU6bdtdDess", canal: "PT Jon"}
