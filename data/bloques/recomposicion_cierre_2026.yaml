@@ -1,0 +1,194 @@
+# ═══════════════════════════════════════════════════════════════
+# CIERRE DE 2026 · SEMANA DEL 28 AL 30/12 (Luciano)
+# ═══════════════════════════════════════════════════════════════
+# Semana suelta entre el Bloque 4 (rearmado de diciembre) y el bloque de
+# enero. Decidido con el atleta el 28/12/2026, en una ronda de preguntas:
+#
+#   · Test de nivel 4 del glúteo (martes 22/12): aprobó los 4 puntos sin
+#     dolor. Vuelven saltos, trote, kipping (C2B y T2B) y fútbol: primero el
+#     entrenamiento del jueves, después el partido.
+#   · Días: 3, del lunes 28 al miércoles 30 → torso completo · pierna A ·
+#     pierna B.
+#   · Hombro: la descarga salió bien. Los dos press siguen con 2×20 kg y
+#     suman reps (hombro 3×10, banco 3×12) antes de volver a 22,5 kg.
+#   · Intensidad: en los WODs, más largos y más duros (10, 14 y 15 min), uno
+#     por día. Sin muscle-ups, snatch, HSPU ni handstand walk (hombro).
+#   · Notas cortas: pidió que la planilla no se llene de texto.
+#
+# De dónde salen las cargas (S3 del Bloque 4, antes de la descarga):
+#   curl W 10 kg/lado 3×14 · press sentado 22,5 kg 3×6 a RPE 10 (tope) ·
+#   banco 22,5 kg pesado, 1/10 al otro día · dominadas 4×6, cortas · remo
+#   convergente 47,5 kg/lado 4×10 · back squat 60 kg 4×6 · hip thrust 55 kg
+#   3×10 · RDL a una pierna 2×12,5 kg · split squat 2×17,5 kg · step-up
+#   lateral de 40 cm con 10 kg en el test.
+#
+# VARIANTE: 3 días → [TC, PA, PB] (lunes, martes y miércoles).
+# ═══════════════════════════════════════════════════════════════
+
+meta:
+  nombre: "Cierre de 2026"
+  atleta: "Luciano"
+  inicio: "2026-12-28"
+  tema: "arena"
+  total_semanas: 1
+  semana_deload: 0
+  nota_global: "Nivel 4 aprobado el 22/12: vuelven saltos, trote, kipping y fútbol · Glúteo y rodilla: hasta 2/10 y nada peor al otro día; si se pasa, cortás ese ejercicio · Unilateral: IZQ primero y una serie más · Muñequeras en lo que cargue la muñeca derecha · Sesión ≤ 1:15: si el reloj no da, se acorta el WOD · Lunes 28: peso y medidas en ayunas, piernas a 15 cm de la rótula · Días libres: caminata de 45-60 min y la mitad de los hidratos en la cena"
+  fases:
+    - "28 al 30/12 · nivel 4 + WODs largos"
+
+dias:
+
+  # ─────────────────────────────────────────────────────────────
+  # TC — lunes 28. Torso completo + WOD que no carga el hombro.
+  # ─────────────────────────────────────────────────────────────
+  TC:
+    titulo: "TORSO COMPLETO"
+    subtitulo: "Bíceps + Tracción + Empuje + Tríceps + WOD"
+    duracion: "~70 min"
+    secciones:
+      - header: "CALENTAMIENTO (~10 min)"
+        items:
+          - "Bici o remo suave — 3 min"
+          - "Manguito, 2 rondas:"
+          - "Reverse fly inclinado — 20 reps · liviano"
+          - "Rotación externa con banda a 0° — 15/lado"
+          - "Face pull con banda — 20 reps · tensión MUY baja"
+          - "Serrato punch con banda — 12 reps"
+          - "Prone IYT — 5 por letra"
+          - "Band pull-apart — 15 reps"
+          - "Colgado activo en barra — 15 s"
+
+      - header: "1 · CURL W + PRESS · superserie, desc 1:15"
+        ejercicios:
+          - nombre: "Curl bíceps barra W"
+            nota: "2s bajando"
+            semanas: ["10 kg/lado · 3×15"]
+          - nombre: "Press de hombro sentado (2 db)"
+            nota: "espalda en el rack · si está ocupado, de pie"
+            semanas: ["2×20 kg · 3×10"]
+
+      - header: "2 · DOMINADAS · desc 1:30"
+        ejercicios:
+          - nombre: "Dominada estricta"
+            nota: "2s bajando · 2 en reserva"
+            semanas: ["4×5"]
+
+      - header: "3 · REMO + PRESS PLANO · superserie, desc 1:15"
+        ejercicios:
+          - nombre: "Remo bajo convergente (máquina)"
+            nota: "ocupada: remo en polea"
+            semanas: ["50 kg/lado · 3×10"]
+          - nombre: "Press plano con mancuernas (agarre neutro)"
+            nota: "en banco · codos a 45°"
+            semanas: ["2×20 kg · 3×12"]
+
+      - header: "4 · TRÍCEPS + CORE · superserie, desc 1:00"
+        ejercicios:
+          - nombre: "Extensión de tríceps sobre la cabeza (polea)"
+            nota: "ocupada: 1 mancuerna de 20 kg"
+            semanas: ["20 kg · 3×12"]
+          - nombre: "Pallof press con banda"
+            nota: "el tronco no rota"
+            semanas: ["3×10/lado"]
+
+      - header: "WOD · 10 min"
+        ejercicios:
+          - nombre: "AMRAP 10'"
+            nota: "si la rodilla se queja, burpee sin salto"
+            semanas: ["15 cal bici + 8 burpees + 15 sit-ups"]
+
+      - header: "CIERRE · manguito"
+        items:
+          - "Rotación externa en polea — 1×20/lado · liviano"
+
+      - header: "REGISTRAR"
+        items:
+          - "Reps del press y del banco · rondas del WOD · hombro al otro día (0-10)"
+
+  # ─────────────────────────────────────────────────────────────
+  # PA — martes 29. Isquio fresco, sentadilla, unilateral y WOD con trote.
+  # ─────────────────────────────────────────────────────────────
+  PA:
+    titulo: "PIERNA A"
+    subtitulo: "Rodilla + Isquio + Sentadilla + Unilateral + WOD"
+    duracion: "~70 min"
+    secciones:
+      - header: "CALENTAMIENTO (~10 min)"
+        items:
+          - "Bici progresiva — 4 min"
+          - "TKE con banda — 2×15/lado"
+          - "Monster walk con banda media — 2×10 pasos/lado"
+          - "Dead bug — 2×10/lado"
+          - "Saltitos a dos piernas — 2×15 · suaves"
+
+      - header: "FUERZA"
+        ejercicios:
+          - nombre: "Curl femoral unilateral"
+            nota: "3s bajando · misma carga en las dos"
+            semanas: ["IZQ 3×10 / DER 2×10"]
+          - nombre: "Back squat"
+            nota: "3s bajando · desc 2:00 · arriba sin trabar"
+            semanas: ["62,5 kg · 4×6 · RPE 7-8"]
+          - nombre: "Step-up lateral (cajón de 40 cm)"
+            nota: "bajá en 3s"
+            semanas: ["12,5 kg · IZQ 3×8 / DER 2×8"]
+
+      - header: "WOD · 14 min"
+        ejercicios:
+          - nombre: "AMRAP 14'"
+            nota: "si duele o no hay dónde correr: 250 m de remo"
+            semanas: ["200 m de trote + 8 T2B + 12 KB swings (24 kg)"]
+
+      - header: "REGISTRAR"
+        items:
+          - "Rondas del WOD · RPE del back squat · rodilla y glúteo al otro día (0-10)"
+
+  # ─────────────────────────────────────────────────────────────
+  # PB — miércoles 30. Cadera, bisagra, split squat y el WOD más largo.
+  # ─────────────────────────────────────────────────────────────
+  PB:
+    titulo: "PIERNA B"
+    subtitulo: "Glúteo + Cadera + Bisagra + Split squat + WOD"
+    duracion: "~70 min"
+    secciones:
+      - header: "CALENTAMIENTO (~10 min)"
+        items:
+          - "Bici progresiva — 4 min"
+          - "TKE con banda — 2×15/lado"
+          - "Abducción de cadera acostado de lado — 2×12 · banda en los tobillos, IZQ primero"
+          - "Saltos laterales — 2×10 · suaves"
+
+      - header: "1 · HIP THRUST + PLANCHA LATERAL · superserie, desc 1:15"
+        ejercicios:
+          - nombre: "Hip thrust"
+            nota: "2s arriba"
+            semanas: ["60 kg · 3×10"]
+          - nombre: "Plancha lateral"
+            nota: "IZQ primero · cadera alta"
+            semanas: ["3×40 s/lado"]
+
+      - header: "2 · BISAGRA + SPLIT SQUAT"
+        ejercicios:
+          - nombre: "RDL a una pierna (2 mancuernas)"
+            nota: "3s bajando · pelvis quieta"
+            semanas: ["2×15 kg · IZQ 3×8 / DER 2×8"]
+          - nombre: "Split squat con mancuernas"
+            nota: "3s bajando · torso erguido"
+            semanas: ["2×17,5 kg · IZQ 3×10 / DER 2×10"]
+
+      - header: "WOD · 15 min"
+        ejercicios:
+          - nombre: "Por tiempo, tope 15'"
+            nota: "si la técnica del clean se rompe, 40 kg"
+            semanas: ["5 rondas de 12 cal bici + 8 C2B + 8 power cleans (50 kg) + 20 saltos de soga"]
+
+      - header: "REGISTRAR"
+        items:
+          - "Tiempo del WOD · reps de la IZQ en el split · rodilla y glúteo al otro día (0-10)"
+
+variantes:
+  3:
+    dias: [TC, PA, PB]
+    descripcion: "Torso completo · Pierna A · Pierna B (lunes 28, martes 29 y miércoles 30)"
+
+variante_default: 3

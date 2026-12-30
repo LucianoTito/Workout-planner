@@ -1,0 +1,187 @@
+# ═══════════════════════════════════════════════════════════════
+# DESCARGA POST-CICLO — 1 SEMANA (Brisa) · inicio 07/12/2026
+# ═══════════════════════════════════════════════════════════════
+# Cierra el ciclo 2026-10 (recomposición oct-dic) y abre el 2026-12
+# (definición dic-feb, desde el 14/12).
+#
+# Objetivo: disipar la fatiga de las dos semanas de tests (S7 y S8) sin perder
+# patrones ni skills, cerrar el test que faltaba (RM de Hip Thrust) y tomar las
+# medidas de inicio del ciclo nuevo en condiciones limpias.
+#
+# Reglas de la semana:
+#   - Todo a RPE 5-6, nada al fallo.
+#   - Fuerza al 60% de los RM nuevos (FS 91 · Sumo 105 · BS 100), 3x3.
+#   - C&J técnico al ~54% del RM nuevo (65 kg), con push jerk.
+#   - Pacing al ~90% del crucero nuevo (52 → 47 RPM), igual proporción que la S4.
+#   - Máximo 2 WODs, cortos (≤12') y a RPE 6. Ninguno el día del test ni el de pacing.
+#   - Planta del pie: sin corridas largas ni saltos repetidos.
+#
+# DÍA 1: test de RM de Hip Thrust (vigente: 160 kg, del 05/10/2026). Con el
+# resultado, actualizar:
+#   config/atletas/novia.yaml  → rm.hip_thrust
+#   data/historial/novia.yaml  → período 2026-12 (hip_thrust)
+# y regenerar las 8 semanas del ciclo 2026-12 (el hip thrust va por % RM).
+#
+# Cargas literales (carril de bloques): no dependen del perfil del atleta.
+# ═══════════════════════════════════════════════════════════════
+
+meta:
+  nombre: "Descarga post-ciclo · Diciembre"
+  atleta: "Brisa"
+  inicio: "2026-12-07"
+  tema: "rosa"
+  total_semanas: 1
+  semana_deload: 1
+  nota_global: "Semana de descarga: todo a RPE 5-6, nada al fallo · El Día 1 cierra el ciclo con el test de RM de Hip Thrust · Días libres: caminata en Zona 2 de 45-60' · Si molesta la planta del pie: sin saltos ni corridas, reemplazar por Assault Bike · Medición de inicio del ciclo nuevo: el día siguiente al Día 4, en ayunas (protocolo en el Día 4)."
+  fases:
+    - "Descarga + cierre de ciclo"
+
+dias:
+
+  # ─────────────────────────────────────────────────────────────
+  A:
+    titulo: "DÍA 1"
+    subtitulo: "CIERRE DE CICLO · Test RM Hip Thrust"
+    duracion: "~60 min"
+    secciones:
+      - header: "ENTRADA EN CALOR (10')"
+        items:
+          - "5' Assault Bike suave"
+          - "Monster walk con banda 2x10 por lado"
+          - "Glute bridge 2x15"
+          - "Apertura de cadera: 90/90 2x6"
+
+      - header: "MUSCULACIÓN"
+        items:
+          - "Hip Thrust — ¡Testeo de 1 RM Absoluto! (RM actual: 160 kg)"
+          - "Aproximación: 60x8 · 100x5 · 120x3 · 140x1 · 150x1"
+          - "1er intento: 160 kg (igualar el RM) · después saltos de 5 kg y, cerca del tope, de 2,5 kg (Descanso 3')"
+          - "Mismo banco y mismo criterio de rep válida que en octubre"
+          - "Si aparece el tirón de glúteo: cortar, vale el último intento limpio"
+
+      - header: "CIERRE (sin WOD)"
+        items:
+          - "10' Zona 2 en Assault Bike (42-44 RPM, solo nariz)"
+          - "Elongación de cadera"
+
+  # ─────────────────────────────────────────────────────────────
+  B:
+    titulo: "DÍA 2"
+    subtitulo: "FUERZA TÉCNICA · C&J + sentadilla y bisagra livianas"
+    duracion: "~65 min"
+    secciones:
+      - header: "CORE"
+        items:
+          - "2 Rounds"
+          - "10 Dead bug con disco"
+          - "20\"/20\" Side Plank"
+
+      - header: "MOVILIDAD · cadera y tobillo (8')"
+        items:
+          - "90/90 transiciones 2x6"
+          - "Cossack squat 2x5 por lado"
+          - "Tobillo: rodilla a la pared 2x10 por lado"
+
+      - header: "SKILL CLEAN & JERK (TÉCNICO)"
+        items:
+          - "Footwork de split jerk con barra sola 3x3 · pies rápidos"
+        ejercicios:
+          - nombre: "C&J técnico"
+            nota: "push jerk; foco: salir más bajo del piso y dip vertical"
+            semanas: ["4 rondas: 1 Clean + 1 Push Jerk · 35 kg (~54%) · RPE 5 · desc 90\""]
+
+      - header: "MUSCULACIÓN"
+        ejercicios:
+          - nombre: "Front Squat"
+            semanas: ["3x3 al 60% RM (55 kg)"]
+          - nombre: "Sumo Deadlift"
+            semanas: ["3x3 al 60% RM (62,5 kg)"]
+
+      - header: "WOD"
+        items:
+          - "WOD corto: máximo 12' · RPE 6"
+          - "Sin barra pesada, sin corridas largas ni saltos repetidos"
+
+  # ─────────────────────────────────────────────────────────────
+  C:
+    titulo: "DÍA 3"
+    subtitulo: "GIMNASIA + PACING · C2B · Ring Dips · Assault Bike"
+    duracion: "~55 min"
+    secciones:
+      - header: "ESTABILIDAD"
+        items:
+          - "2 Rounds"
+          - "30 Mts Suitcase Carry con Kb por lado"
+          - "10 Pallof press con banda por lado"
+
+      - header: "SKILL PULL-UPS & C2B"
+        items:
+          - "3 Rondas: 4 Kipping Swings + 2 Hip-to-Bar + 2 C2B técnicos (Descanso 1:30)"
+          - "Foco: subir la cadera a la barra con los brazos estirados"
+
+      - header: "TREN SUPERIOR"
+        items:
+          - "Ring Dips: 3 x 3 estrictos (Descanso 1:30)"
+          - "Pull-ups estrictos: 3 x 3"
+          - "Presentación del bloque nuevo: nada al fallo"
+
+      - header: "PACING"
+        items:
+          - "Formato: EMOM 16 min"
+          - "Min Impares: 30\" Trabajo / 30\" Rest"
+          - "Min Pares: 30\" Pedaleo suave / 30\" Rest"
+          - "Métrica: 47 RPM en trabajo (~90% del crucero nuevo: 52)"
+
+      - header: "CIERRE (sin WOD)"
+        items:
+          - "5' movilidad de hombros y dorsales"
+
+  # ─────────────────────────────────────────────────────────────
+  D:
+    titulo: "DÍA 4"
+    subtitulo: "FUERZA LIVIANA · HSW + Pliometría + Accesorios"
+    duracion: "~65 min"
+    secciones:
+      - header: "CORE"
+        items:
+          - "2 Rounds"
+          - "20\" Hollow Hold"
+          - "10 Buenos días con barra (liviana)"
+
+      - header: "SKILL HSW"
+        items:
+          - "3 x 30\" Wall-facing Hold + 3 Kick-ups con 3-4 metros (Descanso 1:30)"
+          - "Respirar en cada paso: si va en apnea, cortar el tramo"
+
+      - header: "PLIOMETRÍA"
+        items:
+          - "Seated Box Jump 3x3"
+          - "Altura: cajón de 50 cm, sin disco"
+          - "Foco: aterrizaje suave · si molesta la planta del pie, se saca"
+
+      - header: "MUSCULACIÓN"
+        ejercicios:
+          - nombre: "Back Squat"
+            semanas: ["3x3 al 60% RM (60 kg)"]
+
+      - header: "ACCESORIOS"
+        ejercicios:
+          - nombre: "B-Stance RDL c/ Mancuernas"
+            semanas: ["2x8/pierna · RPE 6"]
+          - nombre: "Copenhague Plank"
+            semanas: ["2x8/pierna · sin peso"]
+
+      - header: "WOD"
+        items:
+          - "WOD corto: máximo 12' · RPE 6"
+          - "Sin barra pesada, sin corridas largas ni saltos repetidos"
+
+      - header: "MEDICIÓN (día siguiente, en ayunas)"
+        items:
+          - "Al despertar, después de ir al baño, antes de comer, tomar agua o entrenar"
+          - "Balanza: mismo piso firme, descalza y con los pies secos"
+          - "Bioimpedancia: sirve la tendencia, no el número exacto"
+          - "Cinta: la misma persona en todo el ciclo"
+          - "Muslo: a una distancia fija de la rótula (anotarla), no en la parte más ancha"
+          - "Si hay SPM o retención, anotarlo: esa medición no se compara"
+          - "En el ciclo: peso 3 mañanas por semana y se compara el promedio semanal"

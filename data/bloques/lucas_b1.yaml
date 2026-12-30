@@ -1,0 +1,361 @@
+# ═══════════════════════════════════════════════════════════════
+# BLOQUE 1 · BASE HÍBRIDA — 4 SEMANAS (Lucas)
+# ═══════════════════════════════════════════════════════════════
+# Inicio: lunes 30/11/2026. Re-test: lunes 28 y martes 29/12 (fuera del bloque).
+# Objetivo: bajar grasa y ganar músculo + base aeróbica.
+#
+# ESTADO (21/12): S1 ya se entregó y se hizo con la versión anterior de este archivo
+# (press militar con mancuernas, cajón de 40 cm, sin movilidad de cadera). Lo que
+# está acá es el plan VIGENTE desde S4: si se re-renderiza S1, S2 o S3, salen con
+# esta versión (remo en máquina, press de piso y press francés en todas las semanas).
+# S2 (cerrada el 14/12), S3 (15 al 20/12) y S4 (arranca el 21/12, 3 días) ya están
+# armadas con el seguimiento.
+# Cambios desde S2, decididos con el seguimiento de S1 (cuestionario del 8/12):
+#   · Lumbar (costado derecho; 6-7/10 en el step-up con 15 kg): step-up y búlgara
+#     más livianos, cajón de 30-40 cm como máximo y 5 min de movilidad de cadera al
+#     inicio del Inferior. El dolor lumbar se REGISTRA (0-10); no hay regla de corte.
+#   · Hombro: el press militar con mancuernas pasa a landmine press de pie, a una mano.
+#   · Cargas de partida escritas en cada línea (+5 kg en sentadilla, jalón y rumano).
+#   · Semana corta = Inferior · Superior · Full body, sin Puente y sin Zona 2 extra.
+#   · Metcons: los escribe Luciano (LALIWOD) y van semana por semana en la sección
+#     METCON. Los "PENDIENTE" se reemplazan antes de generar esa semana.
+#   · Se copió lo que Luciano editó a mano en la planilla de S1: curl martillo en lugar
+#     del press de pecho en máquina, farmer carry de 40 m y modalidades de la Zona 2 en
+#     el Puente, curl femoral sin "sentado", opción 2 en la elevación lateral del Full body.
+#   · Se copió lo que Luciano editó a mano en la planilla de S2 (11/12): hip thrust en
+#     máquina en lugar de con barra, landmine press arrodillado en lugar de de pie y curl
+#     en polea baja en lugar de la elevación lateral en la superserie del hombro (Full body).
+#
+# CAMBIOS DE S3 (seguimiento de S2, 15/12). Lucas anotó, en la última serie:
+#   sentadilla 90 kg (8-8-6-6) RIR 2 · búlgara 12,5 kg × 8 RIR 2 · step-up 10 kg × 8 RIR 2
+#   (con un cajón de 60 cm, aunque la regla era 30-40) · jalón 60 kg × 10 RIR 3 ·
+#   press plano 20 kg × 8 RIR 3 · rumano 70 kg × 8 RIR 3 · landmine barra + disco de
+#   15 kg × 10 RIR 3. Lumbar 2-3/10 durante y 0/10 a la mañana siguiente; la movilidad
+#   de cadera le sirvió. Hombro: 3/10 sobre todo en la primera serie del landmine y en
+#   las flexiones del metcon ("no fue alarmante"); 1/10 en la primera serie del press plano.
+#   Remo, hip thrust, goblet y remo a una mano (17,5 y 20 kg): "se sintió liviano".
+#   · Suben: jalón 65 kg, rumano 75 kg, remo con pecho apoyado y remo a una mano 20 kg,
+#     hip thrust 20 kg por lado y goblet 22,5 kg (se asumió liviano en los cuatro).
+#   · Se repiten: sentadilla 90 kg (buscar las 8 reps en las 4 series), búlgara 12,5 kg
+#     (buscar 10 reps), step-up 10 kg con el cajón de 30-40 cm, press plano 20 kg (más
+#     reps antes de subir) y landmine con barra + disco de 15 kg, ahora a RIR 2.
+#
+# CAMBIOS DE S4 (seguimiento de S3, 21/12). Lucas anotó, en la última serie:
+#   sentadilla 90 kg × 8 (2 series) y 100 kg × 6 y × 8 RIR 1 · búlgara 12,5 kg × 8-10 RIR 2 ·
+#   step-up 2 series con 10 kg y 1 con 12,5 kg, otra vez con el cajón de 60 cm · lumbar
+#   3/10 ("no fue significativo") y 0 al día siguiente. Superior y Full body: según
+#   Luciano, cumplió todo con RIR 2 (sin reps). Press plano: le duele; el press de piso no.
+#   Face pull con banda: muy liviano. Elevación lateral: llega a 12 reps, no a 20, sin molestia.
+#   Lucas le mostró a Luciano dónde le molesta el hombro: se cuida todo lo de hombro.
+#   · Landmine press → remo sentado en máquina de discos, a dos manos, agarre neutro
+#     (preventivo, decidido por Luciano). La superserie del Full body pasa a espalda + bíceps.
+#   · Press plano con mancuernas → press de piso con mancuernas.
+#   · Face pull con banda → press francés con mancuernas (tríceps: el grupo con menos
+#     volumen del bloque). Es nuevo: RIR 2 en S4.
+#   · Cajón del step-up: se mantiene 30-40 cm (lo confirmó Luciano).
+#   · Cargas: sentadilla 100 kg y step-up 12,5 kg. Lo de Superior y Full body repite la
+#     carga de S3; si Lucas llegó al tope de reps en todas las series, sube un escalón.
+#
+# TEXTO CORTO (28/12): se copió cómo dejó Luciano la planilla de la S4 y se siguió con el mismo
+# criterio en el resto: ejercicio, series, RIR, carga, tempo, descanso y, si hace falta, una
+# regla de dolor. La técnica está en el video de cada ejercicio. Lo que ya no se imprime:
+#   · Sentadilla: agarre ancho; si sostener la barra molesta el hombro IZQ, goblet con talones
+#     sobre un disco. Goblet: 2 s abajo (movilidad), rodillas hacia adelante.
+#   · Remos: pausa de 1 s atrás; si molesta el hombro IZQ, cortar cuando el codo llega al
+#     costado del cuerpo.
+#   · Press de piso: agarre neutro, codos a ~45°, 1 s con los tríceps apoyados.
+#     Press francés: agarre neutro, codos fijos apuntando al techo.
+#   · Elevación lateral: a una mano, hasta la altura del hombro; sin polea libre, banda anclada
+#     abajo del lado contrario. Curl predicador: extensión completa, sin rebote.
+#   · Rotación externa: toalla bajo el codo, empezando por la IZQ.
+#   · Metcon del Superior: ritmo sostenido, no a fondo.
+#
+# HOMBRO IZQUIERDO:
+#   · Regla: hasta 3/10 de dolor durante el ejercicio y, a la mañana siguiente,
+#     igual que antes de entrenar. Si no se cumple: bajar carga o rango.
+#   · FUERA este mes: press banca y press militar con barra, fondos, flexiones,
+#     curl inclinado (lleva el brazo atrás), olímpicos, kipping, burpees,
+#     wall balls, thrusters y todo lo que vaya por encima de la cabeza.
+#     Desde S4 también el landmine press (sacado de forma preventiva el 21/12) y el
+#     press plano con mancuernas (pasa a press de piso).
+#     (En los metcons de S2 Luciano programó burpees, American swing y flexiones, y Lucas
+#     anotó 3/10 en las flexiones del Full body. Los metcons van aparte, a cargo de Luciano.)
+#     (En el metcon de S1 Luciano programó wall balls de 9 kg y no molestaron. Si
+#     vuelven a entrar, que sea una decisión explícita: ajustar el test de gestos
+#     prohibidos en tests/test_bloque_lucas_b1.py.)
+#   · Empuje: solo press de piso con mancuernas, agarre neutro.
+#   · Trabajo de manguito en CADA calentamiento.
+#
+# Diseño:
+#   - Sin descarga: 4 semanas de carga y re-test al final.
+#   - S1 = calibración (RIR 3): Lucas elige y anota sus cargas.
+#     S2: RIR 2 en todo, salvo lo nuevo o liviano por la lumbar (búlgara, step-up,
+#     landmine press): RIR 3 · S3-S4: básicos RIR 2, aislamiento RIR 1
+#     (salvo el press francés, nuevo en S4: RIR 2).
+#   - Doble progresión: tope de reps en todas las series al RIR indicado → sube el peso.
+#   - Primero pesas, después cardio (Zona 2 o metcon). Cardio ≈ 30 %.
+#   - Inferior: búlgara + step-up lateral (el step-up reemplaza a los gemelos).
+#     En reconstruccion.yaml el split squat quedó afuera por pisar el patrón del
+#     step-up lateral; acá conviven a pedido. Si sobra volumen, el step-up pasa al jueves.
+#   - Fin de semana libre: caminata, trote suave y pádel.
+#
+# VARIANTES:
+#   4 días → [INF, SUP, PUENTE, FULL]    lun · mar · mié · jue   ← default
+#   3 días → [INF, SUP, FULL]            semana corta (feriados, gimnasio cerrado, fiestas):
+#            se cae el PUENTE y NO se suma Zona 2 extra (el Inferior conserva sus 25 min).
+#            Usa los mismos días que la de 4: no hay nada para copiar ni mantener doble.
+# ═══════════════════════════════════════════════════════════════
+
+meta:
+  nombre: "Bloque 1 · Base híbrida"
+  atleta: "Lucas"
+  inicio: "2026-11-30"
+  tema: "arena"
+  total_semanas: 4
+  semana_deload: 0
+  nota_global: "Hombro IZQ: hasta 3/10 de dolor y, a la mañana siguiente, igual que antes; si no, bajá carga o rango · RIR = reps que te quedan en reserva: ajustá la carga para quedar ahí · Si llegás al tope de reps en todas las series, la semana siguiente subí el peso · Primero pesas, después cardio · Anotá carga, reps y RIR en NOTAS"
+  fases:
+    - "Calibración"
+    - "Progresión 1"
+    - "Progresión 2"
+    - "Cierre (semana de fiestas)"
+
+dias:
+
+  # ─────────────────────────────────────────────────────────────
+  INF:
+    titulo: "INFERIOR A"
+    subtitulo: "Cuádriceps + Zona 2"
+    duracion: "~85-90 min"
+    secciones:
+      - header: "CALENTAMIENTO · cadera + hombro (~15 min)"
+        items:
+          - "Bici o remo suave — 5 min"
+          - "Psoas en media rodilla — 2×30s/lado"
+          - "Figura 4 acostado — 2×30s/lado"
+          - "90/90 con rotaciones — 8/lado"
+          - "Rotación externa con banda a 0° — 2×15/lado · tensión baja"
+          - "Band pull-apart con brazos bajos — 2×15"
+          - "Isometría de rotación externa contra la pared — 2×30s/lado"
+          - "Serrato: deslizamiento en la pared con banda — 2×10 · sin dolor"
+          - "1-2 series de aproximación del primer ejercicio"
+
+      - header: "1 · FUERZA · sentadilla"
+        ejercicios:
+          - nombre: "Sentadilla con barra (back squat)"
+            nota: "desc 2:30"
+            semanas: ["4×6-8 · RIR 3 · calibración: anotá la carga", "4×6-8 · RIR 2 · arrancá con 95 kg", "4×6-8 · RIR 2 · arrancá con 90 kg · buscá las 8 reps en las 4 series", "4×6-8 · RIR 2 · arrancá con 100 kg · buscá 6-8 reps en las 4 series"]
+
+      - header: "2 · UNILATERAL"
+        ejercicios:
+          - nombre: "Búlgara con mancuernas"
+            nota: "desc 1:30"
+            semanas: ["3×8-10/pierna · RIR 3", "3×8-10/pierna · RIR 3 · arrancá con 12 kg por mancuerna", "3×8-10/pierna · RIR 2 · arrancá con 12,5 kg por mancuerna · buscá llegar a 10 reps", "3×8-10/pierna · RIR 2 · arrancá con 12,5 kg por mancuerna"]
+          - nombre: "Step-up lateral (cajón · db)"
+            nota: "bajá en 2-3s · desc 1:00"
+            semanas: ["3×8/pierna · RIR 3 · cajón de 40 cm", "3×8/pierna · RIR 3 · arrancá con 10 kg · cajón de 30-40 cm, no más alto", "3×8-10/pierna · RIR 2 · arrancá con 10 kg · cajón de 30-40 cm, no más alto", "3×8-10/pierna · RIR 2 · arrancá con 12,5 kg · cajón de 30-40 cm, no más alto"]
+
+      - header: "3 · AISLAMIENTO"
+        items:
+          - "Superserie · desc 1:30"
+        ejercicios:
+          - nombre: "Extensión de cuádriceps"
+            nota: "1s arriba · bajá controlado"
+            semanas: ["3×10-15 · RIR 3", "3×10-15 · RIR 2", "3×10-15 · RIR 1", "3×10-15 · RIR 1"]
+          - nombre: "Curl femoral"
+            nota: "bajá en 2-3s"
+            semanas: ["3×10-12 · RIR 3", "3×10-12 · RIR 2", "3×10-12 · RIR 1", "3×10-12 · RIR 1"]
+
+      - header: "4 · CORE"
+        ejercicios:
+          - nombre: "Pallof press en polea"
+            semanas: ["3×10/lado", "3×10/lado", "3×12/lado", "3×12/lado"]
+
+      - header: "CARDIO · Zona 2"
+        items:
+          - "Bici o remo — 25 min · ritmo de charla · o 1 h de caminata"
+
+      - header: "REGISTRAR"
+        items:
+          - "Carga y reps · dolor lumbar (0-10) · lumbar y hombro al día siguiente"
+
+  # ─────────────────────────────────────────────────────────────
+  SUP:
+    titulo: "SUPERIOR A"
+    subtitulo: "Tirón + empuje sin dolor + metcon"
+    duracion: "~75-80 min"
+    secciones:
+      - header: "CALENTAMIENTO · hombro (~10 min)"
+        items:
+          - "Bici o remo suave — 5 min"
+          - "Rotación externa con banda a 0° — 2×15/lado · tensión baja"
+          - "Band pull-apart con brazos bajos — 2×15"
+          - "Isometría de rotación externa contra la pared — 2×30s/lado"
+          - "Serrato: deslizamiento en la pared con banda — 2×10 · sin dolor"
+          - "1-2 series de aproximación del primer ejercicio"
+
+      - header: "1 · TIRÓN"
+        ejercicios:
+          - nombre: "Jalón al pecho, agarre neutro"
+            nota: "desc 1:30"
+            semanas: ["4×8-10 · RIR 3 · calibración: anotá la carga", "4×8-10 · RIR 2 · arrancá con 60 kg", "4×8-10 · RIR 2 · arrancá con 65 kg", "4×8-10 · RIR 2 · arrancá con 65 kg (o 70)"]
+          - nombre: "Remo con pecho apoyado (máquina o banco inclinado con mancuernas)"
+            nota: "desc 1:30"
+            semanas: ["4×8-12 · RIR 3", "4×8-12 · RIR 2 · arrancá con 17,5 kg por mancuerna", "4×8-12 · RIR 2 · arrancá con 20 kg por mancuerna", "4×8-12 · RIR 2 · arrancá con 20 kg por mancuerna"]
+
+      - header: "2 · EMPUJE SIN DOLOR"
+        ejercicios:
+          # Desde S4 (21/12): en lugar del press plano, que le dolía (el de piso no).
+          - nombre: "Press de piso con mancuernas"
+            nota: "desc 2:00 · si el hombro pasa de 3/10: bajá el peso"
+            semanas: ["3×8-12 · RIR 3", "3×8-12 · RIR 2 · arrancá con 20 kg por mancuerna", "3×8-12 · RIR 2 · arrancá con 20 kg por mancuerna", "3×8-12 · RIR 2 · arrancá con 20 kg por mancuerna"]
+
+      - header: "3 · TRÍCEPS + HOMBRO"
+        items:
+          - "Superserie · desc 1:00"
+        ejercicios:
+          # Desde S4 (21/12): en lugar del face pull con banda, que le quedaba liviano.
+          - nombre: "Press francés con mancuernas, acostado en el banco"
+            nota: "si molesta el hombro: bajá el peso"
+            semanas: ["3×10-12 · RIR 3", "3×10-12 · RIR 2", "3×10-12 · RIR 1", "3×10-12 · RIR 2"]
+          - nombre: "Elevación lateral cruzada en polea baja"
+            semanas: ["3×12-20/brazo · RIR 3", "3×12-20/brazo · RIR 2", "3×12-20/brazo · RIR 1", "3×12-20/brazo · RIR 1"]
+
+      - header: "4 · BÍCEPS + TRÍCEPS"
+        items:
+          - "Superserie · desc 1:00"
+        ejercicios:
+          - nombre: "Curl predicador con barra W (en el banco inclinado)"
+            nota: "bajá en 2-3s"
+            semanas: ["3×10-12 · RIR 3", "3×10-12 · RIR 2", "3×10-12 · RIR 1", "3×10-12 · RIR 1"]
+          - nombre: "Tríceps pushdown en polea"
+            semanas: ["3×10-15 · RIR 3", "3×10-15 · RIR 2", "3×10-15 · RIR 1", "3×10-15 · RIR 1"]
+
+      # El metcon lo escribe Luciano (LALIWOD): una línea por semana.
+      # S1 queda como se programó en el bloque original (en la planilla Luciano lo cambió a mano).
+      - header: "METCON"
+        ejercicios:
+          - nombre: "Metcon"
+            semanas:
+              - "AMRAP 12 min: 12 cal remo · 10 kettlebell swing ruso (hasta el pecho) · 30 m farmer carry"
+              - "PENDIENTE: lo escribe Luciano (LALIWOD)"
+              - "PENDIENTE: lo escribe Luciano (LALIWOD)"
+              - "PENDIENTE: lo escribe Luciano (LALIWOD)"
+
+      - header: "REGISTRAR"
+        items:
+          - "Carga y reps · resultado del metcon · dolor de hombro (0-10) en el press, en el metcon y al día siguiente"
+
+  # ─────────────────────────────────────────────────────────────
+  PUENTE:
+    titulo: "PUENTE"
+    subtitulo: "Zona 2 + core + movilidad + hombro"
+    duracion: "~70 min"
+    secciones:
+      - header: "ZONA 2 · trabajo continuo"
+        ejercicios:
+          - nombre: "Bici o remo"
+            nota: "ritmo de charla · o 10 min de cada una: bici, remo, caminadora y Sky"
+            semanas: ["40 min", "40 min", "40 min", "40 min"]
+
+      - header: "CORE · circuito (3 rondas)"
+        items:
+          - "Dead bug — 10/lado"
+          - "Farmer carry — 40 m"
+          - "Bird dog — 8/lado"
+        ejercicios:
+          - nombre: "Plancha lateral"
+            nota: "si molesta el hombro IZQ: de rodillas"
+            semanas: ["30s/lado", "35s/lado", "40s/lado", "40s/lado"]
+
+      - header: "MOVILIDAD (~10 min)"
+        items:
+          - "Cadera 90/90 — 2×8/lado"
+          - "Tobillo: rodilla a la pared — 2×10/lado"
+          - "Torácica: open books — 2×8/lado"
+          - "Todo en rango sin dolor"
+
+      - header: "HOMBRO"
+        items:
+          - "Rotación externa con banda a 0° — 3×15/lado"
+          - "Isometría de rotación externa contra la pared — 3×30s/lado"
+
+      - header: "REGISTRAR"
+        items:
+          - "Watts, RPM o ritmo promedio de la Zona 2"
+
+  # ─────────────────────────────────────────────────────────────
+  FULL:
+    titulo: "FULL BODY B"
+    subtitulo: "Bisagra + empuje/tirón + metcon"
+    duracion: "~75 min"
+    secciones:
+      - header: "CALENTAMIENTO · hombro (~10 min)"
+        items:
+          - "Bici o remo suave — 5 min"
+          - "Rotación externa con banda a 0° — 2×15/lado · tensión baja"
+          - "Band pull-apart con brazos bajos — 2×15"
+          - "Isometría de rotación externa contra la pared — 2×30s/lado"
+          - "Serrato: deslizamiento en la pared con banda — 2×10 · sin dolor"
+          - "1-2 series de aproximación del primer ejercicio"
+
+      - header: "1 · BISAGRA"
+        ejercicios:
+          - nombre: "Peso muerto rumano"
+            nota: "bajá en 2-3s · desc 2:30"
+            semanas: ["3×6-8 · RIR 3 · calibración: anotá la carga", "3×6-8 · RIR 2 · arrancá con 65 kg", "3×6-8 · RIR 2 · arrancá con 75 kg", "3×6-8 · RIR 2 · arrancá con 75 kg"]
+
+      - header: "2 · PIERNA"
+        items:
+          - "Superserie · desc 1:30"
+        ejercicios:
+          - nombre: "Hip thrust en máquina"
+            nota: "pausa de 1s arriba"
+            semanas: ["3×8-12 · RIR 3", "3×8-12 · RIR 2 · arrancá con 17,5 kg por lado", "3×8-12 · RIR 2 · arrancá con 20 kg por lado", "3×8-12 · RIR 2 · arrancá con 20 kg por lado"]
+          - nombre: "Goblet squat con talones sobre un disco"
+            semanas: ["3×10-12 · RIR 3", "3×10-12 · RIR 2 · arrancá con 20 kg", "3×10-12 · RIR 2 · arrancá con 22,5 kg", "3×10-12 · RIR 2 · arrancá con 22,5 kg"]
+
+      - header: "3 · BRAZO + TIRÓN"
+        items:
+          - "Superserie · desc 1:30"
+        ejercicios:
+          - nombre: "Curl martillo"
+            semanas: ["3×10-12 · RIR 3", "3×10-12 · RIR 2", "3×10-12 · RIR 1", "3×10-12 · RIR 1"]
+          - nombre: "Remo con mancuerna a una mano"
+            semanas: ["3×10-12/brazo · RIR 3", "3×10-12/brazo · RIR 2 · arrancá con 17,5 kg", "3×10-12/brazo · RIR 2 · arrancá con 20 kg", "3×10-12/brazo · RIR 2 · arrancá con 20 kg"]
+
+      # Desde S4 (21/12): el landmine press sale de forma preventiva por el hombro y entra
+      # un remo en la máquina de discos del gimnasio (pecho apoyado, palancas independientes).
+      - header: "4 · ESPALDA + BÍCEPS"
+        items:
+          - "Superserie · desc 1:15"
+        ejercicios:
+          - nombre: "Remo sentado en máquina de discos, agarre neutro"
+            semanas: ["3×10-12 · RIR 3", "3×10-12 · RIR 2", "3×10-12 · RIR 2", "3×10-12 · RIR 2 · es nuevo: arrancá con 10 kg por lado y ajustá con el RIR"]
+          - nombre: "Curl en polea baja"
+            semanas: ["3×12 · RIR 3", "3×12 · RIR 2", "3×12 · RIR 1", "3×12 · RIR 1"]
+
+      # El metcon lo escribe Luciano (LALIWOD): una línea por semana.
+      # S1 queda como se programó en el bloque original (en la planilla Luciano lo cambió a mano).
+      - header: "METCON"
+        ejercicios:
+          - nombre: "Metcon"
+            semanas:
+              - "EMOM 12 min (4 rondas): min 1 → 40 s de bici · min 2 → 12 kettlebell swing ruso · min 3 → 40 m farmer carry"
+              - "PENDIENTE: lo escribe Luciano (LALIWOD)"
+              - "PENDIENTE: lo escribe Luciano (LALIWOD)"
+              - "PENDIENTE: lo escribe Luciano (LALIWOD)"
+
+      - header: "REGISTRAR"
+        items:
+          - "Carga y reps · resultado del metcon · dolor de hombro (0-10) y dolor lumbar (0-10), también al día siguiente"
+
+variantes:
+  3:
+    dias: [INF, SUP, FULL]
+    descripcion: "Semana corta (feriados, gimnasio cerrado o fiestas): Inferior · Superior · Full body, sin Puente y sin Zona 2 extra"
+  4:
+    dias: [INF, SUP, PUENTE, FULL]
+    descripcion: "Lunes Inferior · martes Superior · miércoles Puente · jueves Full body"
+
+variante_default: 4

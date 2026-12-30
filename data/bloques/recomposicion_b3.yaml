@@ -1,0 +1,335 @@
+# ═══════════════════════════════════════════════════════════════
+# BLOQUE 3 · RECOMPOSICIÓN — 4 SEMANAS (Luciano)
+# ═══════════════════════════════════════════════════════════════
+# Sucesor del Bloque 2 · Recomposición (octubre 2026). Inicio: semana del
+# 09/11/2026. S1 09-14/11 · S2 16-21/11 · S3 23-28/11 · S4 30/11-05/12.
+#
+# Prioridades (en orden): 1) descenso de grasa / recomposición
+#   2) rodilla izq (operada + artrosis) 3) masa muscular y fuerza
+#   4) Zona 2 / capacidad aeróbica.  Hombro: dolor = cero.
+#
+# ── QUÉ DEJÓ EL BLOQUE 2 (cierre del 09/11/2026) ───────────────
+#   · Peso clavado en 87 kg con 5-6 actividades por semana → la palanca de la
+#     grasa es la comida. Este bloque mide peso y cintura, una vez por semana.
+#   · Hang power clean: 70 → 75 kg en dobles (el plan decía 57,5 → 60).
+#     "Rápida pero exigente": 75 kg está cerca del límite técnico.
+#   · Front squat 67,5 kg · 4×6 con 3s, hip thrust 75 kg: sin problemas.
+#   · Curl femoral IZQ: 5-6 reps de 8-10, por fatiga pura. Iba pegado al hip
+#     thrust → este bloque va FRESCO, antes, y con la carga recalibrada.
+#   · Dominadas 4×8: el tempo de 2s se rompía (50 tracciones por sesión).
+#     → 5×5 con el tempo como condición y menos volumen total.
+#   · C2B: máximo de 14 seguidas (dato del atleta, 09/11/2026). Las 6×3 del
+#     Bloque 2 quedaban al 20 % → ahora 3 series al 35-50 % del máximo.
+#   · Sesiones de 1:15-1:30 → se saca el finisher de los días de fuerza.
+#   · El PACING en assault casi no se hizo → sale. Lo reemplaza ZONA 2 MIXTA.
+#
+# ── FÚTBOL (fijo, fuera del gimnasio) ──────────────────────────
+#   Jueves  = entrenamiento de fútbol mixto, tranquilo → cuenta como Zona 2.
+#   Viernes = partido → es la ÚNICA sesión intensa de la semana.
+#   Por eso este bloque no tiene WODs ni finishers: la intensidad y el impacto
+#   ya los pone el partido. Semana sin partido → WOD de 10-15 min ese día.
+#   Si la semana aprieta, la prioridad es la fuerza: el fútbol se suspende.
+#
+# ── MUÑECA DERECHA (molestia en front rack, desde fines de octubre) ──
+#   · S1-S2: sin front rack. Back squat en vez de front squat (todo el bloque)
+#     y clean pull en vez de hang power clean.
+#   · S3: vuelve el hang power clean, con muñequera, solo si la muñeca lleva
+#     una semana callada. Si no, sigue el clean pull.
+#
+# ── HOMBRO — confirmado por el atleta (09/11/2026) ─────────────
+#   · Back squat con barra alta: sin molestia.
+#   · Press sentado en el piso con mancuernas: deja de estar en prueba y queda
+#     fijo. Sube de a poco, con TOPE de 22,5 kg; ahí se reevalúa.
+#   · Push-ups: entran 3 series en FUERZA A, con agarre neutro (muñeca).
+#   · Sigue prohibido: cualquier otra variante de press sobre la cabeza,
+#     vuelos, press de banca, fondos, ring dips, muscle-ups.
+#
+# ── RODILLA — informe de Rx del 01/10/2025 ─────────────────────
+#   Esclerosis en los platos tibiales; el informe pide control traumatológico.
+#   Duele al bloquear la extensión del todo → ningún ejercicio se traba arriba.
+#   No se suma pliometría: el seated box jump queda igual, sin subir altura.
+#   PLAN B (pedido del atleta): si duele la rodilla, Zona 2 en máquina en
+#   lugar del fútbol del jueves o de FUERZA A. Va al final de FUERZA A porque
+#   ese día sale en todas las variantes y semanas.
+#
+# VARIANTES (sesiones de GIMNASIO por semana; el fútbol va aparte):
+#   2 días → [FA, FB]            Fuerza A + Fuerza B (la Zona 2 es el jueves)
+#   3 días → [FA, Z2M, FB]       suma Zona 2 mixta                ← default
+#   4 días → [FA, Z2M, FB, Z2S]  suma Zona 2 suave el sábado
+#
+# Semana tipo: lun FA · mar Z2M · mié FB · jue fútbol · vie partido · sáb Z2S.
+# FUERZA A va lo más lejos posible del partido del viernes.
+#
+# Con 2 días no hay día fusionado: salen FUERZA A y FUERZA B enteras. Lo
+# primero que se cae es la Zona 2 de gimnasio, nunca la fuerza.
+#
+# CARGAS DE PARTIDA: las marcadas "(orientativa)" en la S1 son estimadas.
+# El back squat arranca en los pesos del front squat, a pedido del atleta.
+# ═══════════════════════════════════════════════════════════════
+
+meta:
+  nombre: "Bloque 3 · Recomposición"
+  atleta: "Luciano"
+  inicio: "2026-11-09"
+  tema: "arena"
+  total_semanas: 4
+  semana_deload: 4
+  nota_global: "Prioridad 1: bajar grasa — anotá peso (promedio de 3 mañanas) y cintura 1 vez por semana · Rodilla izq y hombro der: dolor = cero · Rodilla: no trabes la extensión con carga · Rodilla con dolor: PLAN B al final de FUERZA A · Muñeca der: sin front rack en S1-S2 (back squat + clean pull) · Unilateral: siempre empezá por la IZQUIERDA; la derecha iguala sus reps · Sesión ≤ 1:15, sin finisher · Fútbol: jueves = Zona 2 (si el reloj marca zona 3 o más, no cuenta como Zona 2) · viernes = partido, la ÚNICA sesión intensa de la semana, siempre vendado · Semana sin partido: WOD de 10-15 min ese día, como sesión corta aparte (nada sobre la cabeza, sin front rack) · Regla de 24 h: si la rodilla molesta más allá del sábado, se hincha o duele jugando, el viernes siguiente no hay partido y se consulta al traumatólogo · Si la semana aprieta: primero FUERZA A y B; el fútbol se suspende o se pospone · S4 = descarga real, sin WODs agregados · Días libres: caminata opcional de 30-40 min."
+  fases:
+    - "Base · re-anclaje de cargas"
+    - "Progresión 1"
+    - "Progresión 2"
+    - "Descarga (deload)"
+
+dias:
+
+  # ─────────────────────────────────────────────────────────────
+  # FA — lunes. Lo más lejos posible del partido del viernes.
+  # ─────────────────────────────────────────────────────────────
+  FA:
+    titulo: "FUERZA A"
+    subtitulo: "Potencia + Sentadilla + Isquiotibial / Cadera + Empuje"
+    duracion: "~70 min"
+    secciones:
+      - header: "CALENTAMIENTO · rodilla y cadera (~10 min)"
+        items:
+          - "Bici o remo suave — 4 min"
+          - "Abducción de cadera acostado de lado con banda — 2×15/lado · empezá por IZQ · tensión baja"
+          - "Caminata lateral / monster walk con banda — 2×10 pasos/lado · empezá por IZQ"
+          - "TKE con banda — 2×15/lado · rango sin dolor: extendé sin forzar el bloqueo"
+          - "Dead bug — 2×10/lado"
+          - "Wall sit (~60°) — 2×45s · desc 45s · rango sin dolor"
+
+      - header: "1 · POTENCIA"
+        items:
+          - "S1-S2 sin recibir la barra (muñeca). El hang power clean vuelve en la S3 solo si la muñeca lleva una semana callada."
+        ejercicios:
+          - nombre: "Tirón de clean (desde colgado, sobre la rodilla)"
+            nota: "desc 1:30 · manda la VELOCIDAD de la barra: si se enlentece, bajá 5 kg · agarre de gancho o straps"
+            semanas:
+              - "CLEAN PULL · 5×3 · 80 kg (orientativa)"
+              - "CLEAN PULL · 5×3 · 85 kg"
+              - "HANG POWER CLEAN con muñequera · 5×2 · 70 kg (si la muñeca no está callada: clean pull 5×3 · 87,5 kg)"
+              - "HANG POWER CLEAN con muñequera · 4×2 · 60 kg (o clean pull 4×3 · 70 kg)"
+
+      - header: "2 · FUERZA · sentadilla + antirrotación"
+        ejercicios:
+          - nombre: "Back squat (barra alta)"
+            nota: "3s bajando · RPE 7 · desc 2:00 · arriba no trabes las rodillas · si sale en RPE 6 o menos, subí 5 kg en vez de 2,5 · si se acelera la bajada, bajá el peso"
+            semanas: ["67,5 kg · 4×6", "70 kg · 4×6", "72,5 kg · 4×6", "60 kg · 3×6 · DESCARGA: no se sube aunque salga fácil"]
+          - nombre: "Pallof press en polea (de rodillas), en el descanso de la sentadilla"
+            nota: "IZQ primero · carga que cueste de verdad"
+            semanas: ["3×12/lado", "3×10/lado · +1 ladrillo", "3×12/lado", "2×10/lado"]
+
+      - header: "3 · ISQUIOTIBIAL FRESCO + EMPUJE — superserie"
+        items:
+          - "Superserie: curl femoral IZQ → curl femoral DER → push-ups → desc 1:00"
+          - "El curl femoral va ANTES del hip thrust: pegado después, la izquierda se quedaba en 5-6 reps."
+        ejercicios:
+          - nombre: "Curl femoral unilateral"
+            nota: "3s excéntrico · IZQ primero · serie extra IZQ · carga que dé 8 reps LIMPIAS con la izquierda (si en la 1ª serie no llegás, bajá un ladrillo) · subí SOLO tras 2 sesiones limpias seguidas"
+            semanas: ["IZQ 4×8 / DER 3×8 · recalibrar la carga", "IZQ 4×8 / DER 3×8", "IZQ 4×8-10 / DER 3×8-10", "IZQ 3×8 / DER 2×8"]
+          - nombre: "Push-ups"
+            nota: "agarre neutro sobre mancuernas (muñeca recta) · 2s bajando · dejar 2-3 reps en reserva · si pincha el hombro, se sacan"
+            semanas: ["3×10", "3×12", "3×12-15", "2×10"]
+
+      - header: "4 · UNILATERAL + CADERA + TRÍCEPS — circuito"
+        items:
+          - "Circuito de 3 rondas: step-up IZQ → step-up DER → hip thrust → pushdown → desc 1:15"
+          - "Regla del reloj: si a los 65 min no terminaste, se cae el pushdown. Nunca el step-up ni el curl femoral."
+        ejercicios:
+          - nombre: "Step-up lateral (cajón 40 cm · db)"
+            nota: "IZQ primero · bajá 3s · arriba no trabes la rodilla · 15 kg SOLO si la izquierda iguala a la derecha; si no, 12,5 kg"
+            semanas: ["15 kg · 3×8/pierna", "15 kg · 3×8/pierna", "15 kg · 3×10/pierna", "12,5 kg · 2×8/pierna"]
+          - nombre: "Hip thrust"
+            nota: "2s pausa arriba · RPE 7"
+            semanas: ["77,5 kg · 3×10", "80 kg · 3×8-10", "82,5 kg · 3×8", "70 kg · 3×8"]
+          - nombre: "Tríceps pushdown (polea)"
+            semanas: ["27,5 kg · 3×10", "27,5 kg · 3×12", "30 kg · 3×10", "25 kg · 2×12"]
+
+      - header: "REGISTRAR"
+        items:
+          - "Carga y reps de la IZQ en curl femoral · RPE de la back squat · muñeca en el tirón (0-10) · rodilla y zona lumbar al día siguiente · duración real de la sesión."
+
+      - header: "PLAN B · si duele la rodilla"
+        items:
+          - "Jueves con dolor: en lugar del fútbol, Zona 2 en máquina. Te guardás para el partido del viernes."
+          - "Día de FUERZA A con dolor: hacé esta misma Zona 2 y pasá FUERZA A a otro día. No se pierde."
+          - "Máquina: ski o assault primero. Remo solo si la rodilla no molesta al flexionar."
+          - "Si el dolor sube mientras lo hacés, o la rodilla está hinchada: cortás y ese día es descanso."
+          - "Viernes: si sigue doliendo antes de jugar, no hay partido."
+        ejercicios:
+          - nombre: "Zona 2 de reemplazo"
+            nota: "115-125 ppm · techo duro 130 · continuo, a ritmo parejo y sin empujar fuerte"
+            semanas: ["30 min", "35 min", "35 min", "25 min"]
+
+  # ─────────────────────────────────────────────────────────────
+  # FB — miércoles.
+  # ─────────────────────────────────────────────────────────────
+  FB:
+    titulo: "FUERZA B"
+    subtitulo: "Potencia + Tracción / Gimnásticos + Brazos"
+    duracion: "~70 min"
+    secciones:
+      - header: "CALENTAMIENTO · manguito rotador (~10 min)"
+        items:
+          - "Remo o ski suave — 4 min"
+          - "Circuito de 2 rondas:"
+          - "Reverse fly inclinado (mancuernas livianas) — 20 reps"
+          - "Rotación externa con banda a 0° (toalla bajo el codo) — 15/lado · tensión baja"
+          - "Face pull con banda — 20 reps · TENSIÓN MUY BAJA, no subir"
+          - "Serrato punch con banda — 12 reps · se puede progresar tensión"
+          - "Prone IYT — 5 c/letra · sin peso"
+          - "Band pull-apart (palmas arriba) — 15 reps"
+          - "Colgado activo en barra, escápulas abajo — 15s"
+
+      - header: "1 · POTENCIA (con el cuerpo fresco, antes de todo lo pesado)"
+        ejercicios:
+          - nombre: "Seated box jump"
+            nota: "desde sentado en cajón/banco · caé en cuarto de sentadilla sobre el cajón y bajá CAMINANDO · desc 1:30-2:00 · la altura no cambia en este bloque: el impacto de la semana lo pone el fútbol"
+            semanas: ["3×3 · altura del Bloque 2", "3×3 · misma altura", "3×3 · misma altura", "2×3 · altura cómoda"]
+
+      - header: "2 · C2B + TRACCIÓN + BISAGRA UNILATERAL"
+        items:
+          - "Superserie: dominada estricta → RDL IZQ → RDL DER → desc 1:30 (el RDL va en las 3 primeras rondas)"
+        ejercicios:
+          - nombre: "Chest to bar (C2B)"
+            nota: "desc 1:15 · primero, con el cuerpo fresco · tu máximo es 14 seguidas: series al 35-50 %, enteras y limpias, NUNCA al fallo"
+            semanas: ["3×5", "3×6", "3×7", "2×5"]
+          - nombre: "Dominada estricta"
+            nota: "2s bajando en TODAS las reps: si una baja en 1s, la serie termina ahí · dejar 2-3 reps en reserva"
+            semanas: ["5×5", "5×5", "4×6 solo si las 5×5 salieron todas con tempo; si no, 4×5", "3×5"]
+          - nombre: "RDL unilateral con mancuernas"
+            nota: "IZQ primero · 3s bajando · pelvis quieta · rodilla de apoyo apenas flexionada, sin trabar"
+            semanas: ["2×17,5 kg · 3×8/pierna", "2×17,5 kg · 3×10/pierna", "2×20 kg · 3×8/pierna", "2×15 kg · 2×8/pierna"]
+
+      - header: "3 · EMPUJE SEGURO + BÍCEPS — superserie"
+        items:
+          - "Superserie: press → curl W → desc 1:15"
+          - "El press sentado con mancuernas queda fijo. Sube de a poco y con tope: al llegar a 22,5 kg se reevalúa. Si algún día pincha el hombro, vuelve a 17,5 kg o al landmine press 15 kg · 3×8/brazo."
+        ejercicios:
+          - nombre: "Press de hombro sentado en el piso, espalda apoyada en el caño del rack (2 db)"
+            nota: "reps antes que carga · TOPE 22,5 kg · anotá cómo amanece el hombro al día siguiente"
+            semanas: ["2×17,5 kg · 3×10", "2×20 kg · 3×8", "2×20 kg · 3×8-10", "2×17,5 kg · 2×8"]
+          - nombre: "Curl bíceps barra W"
+            nota: "2s bajando · subí REPS antes que carga · si no salen 8 limpias, volvé a 10 kg/lado × 12"
+            semanas: ["12,5 kg/lado (orientativa) · 3×8", "12,5 kg/lado · 3×9", "12,5 kg/lado · 3×10", "10 kg/lado · 2×10"]
+
+      - header: "4 · CORE GIMNÁSTICO + BÍCEPS — superserie"
+        items:
+          - "Superserie: T2B → plank pull-through → dragon flag → curl martillo → desc 1:30"
+          - "Regla del reloj: si a los 60 min no empezaste este bloque, hacé una ronda menos y sacá el curl martillo. El cierre de manguito no se saca."
+        ejercicios:
+          - nombre: "Toes to bar"
+            nota: "kipping controlado, sin fallo · primero del bloque: es el más técnico"
+            semanas: ["4×8", "4×10", "4×10-12", "3×6"]
+          - nombre: "Plank pull-through con mancuerna"
+            nota: "empezá arrastrando hacia la IZQ · cadera quieta, sin rotar · si la muñeca se queja en el apoyo, apoyate sobre una mancuerna"
+            semanas: ["22,5 kg · 3×8/lado", "22,5 kg · 3×10/lado", "25 kg · 3×8/lado", "20 kg · 2×8/lado"]
+          - nombre: "Dragon flag"
+            nota: "bajada 4s · lumbar sin despegarse (si se despega o aparece molestia lumbar, escalá a tuck / negativo)"
+            semanas: ["4×3", "4×4", "4×4-5", "3×2"]
+          - nombre: "Curl martillo"
+            nota: "2s bajando"
+            semanas: ["12,5 kg (orientativa) · 3×8", "12,5 kg · 3×10", "12,5 kg · 3×10-12", "10 kg · 2×10"]
+
+      - header: "CIERRE · manguito"
+        items:
+          - "Rotación externa en polea — 1×20/lado · liviano, sin buscar carga"
+
+      - header: "REGISTRAR"
+        items:
+          - "Si las series de C2B salieron enteras · si las dominadas sostuvieron los 2s en todas las series · hombro al día siguiente del press (0-10) · muñeca · duración real de la sesión."
+
+  # ─────────────────────────────────────────────────────────────
+  # Z2M — martes. Reemplaza al PACING: es la Zona 2 de gimnasio.
+  # Las sesiones salen del catálogo (data/z2_catalog.yaml) y citan su id.
+  # Van escritas a mano y no con `generador: z2` porque el día siguiente a
+  # FUERZA A conviene elegir cuáles (livianas de piernas, sin apoyo de manos).
+  # ─────────────────────────────────────────────────────────────
+  Z2M:
+    titulo: "ZONA 2 MIXTA"
+    subtitulo: "Zona 2 con máquinas y objetos · reemplaza al PACING"
+    duracion: "~55 min"
+    secciones:
+      - header: "CALENTAMIENTO · prehab"
+        items:
+          - "Máquina muy suave, progresivo — 5 min"
+          - "Abducción de cadera con banda — 2×15/lado · empezá por IZQ"
+          - "Rotación externa con banda a 0° — 2×15/lado · tensión baja"
+          - "Band pull-apart — 2×15"
+
+      - header: "ZONA 2 MIXTA · sesión de la semana"
+        items:
+          - "Pulsaciones objetivo — 120-130 ppm (tu Zona 2: 111-130 ppm · techo duro 130; si pasás de 135, parás y caminás hasta volver a 125)"
+          - "Es Zona 2 que usa objetos, no un entrenamiento intenso suavizado: cargas MUY livianas, reps lentas, nunca cerca del fallo. Tenés que poder hablar de corrido."
+          - "FUERA: nada por encima de la cabeza · sin saltos ni dobles · sin trabajo limitado por agarre · sin front rack."
+        ejercicios:
+          - nombre: "Sesión de la semana"
+            nota: "manda el pulso, no el reloj · si no hay ganas de mixto: 40 min de máquina continua al mismo pulso"
+            semanas:
+              - "«Doble máquina con core» (z2_mix_09) · 42 min · 6 rondas de 7 min: 2 min remo + 2 min assault + 10 Pallof press por lado con banda liviana (IZQ primero) + caminata suave hasta completar la ronda"
+              - "«Alternada simple» (z2_mix_01) · 40 min · EMOM alternado: min impar 12-15 cal de remo suave / min par 10 wall balls livianos (4-6 kg), lentos y controlados"
+              - "«Chipper lento» (z2_mix_05) · 40-45 min · sin cronómetro: 2000 m remo + 60 wall balls livianos (tandas de 10-12) + 1500 m ski + 60 air squats (tandas de 15-20) + 1000 m remo"
+              - "«Bici y movilidad» (z2_rec_01) · 35 min · 25 min de assault muy suave (115-125 ppm) + 10 min de movilidad de cadera y hombro"
+
+      - header: "CIERRE · prehab"
+        items:
+          - "Vuelta a la calma en máquina — 5 min"
+          - "Face pull con banda — 2×20 · TENSIÓN MUY BAJA, no subir"
+          - "Serrato punch con banda — 2×12"
+          - "TKE con banda — 2×15/lado · rango sin dolor"
+          - "Movilidad de cadera y hombro — 3 min"
+
+      - header: "REGLAS"
+        items:
+          - "Nada intenso este día, ni antes ni después. Con intensidad deja de ser Zona 2."
+          - "Anotá el pulso promedio y cuántas veces pasaste de 130. Si fueron más de dos, la semana siguiente va la versión de máquina continua."
+          - "Si la semana viene corta, esta es la primera sesión que se cae: la Zona 2 la cubre el fútbol del jueves."
+
+  # ─────────────────────────────────────────────────────────────
+  # Z2S — sábado, solo con 4 sesiones. Recuperación después del partido.
+  # ─────────────────────────────────────────────────────────────
+  Z2S:
+    titulo: "ZONA 2 SUAVE"
+    subtitulo: "Sábado · recuperación sin impacto después del partido"
+    duracion: "~40 min"
+    solo_en_variante: 4
+    secciones:
+      - header: "CALENTAMIENTO"
+        items:
+          - "Bici muy suave, progresivo — 5 min"
+          - "Abducción de cadera con banda — 2×15/lado · empezá por IZQ"
+          - "TKE con banda — 2×15/lado · rango sin dolor"
+
+      - header: "ZONA 2 · continuo sin impacto"
+        items:
+          - "Máquina — bici o assault como primera opción: es la más amable con la rodilla el día después del partido. Remo solo si la rodilla amaneció perfecta."
+          - "Pulsaciones objetivo — 115-125 ppm · techo duro 130"
+          - "Si la rodilla amaneció con molestia: solo bici, sin resistencia, y cortá a los 20 min."
+        ejercicios:
+          - nombre: "Duración efectiva"
+            semanas: ["25 min", "30 min", "30 min", "25 min"]
+
+      - header: "CIERRE"
+        items:
+          - "Movilidad de cadera, tobillo y hombro — 8 min"
+          - "Rotación externa con banda a 0° — 2×15/lado · tensión baja"
+
+      - header: "REGLAS"
+        items:
+          - "Es recuperación, no entrenamiento: si dudás, más suave."
+          - "Anotá cómo amaneció la rodilla después del partido (0-10) y si hubo hinchazón. Es el dato de la regla de 24 h."
+
+variantes:
+  2:
+    dias: [FA, FB]
+    descripcion: "Fuerza A · Fuerza B (la Zona 2 la pone el fútbol del jueves)"
+  3:
+    dias: [FA, Z2M, FB]
+    descripcion: "Fuerza A · Zona 2 mixta · Fuerza B"
+  4:
+    dias: [FA, Z2M, FB, Z2S]
+    descripcion: "Fuerza A · Zona 2 mixta · Fuerza B · Zona 2 suave (sábado)"
+
+variante_default: 3

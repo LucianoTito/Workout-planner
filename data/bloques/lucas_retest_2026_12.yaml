@@ -1,0 +1,200 @@
+# ═══════════════════════════════════════════════════════════════
+# SEMANA DE RE-TEST — CIERRE DEL BLOQUE 1 (Lucas) · 28/12/2026 al 3/1/2027
+# ═══════════════════════════════════════════════════════════════
+# Cierra el Bloque 1 · Base híbrida (lucas_b1.yaml, 30/11 al 27/12) y da los
+# datos para armar el bloque de enero. Lucas hizo la S4 completa "sin problemas".
+#
+# Decidido por Luciano (28/12):
+#   · Lunes 28 y martes 29: re-test. Tercer día: el Full body de la S4.
+#   · Qué se mide: fuerza (5 reps con RIR 1 en sentadilla, rumano y jalón; press
+#     de piso con 20 kg a reps máximas) y remo 1.000 m por tiempo.
+#   · Líneas cortas, como dejó Luciano la planilla de la S4: ejercicio, series,
+#     RIR y carga, sin notas técnicas.
+#
+# Protocolo de fuerza: aproximación fija y hasta 3 intentos de 5 reps. Después
+# de cada intento, el salto depende de las reps que quedaron en reserva; con
+# RIR 1 esa carga es la marca. Nada al fallo (RIR 0).
+# Primer intento, estimado con lo que hizo Lucas en el bloque:
+#   · Sentadilla 105 kg: en la S3 hizo 100 kg × 8 con RIR 1; en la S4, 100 kg a 6-8 reps.
+#   · Rumano 80 kg: S3 y S4 con 75 kg, 3×6-8 a RIR 2. Saltos más chicos por la lumbar.
+#   · Jalón 75 kg: en la S4 trabajó con 65-70 kg, 4×8-10 a RIR 2.
+#   · Press de piso: la misma carga de la S4 (20 kg por mancuerna), a reps máximas.
+#     Si el hombro pasa de 3/10, se corta la serie ahí y vale lo hecho.
+# Remo 1.000 m: 10 min después de la sentadilla. Se anota el damper para repetir
+# las mismas condiciones en el próximo re-test.
+#
+# Hombro IZQ y lumbar: mismas reglas que el Bloque 1 (hasta 3/10 durante y, a la
+# mañana siguiente, igual que antes; la lumbar se registra de 0 a 10). Fuera:
+# press banca y militar con barra, fondos, flexiones, curl inclinado, olímpicos,
+# kipping, burpees, wall balls, thrusters, overhead, landmine y press plano.
+#
+# Full body: copia de la S4 de lucas_b1 con las líneas que dejó Luciano en la
+# planilla, mismas cargas. El metcon lo escribe Luciano directo en Drive.
+# ═══════════════════════════════════════════════════════════════
+
+meta:
+  nombre: "Bloque 1 · Re-test"
+  atleta: "Lucas"
+  inicio: "2026-12-28"
+  tema: "arena"
+  total_semanas: 1
+  semana_deload: 0
+  nota_global: "Re-test: cierre del bloque 1 · Hacé las aproximaciones y descansá 3 min entre intentos · RIR 1 = te queda 1 rep en reserva: no vamos al fallo · Hombro IZQ: hasta 3/10 durante y, a la mañana siguiente, igual que antes; si no, cortá la serie · Si podés, dejá un día libre entre el re-test B y el Full body · Anotá cargas, reps y tiempos en NOTAS"
+  fases:
+    - "Cierre del bloque"
+
+dias:
+
+  # ─────────────────────────────────────────────────────────────
+  A:
+    titulo: "RE-TEST A"
+    subtitulo: "Sentadilla + remo 1.000 m"
+    duracion: "~60 min"
+    secciones:
+      - header: "CALENTAMIENTO · cadera + hombro (~15 min)"
+        items:
+          - "Bici o remo suave — 5 min"
+          - "Psoas en media rodilla — 2×30s/lado"
+          - "Figura 4 acostado — 2×30s/lado"
+          - "90/90 con rotaciones — 8/lado"
+          - "Rotación externa con banda a 0° — 2×15/lado · tensión baja"
+          - "Band pull-apart con brazos bajos — 2×15"
+          - "Isometría de rotación externa contra la pared — 2×30s/lado"
+
+      - header: "1 · RE-TEST · SENTADILLA"
+        items:
+          - "Aproximación: barra ×10 · 60 kg ×5 · 80 kg ×3 · 95 kg ×2"
+          - "Después de cada intento: si te quedan 3 reps o más, +10 kg; si te quedan 2, +5 kg; si te queda 1, esa es tu marca"
+        ejercicios:
+          - nombre: "Sentadilla con barra (back squat)"
+            semanas: ["5 reps con RIR 1 · 1.er intento: 105 kg · máx. 3 intentos · desc 3:00"]
+
+      - header: "2 · RE-TEST · REMO 1.000 m"
+        items:
+          - "Descansá 10 min después de la sentadilla · 3 min de remo suave para entrar en calor"
+        ejercicios:
+          - nombre: "Remo (máquina)"
+            semanas: ["1.000 m por tiempo · los primeros 250 m firmes, sin salir a fondo · anotá el tiempo y el damper"]
+
+      - header: "3 · CORE"
+        ejercicios:
+          - nombre: "Pallof press en polea"
+            semanas: ["3×12/lado"]
+
+      - header: "VUELTA A LA CALMA"
+        items:
+          - "Bici suave — 10 min"
+
+      - header: "REGISTRAR"
+        items:
+          - "Carga y reps de cada intento de la sentadilla · tiempo y damper del remo · dolor lumbar (0-10) · cómo amanecieron la lumbar y el hombro al día siguiente."
+
+  # ─────────────────────────────────────────────────────────────
+  B:
+    titulo: "RE-TEST B"
+    subtitulo: "Rumano + jalón + press de piso"
+    duracion: "~60 min"
+    secciones:
+      - header: "CALENTAMIENTO · cadera + hombro (~15 min)"
+        items:
+          - "Bici o remo suave — 5 min"
+          - "Psoas en media rodilla — 2×30s/lado"
+          - "Figura 4 acostado — 2×30s/lado"
+          - "90/90 con rotaciones — 8/lado"
+          - "Rotación externa con banda a 0° — 2×15/lado · tensión baja"
+          - "Band pull-apart con brazos bajos — 2×15"
+          - "Isometría de rotación externa contra la pared — 2×30s/lado"
+
+      - header: "1 · RE-TEST · RUMANO"
+        items:
+          - "Aproximación: barra ×8 · 50 kg ×5 · 65 kg ×3"
+          - "Después de cada intento: si te quedan 3 reps o más, +5 kg; si te quedan 2, +2,5 kg; si te queda 1, esa es tu marca"
+        ejercicios:
+          - nombre: "Peso muerto rumano"
+            semanas: ["5 reps con RIR 1 · 1.er intento: 80 kg · máx. 3 intentos · desc 3:00"]
+
+      - header: "2 · RE-TEST · JALÓN"
+        items:
+          - "Aproximación: 40 kg ×10 · 55 kg ×5 · 65 kg ×3"
+          - "Después de cada intento: si te quedan 3 reps o más, +10 kg; si te quedan 2, +5 kg; si te queda 1, esa es tu marca"
+        ejercicios:
+          - nombre: "Jalón al pecho, agarre neutro"
+            semanas: ["5 reps con RIR 1 · 1.er intento: 75 kg · máx. 3 intentos · desc 3:00"]
+
+      - header: "3 · RE-TEST · PRESS DE PISO"
+        items:
+          - "Aproximación: 12,5 kg por mancuerna ×10"
+        ejercicios:
+          - nombre: "Press de piso con mancuernas"
+            semanas: ["20 kg por mancuerna · 1 serie a reps máximas con RIR 1 · si el hombro pasa de 3/10, cortá ahí"]
+
+      - header: "4 · BRAZOS — superserie"
+        items:
+          - "Superserie: curl predicador W → pushdown → desc 1:00"
+        ejercicios:
+          - nombre: "Curl predicador con barra W (brazos sobre el respaldo del banco inclinado)"
+            semanas: ["3×10-12 · RIR 2"]
+          - nombre: "Tríceps pushdown en polea"
+            semanas: ["3×10-15 · RIR 2"]
+
+      - header: "REGISTRAR"
+        items:
+          - "Carga y reps de cada intento del rumano y del jalón · reps del press de piso y dolor de hombro (0-10) · dolor lumbar (0-10) en el rumano · cómo amanecieron el hombro y la lumbar al día siguiente."
+
+  # ─────────────────────────────────────────────────────────────
+  # Copia del Full body B de la S4 (lucas_b1), con las líneas que dejó Luciano.
+  C:
+    titulo: "FULL BODY B"
+    subtitulo: "Bisagra + tirón + metcon"
+    duracion: "~75 min"
+    secciones:
+      - header: "CALENTAMIENTO · hombro (~10 min)"
+        items:
+          - "Bici o remo suave — 5 min"
+          - "Rotación externa con banda a 0° — 2×15/lado · tensión baja"
+          - "Band pull-apart con brazos bajos — 2×15"
+          - "Isometría de rotación externa contra la pared — 2×30s/lado"
+          - "Serrato: deslizamiento en la pared con banda — 2×10 · sin dolor"
+          - "1-2 series de aproximación del primer ejercicio"
+
+      - header: "1 · BISAGRA"
+        ejercicios:
+          - nombre: "Peso muerto rumano"
+            semanas: ["3×6-8 · RIR 2 · arrancá con 75 kg · bajá en 2-3s · desc 2:30"]
+
+      - header: "2 · PIERNA — superserie"
+        items:
+          - "Superserie: hip thrust → goblet con talones sobre un disco → desc 1:30"
+        ejercicios:
+          - nombre: "Hip thrust en máquina"
+            semanas: ["3×8-12 · RIR 2 · arrancá con 20 kg por lado · pausa de 1s arriba"]
+          - nombre: "Goblet squat con talones sobre un disco"
+            semanas: ["3×10-12 · RIR 2 · arrancá con 22,5 kg"]
+
+      - header: "3 · BRAZO + TIRÓN — superserie"
+        items:
+          - "Superserie: curl martillo → remo a una mano → desc 1:30"
+        ejercicios:
+          - nombre: "Curl martillo"
+            semanas: ["3×10-12 · RIR 1"]
+          - nombre: "Remo con mancuerna a una mano"
+            semanas: ["3×10-12/brazo · RIR 2 · arrancá con 20 kg"]
+
+      - header: "4 · ESPALDA + BÍCEPS — superserie"
+        items:
+          - "Superserie: remo en máquina → curl en polea baja → desc 1:15"
+        ejercicios:
+          - nombre: "Remo sentado en máquina de discos, agarre neutro"
+            semanas: ["3×10-12 · RIR 2 · repetí la carga de la semana pasada"]
+          - nombre: "Curl en polea baja"
+            semanas: ["3×12 · RIR 1"]
+
+      # El metcon lo escribe Luciano (LALIWOD) directo en Drive.
+      - header: "METCON"
+        ejercicios:
+          - nombre: "Metcon"
+            semanas: ["PENDIENTE: lo escribe Luciano (LALIWOD)"]
+
+      - header: "REGISTRAR"
+        items:
+          - "Carga del rumano y del remo en máquina · dolor de hombro (0-10) en los remos y en el metcon · dolor lumbar (0-10) en el rumano · resultado del metcon (rondas o tiempo) · cómo amanecieron el hombro y la lumbar al día siguiente."

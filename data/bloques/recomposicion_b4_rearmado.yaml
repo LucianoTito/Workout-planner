@@ -1,0 +1,469 @@
+# ═══════════════════════════════════════════════════════════════
+# BLOQUE 4 · REARMADO DE DICIEMBRE — S2 A S4 (Luciano)
+# ═══════════════════════════════════════════════════════════════
+# Reemplaza a las semanas 2, 3 y 4 de recomposicion_b4.yaml (la S1, del 1 al
+# 5/12, se hizo con aquel archivo y queda como historia). Decidido con el
+# atleta el 7/12/2026, después de dos rondas de preguntas:
+#
+#   · Días: de martes a viernes, cuatro seguidos. Lunes y sábado, caminata.
+#   · Estructura B: tracción + tríceps · pierna A · empuje + bíceps · pierna B.
+#     El torso se parte en dos días más cortos (en la S1, Superior A duró
+#     1:15-1:30) y cada brazo tiene su bloque sin fatiga previa: el bíceps el
+#     día de empuje (curl W primero) y el tríceps el día de tracción.
+#   · Prioridades: 1) bajar grasa (la palanca es la comida) · 2) tren superior
+#     y brazos · 3) recuperar la pierna izquierda: una serie más para la IZQ en
+#     todo lo unilateral, más un split squat con mancuernas (desde el 14/12:
+#     no hay prensa en ninguno de sus dos gimnasios, Kanpu y Openbox).
+#   · Sin Zona 2 al final de la pierna: el atleta prefiere caminatas largas
+#     (2 por semana, 45-60 min). En su lugar, un finisher de 6 a 8 min en los
+#     dos días de pierna, rotando EMOM, AMRAP y for time.
+#
+# ── LO QUE DEJÓ LA S1 (1 al 5/12) ──────────────────────────────
+#   · Glúteo: pasó el test de entrada el jueves 3/12 (1-2/10, sin caída de
+#     cadera, a la mañana igual o mejor) → nivel 2. Todavía sin sesión de
+#     nivel 2: el jueves solo hubo test e isométricos (no le dio el tiempo) y
+#     el sábado no entrenó. Por eso la pierna arranca liviana en la S2.
+#   · Rodilla: sin dolor; ya no le duele al estirarla del todo.
+#   · Hombro: nada al día siguiente con press sentado 20 kg, floor press
+#     17,5 kg, push-ups y extensión sobre la cabeza. Remos sin molestia.
+#   · Torso: dominadas 5×5 con 2 s ✓ · press 20 kg 3×10 y floor press 17,5 kg
+#     sobrados · curl W 10 kg/lado 3×12 completo pero justo · dragon flag tuck
+#     y curl martillo justos.
+#   · Cambios por equipo ocupado: extensión con una mancuerna de 22,5 kg,
+#     patada de tríceps a un brazo 10 kg en vez del pushdown, y remo bajo
+#     convergente 45 kg por lado en vez del remo en polea (es su preferido).
+#   · Muñeca derecha: le duele al despertar; con muñequeras no le duele al
+#     entrenar. Lumbar: aparece con mucho tiempo sentado y días sin entrenar.
+#
+# ── LO QUE DEJÓ LA S2 (8 al 11/12) Y DECISIONES DEL 14/12 ──────
+#   · Glúteo: 0/10 en toda la semana. El viernes 11/12 aprobó el test de
+#     nivel 2 → 3, así que la S3 va en nivel 3. Hizo los C2B con kipping
+#     sin dolor.
+#   · Semana con poca energía (comió poco por un problema de salud, ya
+#     superado): piernas con menos fuerza, dominadas 6-6-5-5-5 con 2 s,
+#     curl W 10 kg/lado 3×12 con RPE 9-10, extensión con una mancuerna de
+#     22,5 kg al fallo en la 3ª serie y remo con pecho apoyado 3×10 con 2×22,5.
+#   · Pierna: hip thrust 40 kg liviano, back squat a cajón de 50 cm sin dolor,
+#     split squat 2×15 kg (Kanpu no tiene prensa), RDL 2×15 kg, curl femoral
+#     con un ladrillo y un WOD de peso muerto con 50 kg sin dolor.
+#   · Hombro: press de pie 2×22,5 kg (6-4-4-4, porque el rack estaba ocupado)
+#     y press plano en banco 2×22,5 kg; al día siguiente, sin molestias.
+#   · Decisiones del 14/12: sin prensa, va split squat con mancuernas · press
+#     plano en banco en vez del floor press (tope 22,5 kg; si el hombro
+#     amanece molesto, vuelve el floor press) · press de hombro sentado, de pie
+#     solo si el rack está ocupado · curl W a 14 solo si salen las 12 ·
+#     extensión con una mancuerna de 20 kg · el remo con pecho apoyado repite
+#     22,5 kg buscando las 12 · curl martillo con 12,5 kg, como en la S2.
+#
+# ── GLÚTEO MEDIO IZQUIERDO: NIVELES ───────────────────────────
+#   nivel 2 · movimiento con poca carga (desde el test del 3/12)
+#   nivel 3 · fuerza a una pierna (test del viernes 11/12; si no pasa, el 18/12)
+#   nivel 4 · saltos, trote y fútbol (test del martes 22/12, solo si la S3
+#             fue en nivel 3)
+#   Dolor permitido: hasta 2/10 durante y nada peor a la mañana siguiente.
+#   Kipping: C2B en el nivel 3, T2B en el nivel 4. Plancha lateral sobre la
+#   izquierda: de rodillas en el nivel 2, completa en el nivel 3.
+#
+# VARIANTES:
+#   4 días → [TR, PA, EM, PB]   ← default (martes a viernes)
+#   3 días → [TC, PA, PB]       si la semana aprieta, el torso se junta en
+#                               un día; la rehab y los tests van primero.
+#   2 días → [PA, TC]           semana de Navidad: martes 22 pierna con el
+#                               test de nivel 4, miércoles 23 torso.
+#
+# CARGAS DE PARTIDA: las marcadas "(orientativa)" son estimadas.
+# ═══════════════════════════════════════════════════════════════
+
+meta:
+  nombre: "Bloque 4 · Rearmado de diciembre"
+  atleta: "Luciano"
+  inicio: "2026-12-07"
+  tema: "arena"
+  total_semanas: 3
+  semana_deload: 3
+  nota_global: "Rearmado del 7/12: tracción · pierna A · empuje · pierna B, de martes a viernes · Prioridad 1: bajar grasa → la palanca es la comida (en la cena de lunes, sábado y domingo, la mitad de los hidratos) + caminata de 45-60 min lunes y sábado, a ritmo de charla · Peso y medidas cada 2 semanas: lunes 14/12 y lunes 28/12, en ayunas y con la misma persona; las piernas a 15 cm del borde superior de la rótula · Glúteo izq: nivel 3 desde el test del 11/12 (nivel 2 desde el del 3/12) · dolor hasta 2/10 durante y nada peor a la mañana siguiente; si se pasa, ese ejercicio vuelve al nivel anterior · Se sube de nivel por test, no por fecha · Kipping, saltos, trote y fútbol vuelven por nivel; el fútbol, recién con el test de nivel 4 aprobado · Hasta el nivel 3: sin plancha lateral completa sobre la izquierda y sin estirar el glúteo · Rodilla izq y hombro der: dolor = cero · Rodilla: no trabes la extensión con carga · Unilateral: siempre empezá por la IZQUIERDA, que hace una serie más · Muñequeras en todo lo que cargue la muñeca derecha · Sesión ≤ 1:15: si el reloj no da, lo primero que se cae es el finisher · Polea, máquina o banco ocupados: cada ejercicio trae su alternativa · Si vas a estar mucho rato sentado, levantate cada 45-60 min a caminar un par de minutos · Si el dolor del glúteo no baja de una semana a otra, o la cadera derecha se cae cuando te parás sobre la izquierda: volvé al profesional y pedí una ecografía."
+  fases:
+    - "S2 del bloque · nivel 2 del glúteo + test del viernes 11/12"
+    - "S3 del bloque · nivel 3 (test aprobado el 11/12)"
+    - "S4 del bloque · descarga + test de nivel 4 (Navidad)"
+
+dias:
+
+  # ─────────────────────────────────────────────────────────────
+  # TR — martes. Tracción con el cuerpo fresco y el tríceps fresco.
+  # ─────────────────────────────────────────────────────────────
+  TR:
+    titulo: "TRACCIÓN + TRÍCEPS"
+    subtitulo: "Dominadas + Remos + Tríceps fresco"
+    duracion: "~65 min"
+    secciones:
+      - header: "CALENTAMIENTO · general (3 min)"
+        ejercicios:
+          - nombre: "Entrada en calor"
+            semanas:
+              - "bici suave, 3 min"
+              - "bici o remo suave, 3 min · remo solo en nivel 3"
+              - "bici o remo suave, 3 min"
+
+      - header: "CALENTAMIENTO · manguito rotador (~8 min)"
+        items: &manguito
+          - "Circuito de 2 rondas:"
+          - "Reverse fly inclinado (mancuernas livianas) — 20 reps"
+          - "Rotación externa con banda a 0° (toalla bajo el codo) — 15/lado · tensión baja"
+          - "Face pull con banda — 20 reps · TENSIÓN MUY BAJA, no subir"
+          - "Serrato punch con banda — 12 reps · se puede progresar tensión"
+          - "Prone IYT — 5 c/letra · sin peso"
+          - "Band pull-apart (palmas arriba) — 15 reps"
+          - "Colgado activo en barra, escápulas abajo — 15s"
+
+      - header: "1 · TRACCIÓN VERTICAL (con el cuerpo fresco)"
+        items:
+          - "Primero la tracción gimnástica, después las estrictas · desc 1:30"
+          - "En cada descanso, el isométrico de glúteo: así la rehab no suma tiempo."
+        ejercicios:
+          - nombre: "C2B o dominada con pausa (según el glúteo)"
+            nota: "tu máximo de C2B es 14 seguidas: series al 35-50 %, enteras, NUNCA al fallo · el kipping balancea la cadera: vuelve recién en el nivel 3"
+            semanas:
+              - "SIN kipping: dominada estricta con pausa arriba · 3×5 · 2s con el pecho cerca de la barra"
+              - "C2B con kipping · 3×7 (nivel 2: dominada con pausa 3×6)"
+              - "C2B con kipping · 2×5 (nivel 2: dominada con pausa 2×5)"
+          - nombre: "Dominada estricta"
+            nota: "2s bajando en TODAS las reps: si una baja en 1s, la serie termina ahí · dejar 2-3 reps en reserva"
+            semanas: ["5×6", "4×6", "3×5"]
+          - nombre: "Isométrico de glúteo (en los descansos)"
+            nota: "sin dolor · la cadera no se cae ni se corre"
+            semanas:
+              - "contra la pared parado sobre la IZQ, la DER empuja · 4×30 s al 50 % + puente isométrico 3×30 s (nivel 1: parado sobre la DER, la IZQ empuja)"
+              - "contra la pared parado sobre la IZQ · 4×45 s al 70 % + puente a una pierna isométrico 3×20 s/lado (nivel 2: como la S2)"
+              - "contra la pared parado sobre la IZQ · 2×45 s al 70 % + puente a una pierna isométrico 2×20 s/lado"
+
+      - header: "2 · REMO + TRÍCEPS — superserie"
+        items:
+          - "Superserie: remo convergente → extensión sobre la cabeza → desc 1:15"
+        ejercicios:
+          - nombre: "Remo bajo convergente (máquina)"
+            nota: "pecho alto, sin balancear el tronco · 2s volviendo · si está ocupada: remo sentado en polea o jalón al pecho, mismas series"
+            semanas: ["45 kg por lado · 4×10", "47,5 kg por lado · 4×10", "45 kg por lado · 2×10"]
+          - nombre: "Extensión de tríceps sobre la cabeza (polea, cuerda)"
+            nota: "codos adelante y quietos · sin arquear la espalda · si la polea está ocupada: con una mancuerna de 20 kg, mismas series · si molesta el hombro, sale"
+            semanas:
+              - "carga que deje 2 reps en reserva, 20 kg (orientativa) · 3×12"
+              - "20 kg, la que deje 2 reps en reserva · 3×12"
+              - "la de la S3 · 2×10"
+
+      - header: "3 · REMO + TRÍCEPS — superserie"
+        items:
+          - "Superserie: remo con pecho apoyado → patada de tríceps → desc 1:00"
+          - "Regla del reloj: si a los 50 min no empezaste este bloque, hacé 2 rondas. El cierre de manguito no se saca."
+        ejercicios:
+          - nombre: "Remo con pecho apoyado (mancuerna en banco inclinado)"
+            nota: "2s bajando · dejar 2-3 reps en reserva · pecho pegado al banco: cero carga para la cadera y la zona lumbar · si el banco está ocupado: remo a un brazo con mancuerna, mano apoyada en el rack, IZQ primero"
+            semanas: ["2×22,5 kg · 3×12", "2×22,5 kg · 3×12", "2×22,5 kg · 2×10"]
+          - nombre: "Patada de tríceps a un brazo (mancuerna)"
+            nota: "torso apoyado · codo pegado al costado y quieto · 2s bajando"
+            semanas: ["10 kg · 3×12/brazo", "10 kg · 3×15/brazo", "10 kg · 2×10/brazo"]
+
+      - header: "CIERRE · manguito"
+        items: &cierre_manguito
+          - "Rotación externa en polea — 1×20/lado · liviano, sin buscar carga · si la polea está ocupada, con banda"
+
+      - header: "REGISTRAR"
+        items:
+          - "Dominadas: si sostuvieron los 2s en todas las series · carga real del remo convergente y de la extensión en polea · glúteo en los isométricos (0-10) · hombro al día siguiente (0-10) · duración real de la sesión."
+
+  # ─────────────────────────────────────────────────────────────
+  # PA — miércoles · S4: martes 22/12, con el test de nivel 4.
+  # ─────────────────────────────────────────────────────────────
+  PA:
+    titulo: "PIERNA A"
+    subtitulo: "Rodilla + Glúteo por niveles + Isquio + Sentadilla + Finisher"
+    duracion: "~65 min"
+    secciones:
+      - header: "CALENTAMIENTO · rodilla (~8 min)"
+        items: &rodilla
+          - "Bici muy suave, progresivo — 4 min · si el glúteo molesta, caminata"
+          - "TKE con banda — 2×15/lado · rango sin dolor: extendé sin forzar el bloqueo"
+          - "Wall sit (~60°) — 2×45s · desc 45s · rango sin dolor"
+          - "Dead bug — 2×10/lado"
+          - "La abducción y el monster walk están en el bloque del glúteo, dosificados por nivel."
+
+      - header: "TEST DEL GLÚTEO"
+        ejercicios:
+          - nombre: "Test"
+            semanas:
+              - "Sin test hoy: el test para pasar al nivel 3 va el viernes 11/12, en Pierna B."
+              - "Sin test hoy: el 11/12 pasaste al nivel 3. El test de nivel 4 va el martes 22/12, en Pierna A."
+              - "TEST DE NIVEL 4 · vuelta al fútbol (martes 22/12, rodilla vendada), SOLO si la S3 fue en nivel 3: 1) plancha lateral sobre la IZQ: al menos el 90 % del tiempo de la DER · 2) step-up lateral 40 cm con 10 kg ×10 con la IZQ, sin dolor · 3) 10 saltitos en el lugar sobre la IZQ + 10 saltos laterales, sin dolor · 4) trote suave 10 min + 4 cambios de dirección al 70 %, sin dolor. Pasa todo → nivel 4 en el próximo bloque: primero el entrenamiento de fútbol del jueves, después el partido. No pasa, o la S3 fue en nivel 2 → seguís en tu nivel y el test va en el próximo bloque."
+
+      - &gluteo
+        header: "GLÚTEO MEDIO · rehab por niveles (~10 min)"
+        items:
+          - "Dolor permitido: hasta 2/10 durante y nada peor a la mañana siguiente. Si se pasa, ese ejercicio vuelve al nivel anterior en la próxima sesión."
+        ejercicios:
+          - nombre: "Nivel de la semana"
+            semanas:
+              - "NIVEL 2 · movimiento con poca carga (aprobaste el test de entrada el 3/12)"
+              - "NIVEL 3 · fuerza a una pierna (aprobaste el test del viernes 11/12)"
+              - "Tu nivel de la S3, con menos volumen"
+          - nombre: "Abducción de cadera acostado de lado, IZQ arriba"
+            nota: "acostado sobre la DER · pierna estirada, apenas hacia atrás · sin rotar la cadera"
+            semanas:
+              - "sin peso · 3×15 · 2s bajando (nivel 1: isométrica 5×20 s)"
+              - "con banda en los tobillos · 3×15 (nivel 2: sin peso 3×15)"
+              - "con banda en los tobillos · 2×12 (nivel 2: sin peso 2×12)"
+          - nombre: "Puente de glúteo"
+            semanas:
+              - "dos piernas · 3×12 · 2s arriba (nivel 1: isométrico 4×30 s)"
+              - "a una pierna · 3×8/pierna · IZQ primero (nivel 2: dos piernas 3×12)"
+              - "a una pierna · 2×8/pierna · IZQ primero (nivel 2: dos piernas 2×12)"
+          - nombre: "Isométrico contra la pared"
+            nota: "sin dolor · la cadera no se cae ni se corre"
+            semanas:
+              - "parado sobre la IZQ, la DER empuja la pared · 4×30 s al 50 % (nivel 1: parado sobre la DER, la IZQ empuja)"
+              - "parado sobre la IZQ · 4×45 s al 70 % (nivel 2: como la S2)"
+              - "parado sobre la IZQ · 2×45 s al 70 %"
+          - nombre: "Monster walk con banda"
+            semanas:
+              - "banda liviana · 2×10 pasos/lado · IZQ primero (nivel 1: todavía no)"
+              - "banda media · 3×12 pasos/lado · IZQ primero (nivel 2: banda liviana 2×10)"
+              - "banda media · 2×10 pasos/lado · IZQ primero (nivel 2: banda liviana 2×10)"
+
+      - header: "FUERZA · isquio fresco + sentadilla + unilateral"
+        items:
+          - "El curl femoral va primero, con el isquio fresco."
+          - "Izquierda extra: la IZQ hace una serie más en todo lo unilateral."
+          - "Regla del reloj: si a los 45 min no terminaste la fuerza, se cae el finisher; si igual no da, una serie menos de la unilateral. Nunca el curl femoral ni el glúteo."
+        ejercicios:
+          - nombre: "Curl femoral unilateral"
+            nota: "3s excéntrico · IZQ primero · misma carga en las dos piernas: la que dé las reps LIMPIAS con la izquierda (si en la 1ª serie no llegás, bajá un ladrillo)"
+            semanas:
+              - "IZQ 3×10 / DER 2×10 · carga liviana: es el primero en 3 semanas"
+              - "IZQ 4×8-10 / DER 3×8-10"
+              - "IZQ 3×8 / DER 2×8"
+          - nombre: "Sentadilla (según el nivel)"
+            nota: "3s bajando · RPE 7 máximo · desc 2:00 · arriba no trabes las rodillas"
+            semanas:
+              - "back squat a cajón, ¾ de profundidad · 50 kg · 3×8 (nivel 1: prensa DER sola 3×10)"
+              - "back squat completo · 60 kg · 4×6 (nivel 2: a cajón 55 kg 3×8)"
+              - "back squat completo · 52,5 kg · 3×6 · descarga (nivel 2: a cajón 50 kg 2×8)"
+          - nombre: "Unilateral (según el nivel)"
+            nota: "bajá 3s · arriba no trabes la rodilla · IZQ primero"
+            semanas:
+              - "split squat estático, rango corto, sin peso · IZQ 3×8 / DER 2×8 (nivel 1: step-up DER solo 3×8)"
+              - "step-up lateral (cajón 30 cm · 10 kg) · IZQ 3×8 / DER 2×8 (nivel 2: split squat corto IZQ 3×10 / DER 2×10)"
+              - "step-up lateral (cajón 40 cm · 10 kg) · IZQ 2×8 / DER 1×8 (nivel 2: split squat corto IZQ 2×8 / DER 1×8)"
+
+      - header: "FINISHER (6-8 min)"
+        items: &finisher
+          - "Sin saltos, trote ni kipping hasta el nivel que corresponda · máquina según el nivel: nivel 2 → bici, assault o cinta con pendiente · nivel 3 → suma remo y ski si no molestan"
+          - "Es lo primero que se cae si el reloj no da. Si el glúteo pasa de 2/10, cortás."
+        ejercicios:
+          - nombre: "WOD"
+            semanas:
+              - "EMOM 8': minuto impar → 12/10 cal en assault · minuto par → 12 hollow rocks"
+              - "AMRAP 7': 10 cal en assault (o remo, si estás en nivel 3) + 10 V-ups + 20 s de plancha frontal"
+              - "Sin finisher hoy: es el día del test."
+
+      - header: "PLAN B · si duele el glúteo o la rodilla"
+        items:
+          - "Si amanecés con el glúteo o la rodilla en más de 2/10: ese día hacés el calentamiento, el bloque del glúteo en el nivel anterior y 20 min de bici sin resistencia. La fuerza de piernas pasa al próximo día libre."
+          - "Si duele mientras lo hacés, o se hincha: cortás y ese día es descanso."
+          - "Si en 2 sesiones seguidas no podés subir de nivel por dolor, o la cadera derecha se cae cuando te parás sobre la izquierda: volvé al profesional y pedí una ecografía."
+
+      - header: "REGISTRAR"
+        items:
+          - "Glúteo: dolor (0-10) en cada ejercicio y a la mañana siguiente · resultado del test · carga y reps de la IZQ en curl femoral · rodilla al día siguiente · duración real de la sesión."
+
+  # ─────────────────────────────────────────────────────────────
+  # EM — jueves. Bíceps fresco: el día sin tracción.
+  # ─────────────────────────────────────────────────────────────
+  EM:
+    titulo: "EMPUJE + BÍCEPS"
+    subtitulo: "Bíceps fresco + Press + Press plano + Core"
+    duracion: "~60 min"
+    secciones:
+      - header: "CALENTAMIENTO · general (3 min)"
+        ejercicios:
+          - nombre: "Entrada en calor"
+            semanas:
+              - "bici suave, 3 min"
+              - "bici o remo suave, 3 min · remo solo en nivel 3"
+              - "bici o remo suave, 3 min"
+
+      - header: "CALENTAMIENTO · manguito rotador (~8 min)"
+        items: *manguito
+
+      - header: "1 · BÍCEPS FRESCO + PRESS — superserie"
+        items:
+          - "Superserie: curl W → press sentado → desc 1:15"
+          - "El curl W va primero y el día sin tracción: en el Bloque 3 llegaba fundido de las dominadas y no salían las reps."
+          - "En cada descanso, el isométrico de glúteo."
+        ejercicios:
+          - nombre: "Curl bíceps barra W"
+            nota: "2s bajando · subí REPS antes que carga · muñequera si la muñeca derecha se queja"
+            semanas: ["10 kg/lado · 3×12 limpias", "10 kg/lado · 3×14 · si en la 1ª serie no salen 14 limpias, 3×12", "10 kg/lado · 2×10"]
+          - nombre: "Press de hombro sentado en el piso, espalda apoyada en el caño del rack (2 db)"
+            nota: "reps antes que carga · TOPE 22,5 kg: en el tope se reevalúa · muñequeras · si el rack está ocupado: de pie, con 2×20 kg y hasta 8 reps · anotá cómo amanece el hombro al día siguiente; si pincha, vuelve a 20 kg"
+            semanas: ["2×22,5 kg · 3×8", "2×22,5 kg · 3×8", "2×20 kg · 2×8"]
+          - nombre: "Isométrico de glúteo (en los descansos)"
+            nota: "sin dolor · la cadera no se cae ni se corre"
+            semanas:
+              - "contra la pared parado sobre la IZQ, la DER empuja · 3×30 s al 50 % (nivel 1: parado sobre la DER, la IZQ empuja)"
+              - "contra la pared parado sobre la IZQ · 3×45 s al 70 % (nivel 2: como la S2)"
+              - "contra la pared parado sobre la IZQ · 2×45 s al 70 %"
+
+      - header: "2 · PRESS PLANO + MARTILLO — superserie"
+        items:
+          - "Superserie: press plano → curl martillo → desc 1:15"
+        ejercicios:
+          - nombre: "Press plano con mancuernas (agarre neutro)"
+            nota: "codos a ~45° · en banco, el codo baja hasta la altura del banco (el mismo rango que el floor press) · reps antes que carga · TOPE 22,5 kg (entre 25 y 30 kg molestaba) · muñequeras · si el hombro amanece molesto, volvés al floor press (en el piso) con 2×20 kg"
+            semanas: ["en el piso (floor press) · 2×20 kg · 3×10", "en banco · 2×22,5 kg · 3×10", "en banco · 2×20 kg · 2×10"]
+          - nombre: "Curl martillo"
+            nota: "2s bajando · subí REPS antes que carga"
+            semanas: ["10 kg · 3×12", "12,5 kg · 3×12 · si no salen limpias, 3×10", "12,5 kg · 2×10"]
+
+      - header: "3 · PUSH-UPS + CORE — triserie"
+        items:
+          - "Triserie: push-ups → dragon flag → Pallof → desc 1:00"
+          - "Regla del reloj: si a los 50 min no empezaste este bloque, hacé 2 rondas. El cierre de manguito no se saca."
+        ejercicios:
+          - nombre: "Push-ups"
+            nota: "agarre neutro sobre mancuernas (muñeca recta) · muñequeras · dejar 2-3 reps en reserva · si pincha el hombro, se sacan"
+            semanas: ["3×15 · 2s bajando", "3×12 · 1s de pausa abajo", "2×12"]
+          - nombre: "Dragon flag"
+            nota: "bajada 4s · lumbar sin despegarse · si el glúteo molesta al sostener la cadera, volvé a tuck"
+            semanas: ["tuck (rodillas flexionadas) · 3×5", "una pierna estirada y la otra en tuck · 3×4 (si no sale: tuck 3×6)", "tuck · 2×4"]
+          - nombre: "Pallof press con banda"
+            nota: "IZQ primero · banda que cueste de verdad · el tronco no rota"
+            semanas: ["de rodillas · 3×10/lado", "de pie · 3×10/lado", "de pie · 2×10/lado"]
+
+      - header: "CIERRE · manguito"
+        items: *cierre_manguito
+
+      - header: "REGISTRAR"
+        items:
+          - "Curl W: reps de cada serie · hombro al día siguiente del press y del press plano (0-10) · glúteo en los isométricos (0-10) · duración real de la sesión."
+
+  # ─────────────────────────────────────────────────────────────
+  # PB — viernes. El viernes 11/12, test de nivel 2 → 3.
+  # ─────────────────────────────────────────────────────────────
+  PB:
+    titulo: "PIERNA B"
+    subtitulo: "Glúteo por niveles + Cadera + Bisagra + Split squat IZQ + Finisher"
+    duracion: "~70 min"
+    secciones:
+      - header: "CALENTAMIENTO · rodilla (~8 min)"
+        items: *rodilla
+
+      - header: "TEST DEL GLÚTEO"
+        ejercicios:
+          - nombre: "Test"
+            semanas:
+              - "TEST DE NIVEL 2 → 3 (viernes 11/12, antes de todo): 1) puente a una pierna con la IZQ ×10 · 2) bajada lenta de un escalón de 20 cm con la IZQ ×8, rodilla alineada y pelvis nivelada · 3) abducción acostado con banda ×15 · 4) monster walk con banda media 2×10 pasos/lado. Pasa si todo da 2/10 o menos → la S3 es nivel 3. No pasa → repetís el nivel 2 y el test va el viernes 18/12."
+              - "Sin test hoy: el 11/12 pasaste al nivel 3. El test de nivel 4 va el martes 22/12, en Pierna A."
+              - "Sin test hoy."
+
+      - *gluteo
+
+      - header: "FUERZA · cadera + bisagra + split squat"
+        items:
+          - "Superserie: hip thrust → plancha lateral → desc 1:15. Después, la bisagra y el split squat."
+          - "Izquierda extra: la IZQ hace una serie más en la bisagra a una pierna y en el split squat."
+          - "Regla del reloj: si a los 45 min no terminaste la fuerza, se cae el finisher; si igual no da, una serie menos de la bisagra. Nunca el glúteo."
+        ejercicios:
+          - nombre: "Hip thrust"
+            nota: "2s pausa arriba · sin banda en las rodillas por ahora · RPE 7"
+            semanas:
+              - "40 kg · 3×12 · es el primero desde la lesión (nivel 1: puente isométrico 4×30 s)"
+              - "55 kg · 3×10 (nivel 2: 50 kg 3×12)"
+              - "45 kg · 2×10"
+          - nombre: "Plancha lateral"
+            nota: "«sobre la IZQ» = apoyado en el codo y el costado izquierdos · cadera alta y en línea"
+            semanas:
+              - "sobre la DER 3×30 s · sobre la IZQ DE RODILLAS 3×20 s, solo si no molesta (nivel 1: solo sobre la DER)"
+              - "completa, sobre la IZQ y después la DER · 3×30 s por lado (nivel 2: la IZQ de rodillas)"
+              - "completa, sobre la IZQ y después la DER · 2×30 s por lado (nivel 2: la IZQ de rodillas)"
+          - nombre: "Bisagra (según el nivel)"
+            nota: "3s bajando · pelvis quieta · rodillas apenas flexionadas, sin trabar · en la unilateral, IZQ primero"
+            semanas:
+              - "RDL con mancuernas, dos piernas · 2×12,5 kg · 3×10 · es el primero desde la lesión (nivel 1: salteala)"
+              - "RDL unilateral con mancuernas · 2×12,5 kg · IZQ 3×8 / DER 2×8 (nivel 2: RDL con mancuernas 2×15 kg 3×10)"
+              - "RDL unilateral con mancuernas · 2×12,5 kg · IZQ 2×8 / DER 1×8 (nivel 2: RDL con mancuernas 2×12,5 kg 2×10)"
+          - nombre: "Split squat con mancuernas"
+            nota: "misma carga en las dos piernas · IZQ primero · 3s bajando · rango corto, sin dolor · torso erguido y la rodilla de adelante alineada con el pie · arriba no trabes la rodilla · si te sentís inestable: una mano en el rack y una sola mancuerna, del lado de la pierna de adelante"
+            semanas:
+              - "2×15 kg · IZQ 3×10 / DER 2×10"
+              - "2×17,5 kg · IZQ 3×10 / DER 2×10"
+              - "2×15 kg · IZQ 2×10 / DER 1×10"
+
+      - header: "FINISHER (6-8 min)"
+        items: *finisher
+        ejercicios:
+          - nombre: "WOD"
+            semanas:
+              - "For time, tope 8': 3 rondas de 15 cal en bici + 10 push-ups sobre mancuernas + 12 dead bugs (6/lado)"
+              - "EMOM 9': 3 rondas de → minuto 1: 12/10 cal en assault (o ski, si estás en nivel 3) · minuto 2: 10 push-ups sobre mancuernas · minuto 3: 10 hollow rocks"
+              - "AMRAP 6' suave: 10 cal en bici + 10 dead bugs + 20 s de plancha frontal"
+
+      - header: "REGISTRAR"
+        items:
+          - "Glúteo: dolor (0-10) en cada ejercicio y a la mañana siguiente · resultado del test · hip thrust y plancha lateral: si la IZQ igualó a la DER · carga del split squat · rodilla al día siguiente · duración real de la sesión."
+
+  # ─────────────────────────────────────────────────────────────
+  # TC — torso completo para semanas de 2 o 3 sesiones (Navidad).
+  # Todo por referencia a TR y EM: no repite prescripciones.
+  # ─────────────────────────────────────────────────────────────
+  TC:
+    titulo: "TORSO COMPLETO"
+    subtitulo: "Bíceps fresco + Tracción + Empuje + Tríceps (semanas de 2 o 3 sesiones)"
+    duracion: "~70 min"
+    componer:
+      - dia: TR
+        seccion: "CALENTAMIENTO · general (3 min)"
+      - dia: TR
+        seccion: "CALENTAMIENTO · manguito rotador (~8 min)"
+      - header: "1 · BÍCEPS FRESCO + PRESS — superserie"
+        items:
+          - "Superserie: curl W → press sentado → desc 1:15"
+          - "El curl W va antes de las dominadas para que el bíceps llegue fresco."
+        tomar:
+          - {dia: EM, ejercicio: "Curl bíceps barra W"}
+          - {dia: EM, ejercicio: "Press de hombro sentado en el piso, espalda apoyada en el caño del rack (2 db)"}
+      - header: "2 · TRACCIÓN VERTICAL"
+        items:
+          - "desc 1:30 · en cada descanso, el isométrico de glúteo"
+        tomar:
+          - {dia: TR, ejercicio: "Dominada estricta"}
+          - {dia: TR, ejercicio: "Isométrico de glúteo (en los descansos)"}
+      - header: "3 · REMO + PRESS PLANO — superserie"
+        items:
+          - "Superserie: remo convergente → press plano → desc 1:15"
+        tomar:
+          - {dia: TR, ejercicio: "Remo bajo convergente (máquina)"}
+          - {dia: EM, ejercicio: "Press plano con mancuernas (agarre neutro)"}
+      - header: "4 · TRÍCEPS + CORE — superserie"
+        items:
+          - "Superserie: extensión sobre la cabeza → Pallof → desc 1:00"
+          - "Con 2 o 3 sesiones por semana no entran: la dominada con pausa o los C2B, el remo con pecho apoyado, la patada, el curl martillo, las push-ups y el dragon flag. La rehab y el manguito no se tocan."
+        tomar:
+          - {dia: TR, ejercicio: "Extensión de tríceps sobre la cabeza (polea, cuerda)"}
+          - {dia: EM, ejercicio: "Pallof press con banda"}
+      - dia: TR
+        seccion: "CIERRE · manguito"
+      - header: "REGISTRAR"
+        items:
+          - "Curl W: reps de cada serie · dominadas: si sostuvieron los 2s · hombro al día siguiente (0-10) · duración real de la sesión."
+
+variantes:
+  2:
+    dias: [PA, TC]
+    descripcion: "Pierna A · Torso completo (semana de Navidad: martes 22 pierna con el test de nivel 4, miércoles 23 torso)"
+  3:
+    dias: [TC, PA, PB]
+    descripcion: "Torso completo · Pierna A · Pierna B (si la semana aprieta, el torso se junta en un día: la rehab y los tests van primero)"
+  4:
+    dias: [TR, PA, EM, PB]
+    descripcion: "Tracción + tríceps · Pierna A · Empuje + bíceps · Pierna B"
+
+variante_default: 4
