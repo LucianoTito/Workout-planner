@@ -1,0 +1,16 @@
+# Perfil de atleta — Lucas
+nombre: "Lucas"
+
+rm: {}                 # no testea 1RM: se mide con series de 5 a RIR 1
+
+ultimo_testeo: "2026-12-28"
+
+# Series que anotó en su planilla. El 1RM se estima solo (Epley) cuando están las reps.
+marcas:
+  - {ejercicio: "Back squat", kg: 100, reps: 8, fecha: "semana del 14/12/2026"}          # RIR 1
+  - {ejercicio: "Back squat (re-test)", kg: 105, reps: null, fecha: "28/12/2026"}        # no anotó las reps
+  # Seguimiento de la S2, a RIR 3. Se reemplazan con el re-test B (29/12).
+  - {ejercicio: "Peso muerto rumano", kg: 70, reps: 8, fecha: "semana del 07/12/2026"}
+  - {ejercicio: "Jalón al pecho, agarre neutro", kg: 60, reps: 10, fecha: "semana del 07/12/2026"}
+
+notas: ""

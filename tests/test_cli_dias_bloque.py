@@ -190,10 +190,12 @@ def test_devuelve_el_default_con_enter():
 
 
 def test_opcion_invalida_no_rompe():
+    """Avisa y pregunta de nuevo: no hay que empezar otra vez desde el menú."""
     b = BloqueBuilder(nombre_bloque="recomposicion")
     for mala in ("7", "hola"):
-        _, resultado = _pantalla(b, mala)
-        assert resultado is False, f"'{mala}' debería devolver False"
+        texto, elegido = _pantalla(b, mala, "5", "s")
+        assert "Opción inválida" in texto, f"'{mala}' tiene que avisar"
+        assert elegido == 5, f"después de '{mala}' se tiene que poder elegir bien"
 
 
 if __name__ == "__main__":

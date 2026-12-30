@@ -4,7 +4,7 @@ nombre: "Luciano"
 rm:
   front_squat: 0       # Completar
   sumo_deadlift: 0     # Completar
-  back_squat_cuadriceps: 0
+  back_squat: 0
   hip_thrust: 0
   rumanian_deadlift: 0
   clean: 0
@@ -13,4 +13,16 @@ rm:
 crucero_rpm: 44          # Completar con tu RPM de crucero
 
 ultimo_testeo: ""
+
+# Mejor serie de cada ejercicio. Copiado de "Marcas y RM - Luciano" (Drive, 29/12/2026).
+# El 1RM se estima solo (Epley). Con mancuernas o máquina, la carga es la de un lado.
+marcas:
+  - {ejercicio: "Front squat", kg: 67.5, reps: 6, fecha: "26/10/2026"}
+  - {ejercicio: "Hang power clean", kg: 75, reps: 2, fecha: "26/10/2026"}
+  - {ejercicio: "Squat clean", kg: 80, reps: 1, fecha: ""}
+  - {ejercicio: "Hip thrust", kg: 75, reps: null, fecha: "26/10/2026"}
+  - {ejercicio: "Press de hombro sentado (por mancuerna)", kg: 20, reps: 10, fecha: "01/12/2026"}
+  - {ejercicio: "Press de piso (por mancuerna)", kg: 17.5, reps: 10, fecha: "04/12/2026"}
+  - {ejercicio: "Remo con pecho apoyado (por mancuerna)", kg: 22.5, reps: 10, fecha: "01/12/2026"}
+  - {ejercicio: "Remo bajo convergente (por lado)", kg: 45, reps: 10, fecha: "04/12/2026"}
 notas: "Completar con datos reales"
